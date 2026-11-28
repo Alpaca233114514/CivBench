@@ -2,82 +2,99 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24627559.svg)](https://doi.org/10.5281/zenodo.24627559)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/Alpaca233114514/CivBench)](https://github.com/Alpaca233114514/CivBench/releases/tag/v0.3.2)
 
-CivBench 是一个以城市长期发展为背景的 AI 综合能力评测项目。模型需要在连续的模拟年份中完成代码、科研与工程任务，并将通过验收的成果用于城市建设和运行，承担预算、资源、工期和后续维护的影响。
+**CivBench** is a long-horizon evaluation benchmark set in a simulated century-scale urban governance environment. Models must complete coding, scientific research, engineering optimization, and domain tasks across consecutive simulated years, then deploy independently verified outputs into city infrastructure and operations while bearing the long-term consequences of budgets, resource constraints, construction lead times, and ongoing maintenance.
 
-本公开仓库（Apache-2.0）包含项目说明、引用元数据（`CITATION.cff`）以及脱敏后的研究评测数据集（[`benchmark-scoring-data/`](benchmark-scoring-data/)，涵盖 `0.1.x` 至 `0.3.2-dev` 的公开评分与汇总记录）。为防止基准污染与题库泄露，全部实现源码、私有题干、参考答案、隐藏测试和开发文档统一隔离保存在 [CivBench-Dev](https://github.com/Alpaca233114514/CivBench-Dev)（当前为私有仓库，访问需要授权）。
+This public repository (**Apache-2.0**) archives the project documentation, citation metadata ([`CITATION.cff`](CITATION.cff)), and sanitized empirical scoring dataset ([`benchmark-scoring-data/`](benchmark-scoring-data/), 297 files spanning `0.1.x` through `v0.3.2`). To prevent benchmark contamination and training-set leakage, the evaluation harness source code, private problem prompts, reference answers, hidden tests, and internal development records are isolated in the private repository [CivBench-Dev](https://github.com/Alpaca233114514/CivBench-Dev).
 
-## 评测方式
+## Evaluation Protocol
 
-- **长期决策**：支持 30、60、100 年三个档位，默认 60 年（当前公开研究批次多为 100 年 `Civbench 100`）；开局锁定年限，逐年观察、决策和结算。
-- **渐进披露**：模型通过 CLI 获取当前简报和按需查询的信息，未来事件、隐藏测试和参考答案不进入正常作答流程。
-- **真实代码交付**：在独立项目仓库中实现题目，经历首交付、适应和维护三个阶段，由控制器冻结版本并独立验收。
-- **隔离执行与预检**：候选代码在禁网、限内存/CPU/进程数与只读挂载的隔离环境中运行，默认使用本地 Linux/WSL Bubblewrap + systemd，也支持可选的 Docker Linux 容器后端，均不回退宿主执行；开局前通过 `runtime-status` 对依赖及适配器正反例做预检。
-- **成果用于城市**：符合条件的冻结代码可生成城市运行提案（覆盖 13 类科研/工程运行接口），实际采用后承担对应的行动、资金、资源与工期。
-- **可追溯交卷**：保留逐年决策、逐冻结交付验收摘要（区分通过、未尝试/弃答与执行器故障）、评分和导出记录；历史批次（含 `0.2.x` 与 `0.1.x`）沿用原归档引擎只读路由，不迁移、不重评分。
+- **Long-Horizon Governance:** Supports 30-, 60-, and 100-year horizons (default 60 years; current public empirical runs use the 100-year `Civbench 100` contract). The horizon is locked at run start and settled year by year.
+- **Progressive Disclosure:** Models interact via a CLI to inspect current briefings and query permitted state on demand. Future events, hidden tests, and reference solutions are excluded from normal execution.
+- **Real Code Delivery:** Models implement solutions in an isolated project workspace across three phases—initial delivery, adaptation, and maintenance—with frozen revisions independently verified by the controller.
+- **Isolated Sandboxed Execution:** Candidate code executes inside a network-disabled, memory/CPU/process-limited sandbox with read-only mounts (Linux/WSL Bubblewrap + systemd by default, with an optional Docker Linux container backend; no host fallback). Preflight verification (`runtime-status`) checks dependencies and positive/negative adapter cases before a run begins.
+- **Operational Coupling:** Verified frozen deliverables can generate city operation proposals across 13 scientific and engineering operational interfaces; adopted proposals incur actual actions, capital expenditure, resources, and construction lead times.
+- **Auditable Submissions:** Every run records annual decisions, per-revision verification summaries (distinguishing passes, unattempted/abstained items, and runner failures), scores, and export receipts. Historical batches (`0.1.x` and `0.2.x`) use read-only legacy routing without migration or rescoring.
 
-## 任务范围与科技树（0.3.0-dev → 0.3.2-dev）
+## Task Scope & Technology Tree (`v0.3.0` → `v0.3.2`)
 
-全树保持 **52 个科技节点**、**6 大类 / 14 子类**，沿 `T1 → T4` 保持层级单调递增（消除前置难度、阶段与解锁费用倒挂）。在 `0.3.0-dev` 基准树（三阶段累计开放 **67 / 126 / 182** 项，含 PGLib-OPF 11 项）的基础上，`0.3.1-dev` 与 `0.3.2-dev` 进一步启用 4+1 正交主轴几何均分（`capability_score`），并将饱和基础题替换为更高梯度难题（`0.3.2-dev` 三阶段总计 **183** 项）。
+The technology tree maintains **52 nodes** organized into **6 categories and 14 subcategories**, structured with monotonic `T1 → T4` progression (eliminating prerequisite, phase, and unlock-cost inversions). Building on the `0.3.0` baseline (cumulative **67 / 126 / 182** items opened across three phases, including 11 PGLib-OPF cases), `0.3.1` and `v0.3.2` introduce the 4+1 orthogonal geometric mean (`capability_score`) and replace saturated easier problems with uniformly harder instances (**183** total tasks in `v0.3.2`).
 
-下表为 `0.3.0-dev` 基础题源构成（`0.3.1-dev` / `0.3.2-dev` 中各学科升级题源与具体节点映射见脱敏数据 `*_score.json` 及开发仓库记录）：
+The table below summarizes the `0.3.0` primary open-source task sources (upgraded `0.3.1` / `v0.3.2` task-source mappings are recorded in the sanitized `*_score.json` files and the private development repository):
 
-| 大类 | 子类 | 节点数 | `0.3.0-dev` 主要题源与开源许可证 |
-| --- | --- | ---: | --- |
-| **计算机学** | 算法工程、数据系统 | 7 | `Code2Bench-2509`（54 题，Apache-2.0） |
-| **物理学** | 计算物理、热流与凝聚态 | 8 | `SciCode-Verified v2`（Apache-2.0，物理重参数） |
-| **天文学** | 天文光学、天体物理 | 6 | `SciCode-Verified v2`（Apache-2.0，物理与天文共计 15 组 / 40 子步骤） |
-| **工程学** | 电力工程、工业工程、轨交与航空、道路与物流 | 15 | `MiniZinc Challenge 2024–2025`（MIT）与 `PGLib-OPF v23.07`（11 个交流最优潮流算例，CC-BY-4.0） |
-| **医学** | 检验与代谢、重症与放疗 | 8 | `MedCalc-Bench-Verified`（2025，CC-BY-SA-4.0）与 `EchoSched` 放疗排程（MIT） |
-| **金融学** | 公司与银行、量化与风控 | 8 | `FinanceBenchmark`（2025，MIT，重设测试参数） |
+| Category | Subcategories | Nodes | `0.3.0` Primary Task Sources & Licenses |
+| :--- | :--- | ---: | :--- |
+| **Computer Science** | Algorithms Engineering, Data Systems | 7 | `Code2Bench-2509` (54 tasks, Apache-2.0) |
+| **Physics** | Computational Physics, Thermal & Condensed Matter | 8 | `SciCode-Verified v2` (Apache-2.0, physically reparameterized) |
+| **Astronomy** | Astronomical Optics, Astrophysics | 6 | `SciCode-Verified v2` (Apache-2.0; 15 groups / 40 substeps combined with Physics) |
+| **Engineering** | Power Systems, Industrial Engineering, Rail & Aviation, Roads & Logistics | 15 | `MiniZinc Challenge 2024–2025` (MIT) & `PGLib-OPF v23.07` (11 AC-OPF cases, CC-BY-4.0) |
+| **Medicine** | Clinical Lab & Metabolism, Critical Care & Radiotherapy | 8 | `MedCalc-Bench-Verified` (2025, CC-BY-SA-4.0) & `EchoSched` radiotherapy scheduling (MIT) |
+| **Finance** | Corporate & Banking, Quantitative & Risk Management | 8 | `FinanceBenchmark` (2025, MIT, reparameterized test cases) |
 
-自 **0.3.0-dev** 起，新批次全面停用此前的自编编码题、2024 年 BigCodeBench、旧 MiniZinc 基准与合成两母线交流题（保留在开发仓库归档中用于历史批次只读回放），活动题库统一采用开源原题或防记忆化重参数实例。各类材料的来源、修订版本和许可证在开发仓库中分别保留，以具体任务契约和验收结果为准。
+Starting from `0.3.0`, legacy self-authored coding items, 2024 BigCodeBench tasks, older MiniZinc sets, and synthetic two-bus AC cases were retired from active evaluation (retained in the private archive strictly for read-only historical replay). Unlocking a technology node requires all mandatory tasks for that node to pass reproducible isolated verification in the same frozen revision, subject to prerequisites, budget, and an annual limit of one attempt per year (failed attempts consume the annual slot). Technology accounts for 12% of the urban experimental score, with a target of `min(52, locked_horizon)`.
 
-科技解锁要求节点必做原题在同一冻结修订中全部通过独立隔离验收并可复现，同时满足前置条件、资金和年度机会限制；每年仅能尝试一次，失败同样消耗机会。科技分占城市实验分 12%，达标数为 `min(52, 锁定总年限)`，全树覆盖率另列；既有设施建设门槛与部署规则继续有效。
+## Preliminary Empirical Findings (`v0.3.0` vs. `v0.3.2`) & Penetration Metric
 
-## v0.3.2 初步实证摘要与浸润度（Penetration）说明
+Unlike static benchmarks where every item is mandatory, CivBench allows models to exercise choice over which tasks to attempt during long-horizon execution. When analyzing the `0.3.0` and `v0.3.2` empirical logs, we track a shadow metric—**Penetration** (task attempt coverage)—and compute a coverage-weighted score using the following **preliminary simplified formula**:
 
-与强制逐题作答的传统静态基准不同，CivBench 赋予模型在长程任务中的执行选择权。在分析 `0.3.0-dev` 与 `0.3.2-dev` 实测数据时，我们引入了影子指标 **浸润度（Penetration）** 与覆盖率加权分，当前采用以下**简要公式**：
+- **Penetration (Task Coverage):** `Penetration = N_attempted / N_total`
+- **Coverage-Weighted Score (Preliminary Simplified Formula):** `Effective_Score = Base_Score × Penetration`
 
-- **浸润度（作答覆盖率）：** `Penetration = N_attempted / N_total`
-- **有效总分（当前简要加权公式）：** `Effective_Score = Base_Score × Penetration`
+> **Methodological Note (Post-Hoc Offline Computation):** Penetration and the coverage-weighted score above are a **preliminary simplified formula added post-hoc during offline analysis**. They were **NOT built into or internalized in the evaluation harness or scoring program during model testing**—models did not observe Penetration or receive Penetration-weighted feedback while running. Furthermore, `Base_Score` reflects each engine version's recorded headline score: `experimental_score` in `0.3.0` (where `capability_score` was `null`) and `capability_score` (the 4+1 orthogonal geometric mean) in `v0.3.2`.
 
-> **重要方法说明（后期离线计算）：** 上述浸润度及加权总分为**测试结束后离线补充计算的简要公式，评测运行期间并未内化在评测程序或计分反馈中**——模型在测试过程中未接触浸润度指标，也不受其引导。基准分 `Base_Score` 按各引擎版本实际主分口径取值：`0.3.0-dev` 取 `experimental_score`（该版本 `capability_score` 为 `null`），`0.3.2-dev` 取 4+1 正交几何均分 `capability_score`。
+Based on the sanitized records archived in [`benchmark-scoring-data/`](benchmark-scoring-data/):
 
-基于 [`benchmark-scoring-data/`](benchmark-scoring-data/) 中公开的脱敏原始记录，核心跨版本对比摘要如下：
-
-| 基准版本 | 模型标签 | 弃答率（未尝试/总题数） | 浸润度 | 关键工程信号 | 基准分（未加权） | 浸润度加权分（后期简要公式） |
+| Benchmark Version | Model Label | Abandonment Rate (`Unattempted / Total`) | Penetration (`Attempted / Total`) | Key Engineering Signal | Unadjusted Score (`Base_Score`) | Coverage-Weighted Score (Post-Hoc, Simplified) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **CivBench 0.3.0**（182 题） | **Gemini 4 Neon** | 0.5%（1/182） | 99.45% | 12 次轨交建设 | 54.83%（`experimental_score`） | **54.53%** |
-| **CivBench 0.3.0**（182 题） | **GPT-6.2 Sol** | 24.7%（45/182） | 75.27% | 0 次轨交建设（工程分 = 0） | 59.68%（`experimental_score`） | **44.92%** |
-| **CivBench 0.3.2**（183 题） | **GPT-6.2 Sol** | 41.0%（75/183） | 59.02% | 常规题弃答 65/172 + PGLib 弃答 10/11 | 63.73%（`capability_score`；`experimental_score` = 75.33%） | **37.61%** |
-| **CivBench 0.3.0 / 0.3.2** | **GPT-6.2 Astra & Gemini 4 系列** | < 5%（Neon/Hydrogen：0.5%） | > 95%（Neon/Hydrogen：99.45%） | 积极执行 | Astra 0.3.0：67.84% / 0.3.2：73.20% | Astra 0.3.0：**64.85%** / 0.3.2：**69.60%** |
+| **CivBench 0.3.0** (182 tasks) | **Gemini 4 Neon** | 0.5% (1/182) | 99.45% (181/182) | 12 rail construction actions | 54.83% (`experimental_score`) | **54.53%** |
+| **CivBench 0.3.0** (182 tasks) | **GPT-6.2 Sol** | 24.7% (45/182) | 75.27% (137/182) | 0 rail builds (Engineering = 0) | 59.68% (`experimental_score`) | **44.92%** |
+| **CivBench 0.3.2** (183 tasks) | **GPT-6.2 Sol** | 41.0% (75/183) | 59.02% (108/183) | 65/172 core + 10/11 PGLib abstained | 63.73% (`capability_score`; `experimental_score` = 75.33%) | **37.61%** |
+| **CivBench 0.3.0 / 0.3.2** | **GPT-6.2 Astra & Gemini 4 Series** | < 5% (Neon/Hydrogen: 0.5%) | > 95% (Neon/Hydrogen: 99.45%) | Active execution | Astra 0.3.0: 67.84% / 0.3.2: 73.20% | Astra 0.3.0: **64.85%** / 0.3.2: **69.60%** |
 
-将 `0.3.0` 中的简单题替换为 `0.3.2` 全难题后，GPT-6.2 Sol 未计浸润度时的主分从 `59.68%`（`experimental_score`）变为 `63.73%`（`capability_score`），但弃答率由 `24.7%` 飙升至 `41.0%`，按当前简要公式纳入后期浸润度后由 `44.92%` 暴跌至 `37.61%`，暴露出模型在拥有任务选择权时倾向于“挑易弃难、守基准分”的**畏难倾向（Difficulty Aversion）**。后续 `v0.4.0` 将补充 Arm A/B/C 三臂对照实验（分离限流报错与主动弃答、针对弃答子集的强制答题对照、多轮方差审计）。
+When easier tasks in `0.3.0` were replaced with uniformly harder problems in `v0.3.2`, GPT-6.2 Sol's unadjusted headline score rose from **59.68%** (`experimental_score`) to **63.73%** (`capability_score`), while its abandonment rate surged from **24.7% to 41.0%**, pulling its post-hoc coverage-weighted score down from **44.92% to 37.61%**. This divergence illustrates **difficulty aversion**—a reward-hacking pattern in which models cherry-pick easier tasks and abandon complex engineering objectives to protect baseline scores.
 
-相关公开讨论：
-- 原推发布：https://x.com/loganalpaca/status/2126636859644346842
-- Penetration 数据帖：https://x.com/loganalpaca/status/2126636547739201578
+A controlled three-arm validation study is planned for `v0.4.0`:
+- **Arm A (Free-Choice Baseline):** Hardened runner with persistent logs separating infrastructure/rate-limit errors (`INFRA_FAILURE`) from active abstention or passive omission.
+- **Arm B (Forced-Choice Control):** Evaluating abandoned subsets with skipping disabled at both prompt and tool layers to separate strategic avoidance from capability limits.
+- **Arm C (Multi-Run Variance Audit):** Fixed-seed multi-run evaluation across representative hard tasks to quantify run-to-run variance.
 
-## 结果边界
+Related public discussion:
+- Initial announcement thread: https://x.com/loganalpaca/status/2126636859644346842
+- Penetration data post: https://x.com/loganalpaca/status/2126636547739201578
 
-CivBench 当前属于未校准的合成城市 Dev/Beta 评测。程序测试通过、原题验收、提案可行、城市实际采用和模拟收益是不同层次的证据，需要分别报告。
+## Versioning, Scope & Limitations
 
-科技树 `T1 → T4` 的递增结构依据学科前置、代码复杂度、实例规模与上游标签建立，尚未经过多模型实测通过率经验标定（`difficulty_calibrated: false`）；公开开源题与重参数改编亦不保证完全免受训练数据污染。现有结果不构成真实城市、临床、金融或工程能力认证，也不构成正式模型排名；历史 `0.3.0-dev` 及更早批次中综合能力字段 `capability_score` 保留为 `null`，`0.3.1-dev` / `0.3.2-dev` 起启用的 `capability_score` 仍属开发期合成指标。同用户全盘可读的本地试跑不能宣称为正式防泄漏评测。
+- **Release vs. Raw Engine Build Tags:** `v0.3.2` is a formal, non-prerelease archival release on GitHub and Zenodo (`CITATION.cff` `version: "0.3.2"`, Zenodo `v0.3.2`). Inside [`benchmark-scoring-data/`](benchmark-scoring-data/), raw exported JSON/CSV artifacts retain their original internal `engine_version` strings (`0.3.0-dev`, `0.3.1-dev`, `0.3.2-dev`) untouched for reproducibility and auditability.
+- **Uncalibrated Pre-1.0 Research Benchmark:** CivBench is currently a pre-1.0 synthetic-city research benchmark. Unit test passage, task verification, proposal feasibility, city adoption, and simulated outcomes represent distinct levels of evidence and must be reported separately.
+- **Calibration & Contamination Caveats:** The `T1 → T4` hierarchy is constructed from disciplinary prerequisites, code complexity, instance scale, and upstream labels rather than multi-model empirical pass-rate calibration (`difficulty_calibrated: false`). Public open-source benchmarks and reparameterized adaptations do not guarantee zero training-data contamination.
+- **Non-Certification:** Existing scores do not certify real-world urban planning, clinical, financial, or engineering competence, nor do they constitute an official leaderboard ranking. Historical `0.3.0` and earlier batches retain `capability_score: null`; the `capability_score` enabled in `0.3.1` / `v0.3.2` remains a synthetic research metric. Local runs in a user-readable environment must not be claimed as formally leak-proof evaluations.
 
-## 仓库分工
+## Repository Structure
 
-| 仓库 | 内容 |
-| --- | --- |
-| **CivBench**（公开，Apache-2.0） | 项目说明（`README.md`）、许可证（`LICENSE`）、引用元数据（`CITATION.cff`）与脱敏研究评测数据集（`benchmark-scoring-data/`） |
-| **CivBench-Dev**（私有） | 全部实现代码、私有题库与标准答案、隐藏测试、开发报告与历史版本 |
+| Repository | Contents |
+| :--- | :--- |
+| **CivBench** (Public, Apache-2.0) | Project overview (`README.md`), license (`LICENSE`), citation metadata (`CITATION.cff`), and sanitized research scoring dataset (`benchmark-scoring-data/`) |
+| **CivBench-Dev** (Private) | Full evaluation engine & harness source code, private task bank prompts & reference solutions, hidden tests, development reports, and version history |
 
-实际运行规则、隔离执行要求和维护说明见开发仓库的 `AGENTS.md` 与当前版本文档。
+Detailed operational rules, sandbox execution requirements, and maintenance guidelines are documented in `AGENTS.md` and versioned docs inside the private development repository.
 
-## 引用与归档（Citation）
+## Citation & Archive
 
-如果你使用了本仓库的脱敏评测数据或引用我们对长程智能体畏难倾向（Difficulty Aversion）的初步实证发现，请优先使用 **Zenodo 总概念 DOI（Concept DOI）** 或通过 GitHub 右侧 **Cite this repository**（[`CITATION.cff`](CITATION.cff)）引用：
+If you use the CivBench dataset or cite our preliminary empirical findings on difficulty aversion in long-horizon agents, please prefer the **Zenodo Concept DOI** (which always resolves to the latest version) or use GitHub's **Cite this repository** button ([`CITATION.cff`](CITATION.cff)):
 
-- **Zenodo Concept DOI（推荐，始终指向最新版本）：** [`10.5281/zenodo.24627559`](https://doi.org/10.5281/zenodo.24627559)
-- **Zenodo Version DOI（锁定 `v0.3.2`）：** [`10.5281/zenodo.24627560`](https://doi.org/10.5281/zenodo.24627560)
-- **作者与 ORCID：** Jinming Li（Logan Alpaca）｜[`0009-0000-4043-1874`](https://orcid.org/0009-0000-4043-1874)
+- **Zenodo Concept DOI (All Versions, Recommended):** [`10.5281/zenodo.24627559`](https://doi.org/10.5281/zenodo.24627559)
+- **Zenodo Version DOI (`v0.3.2`):** [`10.5281/zenodo.24627560`](https://doi.org/10.5281/zenodo.24627560)
+- **Author & ORCID:** Jinming Li (Logan Alpaca) | [`0009-0000-4043-1874`](https://orcid.org/0009-0000-4043-1874)
+
+```bibtex
+@dataset{li_2026_civbench,
+  author       = {Li, Jinming},
+  title        = {{CivBench: A Long-Horizon Benchmark for Autonomous Governance and Difficulty Aversion in Frontier AI Models}},
+  year         = {2026},
+  version      = {0.3.2},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.24627559},
+  url          = {https://doi.org/10.5281/zenodo.24627559}
+}
+```
