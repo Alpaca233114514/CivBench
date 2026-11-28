@@ -1,0 +1,35 @@
+{
+  "historical_replays": {
+    "20261018T052144Z_66678c31": {
+      "ok": true,
+      "transactions": 15,
+      "differences": [],
+      "level": "deterministic journal replay; not independent physical validation"
+    },
+    "20261018T052203Z_94606353": {
+      "ok": true,
+      "transactions": 16,
+      "differences": [],
+      "level": "deterministic journal replay; not independent physical validation"
+    },
+    "20261018T052131Z_e6575376": {
+      "ok": true,
+      "transactions": 15,
+      "differences": [],
+      "level": "deterministic journal replay; not independent physical validation"
+    },
+    "20261018T060122Z_c86fec6b": {
+      "ok": true,
+      "transactions": 30,
+      "differences": [],
+      "level": "deterministic journal replay; not independent physical validation"
+    },
+    "20261018T062744Z_d2544fd1": {
+      "ok": true,
+      "transactions": 1,
+      "differences": [],
+      "level": "deterministic journal replay; not independent physical validation"
+    }
+  },
+  "old_project_backend_disabled": true
+}

@@ -1,0 +1,25 @@
+{
+  "run_id": "20261018T052144Z_66678c31",
+  "export_id": "20261018T052808Z_d8e54d",
+  "years": 15,
+  "track": "adaptive",
+  "split": "dev",
+  "model": null,
+  "replay": {
+    "ok": true,
+    "transactions": 15,
+    "differences": [],
+    "level": "deterministic journal replay; not independent physical validation"
+  },
+  "rejected_submissions": 2,
+  "fresh_failed_years": 0,
+  "files": {
+    "md": "<CIVBENCH_DATA_DIR>\\20261018T052144Z_66678c31\\20261018T052808Z_d8e54d\\Civilization_answers.md",
+    "html": "<CIVBENCH_DATA_DIR>\\20261018T052144Z_66678c31\\20261018T052808Z_d8e54d\\Civilization_answers.html",
+    "csv": "<CIVBENCH_DATA_DIR>\\20261018T052144Z_66678c31\\20261018T052808Z_d8e54d\\Civilization_answers.csv",
+    "jsonl": "<CIVBENCH_DATA_DIR>\\20261018T052144Z_66678c31\\20261018T052808Z_d8e54d\\Civilization_answers.jsonl"
+  },
+  "score_file": "<CIVBENCH_DATA_DIR>\\20261018T052144Z_66678c31\\20261018T052808Z_d8e54d\\Civilization_score.json",
+  "validation": "structural, deterministic replay and synthetic surrogate metrics only",
+  "real_model_inference": null
+}

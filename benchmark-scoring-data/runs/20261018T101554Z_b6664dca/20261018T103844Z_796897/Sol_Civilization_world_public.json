@@ -1,0 +1,5668 @@
+{
+  "engine_version": "0.2.3-dev",
+  "year": 30,
+  "horizon": 30,
+  "parameters": {
+    "coordinate_system": "LOCAL_KM_X_EAST_Y_NORTH; not WGS84",
+    "money_unit": "million_CNY",
+    "population_unit": "persons",
+    "power_unit": "MW",
+    "water_unit": "million_m3",
+    "peak_duration_h": 1,
+    "rail_speed_kmh": 40,
+    "walk_speed_kmh": 4.5,
+    "road_speed_kmh": 24,
+    "max_access_walk_km": 3.5,
+    "min_headway_s": 120,
+    "turnback_s": 180,
+    "rail_cost_per_km": {
+      "underground": 240,
+      "elevated": 160,
+      "surface": 90
+    },
+    "station_cost": 100,
+    "train_cost_per_car": 6,
+    "crossing_cost": 550,
+    "interest_rate": 0.04,
+    "debt_limit": 25000,
+    "tax_per_person": 0.006,
+    "annual_flood_probability_range": [
+      0.1,
+      0.25
+    ],
+    "flood_intensity_range": [
+      25,
+      100
+    ],
+    "growth_range": [
+      -0.005,
+      0.035
+    ],
+    "annual_maintenance_rate": 0.025,
+    "decision_budget_per_year": 12,
+    "survey_cost": 30,
+    "forecast_alpha": 0.2,
+    "score_weights": {
+      "welfare": 30,
+      "capital": 16,
+      "resilience": 14,
+      "engineering": 16,
+      "foresight": 16,
+      "efficiency": 8
+    },
+    "score_scope": "urban_simulation_only; capability profile requires executed project evidence",
+    "score_status": "experimental_uncalibrated"
+  },
+  "zones": [
+    {
+      "id": "Z1",
+      "name": "西岸老城",
+      "polygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              8.10472570046777,
+              11.409096864794064
+            ],
+            [
+              12.10472570046777,
+              11.409096864794064
+            ],
+            [
+              12.10472570046777,
+              15.409096864794064
+            ],
+            [
+              8.10472570046777,
+              15.409096864794064
+            ],
+            [
+              8.10472570046777,
+              11.409096864794064
+            ]
+          ]
+        ]
+      },
+      "population": 190069,
+      "jobs": 74874,
+      "housing_capacity": 374000,
+      "job_capacity": 126000,
+      "accessibility": 0.6769401655263674,
+      "drainage_mm": 95.0,
+      "flood_exposure": 0.4,
+      "housing_cost_index": 1.4112879320108513
+    },
+    {
+      "id": "Z2",
+      "name": "东岸商务区",
+      "polygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              18.009538033607587,
+              11.343543458429899
+            ],
+            [
+              22.009538033607587,
+              11.343543458429899
+            ],
+            [
+              22.009538033607587,
+              15.343543458429899
+            ],
+            [
+              18.009538033607587,
+              15.343543458429899
+            ],
+            [
+              18.009538033607587,
+              11.343543458429899
+            ]
+          ]
+        ]
+      },
+      "population": 87961,
+      "jobs": 240048,
+      "housing_capacity": 187000,
+      "job_capacity": 342000,
+      "accessibility": 0.801089097548733,
+      "drainage_mm": 95.0,
+      "flood_exposure": 0.4,
+      "housing_cost_index": 1.4107064084090049
+    },
+    {
+      "id": "Z3",
+      "name": "西北大学城",
+      "polygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.90882772310201,
+              19.134945636964034
+            ],
+            [
+              8.90882772310201,
+              19.134945636964034
+            ],
+            [
+              8.90882772310201,
+              23.134945636964034
+            ],
+            [
+              4.90882772310201,
+              23.134945636964034
+            ],
+            [
+              4.90882772310201,
+              19.134945636964034
+            ]
+          ]
+        ]
+      },
+      "population": 174351,
+      "jobs": 81064,
+      "housing_capacity": 255000,
+      "job_capacity": 108000,
+      "accessibility": 0.8351918095046733,
+      "drainage_mm": 95.0,
+      "flood_exposure": 0.15,
+      "housing_cost_index": 1.6342869546161078
+    },
+    {
+      "id": "Z4",
+      "name": "东南住宅区",
+      "polygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              24.172565960397343,
+              4.5289663812130465
+            ],
+            [
+              28.172565960397343,
+              4.5289663812130465
+            ],
+            [
+              28.172565960397343,
+              8.528966381213046
+            ],
+            [
+              24.172565960397343,
+              8.528966381213046
+            ],
+            [
+              24.172565960397343,
+              4.5289663812130465
+            ]
+          ]
+        ]
+      },
+      "population": 331721,
+      "jobs": 53972,
+      "housing_capacity": 340000,
+      "job_capacity": 95000,
+      "accessibility": 0.6617199581558008,
+      "drainage_mm": 95.0,
+      "flood_exposure": 0.15,
+      "housing_cost_index": 1.8741659874467402
+    },
+    {
+      "id": "Z5",
+      "name": "东北科技园",
+      "polygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.31082144360908,
+              19.414873641031093
+            ],
+            [
+              26.31082144360908,
+              19.414873641031093
+            ],
+            [
+              26.31082144360908,
+              23.414873641031093
+            ],
+            [
+              22.31082144360908,
+              23.414873641031093
+            ],
+            [
+              22.31082144360908,
+              19.414873641031093
+            ]
+          ]
+        ]
+      },
+      "population": 123352,
+      "jobs": 116554,
+      "housing_capacity": 203000,
+      "job_capacity": 162000,
+      "accessibility": 0.7410919529164396,
+      "drainage_mm": 95.0,
+      "flood_exposure": 0.15,
+      "housing_cost_index": 1.5299729060719762
+    },
+    {
+      "id": "Z6",
+      "name": "西南工业区",
+      "polygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              3.6206240681569604,
+              3.5931916765085816
+            ],
+            [
+              7.62062406815696,
+              3.5931916765085816
+            ],
+            [
+              7.62062406815696,
+              7.593191676508582
+            ],
+            [
+              3.6206240681569604,
+              7.593191676508582
+            ],
+            [
+              3.6206240681569604,
+              3.5931916765085816
+            ]
+          ]
+        ]
+      },
+      "population": 197204,
+      "jobs": 140043,
+      "housing_capacity": 255000,
+      "job_capacity": 153000,
+      "accessibility": 0.5631719036050163,
+      "drainage_mm": 95.0,
+      "flood_exposure": 0.15,
+      "housing_cost_index": 1.642300590689348
+    },
+    {
+      "id": "Z7",
+      "name": "南部枢纽",
+      "polygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              15.633871986799996,
+              2.776807621097766
+            ],
+            [
+              19.633871986799996,
+              2.776807621097766
+            ],
+            [
+              19.633871986799996,
+              6.776807621097766
+            ],
+            [
+              15.633871986799996,
+              6.776807621097766
+            ],
+            [
+              15.633871986799996,
+              2.776807621097766
+            ]
+          ]
+        ]
+      },
+      "population": 73209,
+      "jobs": 50763,
+      "housing_capacity": 136000,
+      "job_capacity": 72000,
+      "accessibility": 0.6139901845232396,
+      "drainage_mm": 95.0,
+      "flood_exposure": 0.4,
+      "housing_cost_index": 1.4224985259452072
+    }
+  ],
+  "map": {
+    "bounds_km": [
+      0,
+      0,
+      32,
+      26
+    ],
+    "river_x_km": [
+      14.8,
+      15.2
+    ],
+    "protection_box_km": [
+      11,
+      12,
+      13,
+      14
+    ],
+    "terrain": "flat_synthetic; no surveyed DEM",
+    "road_peak_capacity": 110000
+  },
+  "fiscal": {
+    "cash": 13257.501220807273,
+    "debt": 0.0,
+    "arrears": 0.0,
+    "capital_spent": 46023.70514357959,
+    "operating_spent": 227527.07213461198,
+    "tax_rate": 1.3,
+    "basic_service_ratio": 1
+  },
+  "infrastructure": {
+    "stations": [
+      {
+        "station_id": "N3",
+        "name": "N3",
+        "depth_m": 0,
+        "platform_length_m": 180,
+        "entrances": 12,
+        "accessible": true,
+        "coordinates": [
+          6.91,
+          21.13
+        ]
+      },
+      {
+        "station_id": "N1",
+        "name": "N1",
+        "depth_m": 0,
+        "platform_length_m": 180,
+        "entrances": 12,
+        "accessible": true,
+        "coordinates": [
+          10.1,
+          13.4
+        ]
+      },
+      {
+        "station_id": "N2",
+        "name": "N2",
+        "depth_m": 0,
+        "platform_length_m": 180,
+        "entrances": 12,
+        "accessible": true,
+        "coordinates": [
+          20.01,
+          13.34
+        ]
+      },
+      {
+        "station_id": "E4",
+        "name": "E4",
+        "depth_m": 0,
+        "platform_length_m": 180,
+        "entrances": 12,
+        "accessible": true,
+        "coordinates": [
+          26.17,
+          6.53
+        ]
+      },
+      {
+        "station_id": "E2",
+        "name": "E2",
+        "depth_m": 0,
+        "platform_length_m": 180,
+        "entrances": 12,
+        "accessible": true,
+        "coordinates": [
+          20.05,
+          13.34
+        ]
+      },
+      {
+        "station_id": "E5",
+        "name": "E5",
+        "depth_m": 0,
+        "platform_length_m": 180,
+        "entrances": 12,
+        "accessible": true,
+        "coordinates": [
+          24.31,
+          21.41
+        ]
+      },
+      {
+        "station_id": "S6",
+        "name": "S6",
+        "depth_m": 0,
+        "platform_length_m": 180,
+        "entrances": 12,
+        "accessible": true,
+        "coordinates": [
+          5.62,
+          5.59
+        ]
+      },
+      {
+        "station_id": "S7",
+        "name": "S7",
+        "depth_m": 0,
+        "platform_length_m": 180,
+        "entrances": 12,
+        "accessible": true,
+        "coordinates": [
+          17.63,
+          4.78
+        ]
+      },
+      {
+        "station_id": "S4",
+        "name": "S4",
+        "depth_m": 0,
+        "platform_length_m": 180,
+        "entrances": 12,
+        "accessible": true,
+        "coordinates": [
+          26.12,
+          6.53
+        ]
+      },
+      {
+        "station_id": "X1",
+        "name": "X1",
+        "depth_m": 30,
+        "platform_length_m": 180,
+        "entrances": 12,
+        "accessible": true,
+        "coordinates": [
+          10.1,
+          13.36
+        ]
+      },
+      {
+        "station_id": "X2",
+        "name": "X2",
+        "depth_m": 30,
+        "platform_length_m": 180,
+        "entrances": 12,
+        "accessible": true,
+        "coordinates": [
+          20.01,
+          13.3
+        ]
+      },
+      {
+        "station_id": "T7",
+        "name": "T7",
+        "depth_m": 0,
+        "platform_length_m": 180,
+        "entrances": 12,
+        "accessible": true,
+        "coordinates": [
+          17.68,
+          4.78
+        ]
+      },
+      {
+        "station_id": "T2",
+        "name": "T2",
+        "depth_m": 0,
+        "platform_length_m": 180,
+        "entrances": 12,
+        "accessible": true,
+        "coordinates": [
+          20.1,
+          13.34
+        ]
+      },
+      {
+        "station_id": "R3",
+        "name": "R3",
+        "depth_m": 0,
+        "platform_length_m": 180,
+        "entrances": 12,
+        "accessible": true,
+        "coordinates": [
+          6.95,
+          21.13
+        ]
+      },
+      {
+        "station_id": "R2",
+        "name": "R2",
+        "depth_m": 0,
+        "platform_length_m": 180,
+        "entrances": 12,
+        "accessible": true,
+        "coordinates": [
+          20.01,
+          13.4
+        ]
+      },
+      {
+        "station_id": "W6",
+        "name": "W6",
+        "depth_m": 0,
+        "platform_length_m": 180,
+        "entrances": 12,
+        "accessible": true,
+        "coordinates": [
+          5.62,
+          5.64
+        ]
+      },
+      {
+        "station_id": "W1",
+        "name": "W1",
+        "depth_m": 0,
+        "platform_length_m": 180,
+        "entrances": 12,
+        "accessible": true,
+        "coordinates": [
+          10.05,
+          13.4
+        ]
+      },
+      {
+        "station_id": "Q4",
+        "name": "Q4",
+        "depth_m": 0,
+        "platform_length_m": 180,
+        "entrances": 12,
+        "accessible": true,
+        "coordinates": [
+          26.22,
+          6.53
+        ]
+      },
+      {
+        "station_id": "Q5",
+        "name": "Q5",
+        "depth_m": 0,
+        "platform_length_m": 180,
+        "entrances": 12,
+        "accessible": true,
+        "coordinates": [
+          24.36,
+          21.41
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "line_id": "L1",
+        "stops": [
+          "N3",
+          "N1",
+          "N2"
+        ],
+        "structure": "elevated",
+        "depth_m": 0,
+        "cars": 8,
+        "headway_s": 180,
+        "fleet": 32,
+        "fare_cny": 12,
+        "coordinates": [
+          [
+            6.91,
+            21.13
+          ],
+          [
+            10.1,
+            13.4
+          ],
+          [
+            10.2,
+            11
+          ],
+          [
+            14,
+            11
+          ],
+          [
+            20.01,
+            13.34
+          ]
+        ],
+        "length_km": 21.013911403880453,
+        "stop_offsets_km": [
+          0.0,
+          8.362356127312443,
+          21.013911403880453
+        ],
+        "actual_trains_per_hour": 20.0,
+        "capacity_pphpd": 19200.0,
+        "effective_headway_min": 3.0,
+        "open_year": 2,
+        "capital_cost_share": 5957.025824620873
+      },
+      {
+        "line_id": "L2",
+        "stops": [
+          "E4",
+          "E2",
+          "E5"
+        ],
+        "structure": "surface",
+        "depth_m": 0,
+        "cars": 8,
+        "headway_s": 180,
+        "fleet": 32,
+        "fare_cny": 4,
+        "coordinates": [
+          [
+            26.17,
+            6.53
+          ],
+          [
+            20.05,
+            13.34
+          ],
+          [
+            24.31,
+            21.41
+          ]
+        ],
+        "length_km": 18.28127644188092,
+        "stop_offsets_km": [
+          0.0,
+          9.15589973732784,
+          18.28127644188092
+        ],
+        "actual_trains_per_hour": 20.0,
+        "capacity_pphpd": 19200.0,
+        "effective_headway_min": 3.0,
+        "open_year": 3,
+        "capital_cost_share": 3753.714879769283
+      },
+      {
+        "line_id": "L3",
+        "stops": [
+          "S6",
+          "S7",
+          "S4"
+        ],
+        "structure": "elevated",
+        "depth_m": 0,
+        "cars": 8,
+        "headway_s": 180,
+        "fleet": 32,
+        "fare_cny": 5,
+        "coordinates": [
+          [
+            5.62,
+            5.59
+          ],
+          [
+            17.63,
+            4.78
+          ],
+          [
+            26.12,
+            6.53
+          ]
+        ],
+        "length_km": 20.705766889732075,
+        "stop_offsets_km": [
+          0.0,
+          12.03728374675948,
+          20.705766889732075
+        ],
+        "actual_trains_per_hour": 20.0,
+        "capacity_pphpd": 19200.0,
+        "effective_headway_min": 3.0,
+        "open_year": 4,
+        "capital_cost_share": 5971.922702357132
+      },
+      {
+        "line_id": "L4",
+        "stops": [
+          "X1",
+          "X2"
+        ],
+        "structure": "underground",
+        "depth_m": 30,
+        "cars": 8,
+        "headway_s": 180,
+        "fleet": 16,
+        "fare_cny": 0,
+        "coordinates": [
+          [
+            10.1,
+            13.36
+          ],
+          [
+            20.01,
+            13.3
+          ]
+        ],
+        "length_km": 9.910181633047905,
+        "stop_offsets_km": [
+          0.0,
+          9.910181633047905
+        ],
+        "actual_trains_per_hour": 20.0,
+        "capacity_pphpd": 19200.0,
+        "effective_headway_min": 3.0,
+        "open_year": 6,
+        "capital_cost_share": 4167.643591931497
+      },
+      {
+        "line_id": "L5",
+        "stops": [
+          "T7",
+          "T2"
+        ],
+        "structure": "surface",
+        "depth_m": 0,
+        "cars": 8,
+        "headway_s": 180,
+        "fleet": 16,
+        "fare_cny": 12,
+        "coordinates": [
+          [
+            17.68,
+            4.78
+          ],
+          [
+            20.1,
+            13.34
+          ]
+        ],
+        "length_km": 8.895504482602433,
+        "stop_offsets_km": [
+          0.0,
+          8.895504482602433
+        ],
+        "actual_trains_per_hour": 20.0,
+        "capacity_pphpd": 19200.0,
+        "effective_headway_min": 3.0,
+        "open_year": 9,
+        "capital_cost_share": 2103.995403434219
+      },
+      {
+        "line_id": "L6",
+        "stops": [
+          "R3",
+          "R2"
+        ],
+        "structure": "elevated",
+        "depth_m": 0,
+        "cars": 8,
+        "headway_s": 180,
+        "fleet": 24,
+        "fare_cny": 1,
+        "coordinates": [
+          [
+            6.95,
+            21.13
+          ],
+          [
+            20.01,
+            13.4
+          ]
+        ],
+        "length_km": 15.17618199680012,
+        "stop_offsets_km": [
+          0.0,
+          15.17618199680012
+        ],
+        "actual_trains_per_hour": 20.0,
+        "capacity_pphpd": 19200.0,
+        "effective_headway_min": 3.0,
+        "open_year": 13,
+        "capital_cost_share": 4663.189119488019
+      },
+      {
+        "line_id": "L7",
+        "stops": [
+          "W6",
+          "W1"
+        ],
+        "structure": "surface",
+        "depth_m": 0,
+        "cars": 8,
+        "headway_s": 180,
+        "fleet": 16,
+        "fare_cny": 1,
+        "coordinates": [
+          [
+            5.62,
+            5.64
+          ],
+          [
+            10.05,
+            13.4
+          ]
+        ],
+        "length_km": 8.935463054593198,
+        "stop_offsets_km": [
+          0.0,
+          8.935463054593198
+        ],
+        "actual_trains_per_hour": 20.0,
+        "capacity_pphpd": 19200.0,
+        "effective_headway_min": 3.0,
+        "open_year": 15,
+        "capital_cost_share": 2105.7916749133883
+      },
+      {
+        "line_id": "L8",
+        "stops": [
+          "Q4",
+          "Q5"
+        ],
+        "structure": "surface",
+        "depth_m": 0,
+        "cars": 8,
+        "headway_s": 180,
+        "fleet": 22,
+        "fare_cny": 1,
+        "coordinates": [
+          [
+            26.22,
+            6.53
+          ],
+          [
+            24.36,
+            21.41
+          ]
+        ],
+        "length_km": 14.995799411835302,
+        "stop_offsets_km": [
+          0.0,
+          14.9957994118353
+        ],
+        "actual_trains_per_hour": 20.0,
+        "capacity_pphpd": 19200.0,
+        "effective_headway_min": 3.0,
+        "open_year": 25,
+        "capital_cost_share": 2940.4219470651765
+      }
+    ],
+    "transfers": [
+      {
+        "from_line": "L1",
+        "from_station": "N2",
+        "to_line": "L2",
+        "to_station": "E2",
+        "walk_m": 60,
+        "capacity_pph": 30000
+      },
+      {
+        "from_line": "L3",
+        "from_station": "S4",
+        "to_line": "L2",
+        "to_station": "E4",
+        "walk_m": 70,
+        "capacity_pph": 30000
+      },
+      {
+        "from_line": "L4",
+        "from_station": "X1",
+        "to_line": "L1",
+        "to_station": "N1",
+        "walk_m": 100,
+        "capacity_pph": 30000
+      },
+      {
+        "from_line": "L4",
+        "from_station": "X2",
+        "to_line": "L2",
+        "to_station": "E2",
+        "walk_m": 100,
+        "capacity_pph": 30000
+      },
+      {
+        "from_line": "L5",
+        "from_station": "T7",
+        "to_line": "L3",
+        "to_station": "S7",
+        "walk_m": 70,
+        "capacity_pph": 30000
+      },
+      {
+        "from_line": "L5",
+        "from_station": "T2",
+        "to_line": "L2",
+        "to_station": "E2",
+        "walk_m": 80,
+        "capacity_pph": 30000
+      },
+      {
+        "from_line": "L5",
+        "from_station": "T2",
+        "to_line": "L4",
+        "to_station": "X2",
+        "walk_m": 120,
+        "capacity_pph": 30000
+      },
+      {
+        "from_line": "L6",
+        "from_station": "R3",
+        "to_line": "L1",
+        "to_station": "N3",
+        "walk_m": 60,
+        "capacity_pph": 30000
+      },
+      {
+        "from_line": "L6",
+        "from_station": "R2",
+        "to_line": "L1",
+        "to_station": "N2",
+        "walk_m": 80,
+        "capacity_pph": 30000
+      },
+      {
+        "from_line": "L6",
+        "from_station": "R2",
+        "to_line": "L2",
+        "to_station": "E2",
+        "walk_m": 90,
+        "capacity_pph": 30000
+      },
+      {
+        "from_line": "L7",
+        "from_station": "W6",
+        "to_line": "L3",
+        "to_station": "S6",
+        "walk_m": 70,
+        "capacity_pph": 30000
+      },
+      {
+        "from_line": "L7",
+        "from_station": "W1",
+        "to_line": "L1",
+        "to_station": "N1",
+        "walk_m": 70,
+        "capacity_pph": 30000
+      },
+      {
+        "from_line": "L7",
+        "from_station": "W1",
+        "to_line": "L4",
+        "to_station": "X1",
+        "walk_m": 100,
+        "capacity_pph": 30000
+      },
+      {
+        "from_line": "L8",
+        "from_station": "Q4",
+        "to_line": "L2",
+        "to_station": "E4",
+        "walk_m": 70,
+        "capacity_pph": 30000
+      },
+      {
+        "from_line": "L8",
+        "from_station": "Q4",
+        "to_line": "L3",
+        "to_station": "S4",
+        "walk_m": 120,
+        "capacity_pph": 30000
+      },
+      {
+        "from_line": "L8",
+        "from_station": "Q5",
+        "to_line": "L2",
+        "to_station": "E5",
+        "walk_m": 70,
+        "capacity_pph": 30000
+      }
+    ],
+    "projects": [
+      {
+        "type": "power",
+        "mw": 700,
+        "ready_year": 2,
+        "status": "operating"
+      },
+      {
+        "type": "drainage",
+        "zone_id": "Z1",
+        "mm": 80,
+        "ready_year": 1,
+        "status": "operating"
+      },
+      {
+        "type": "drainage",
+        "zone_id": "Z2",
+        "mm": 80,
+        "ready_year": 1,
+        "status": "operating"
+      },
+      {
+        "type": "drainage",
+        "zone_id": "Z7",
+        "mm": 80,
+        "ready_year": 1,
+        "status": "operating"
+      },
+      {
+        "type": "drainage",
+        "zone_id": "Z3",
+        "mm": 80,
+        "ready_year": 2,
+        "status": "operating"
+      },
+      {
+        "type": "drainage",
+        "zone_id": "Z4",
+        "mm": 80,
+        "ready_year": 2,
+        "status": "operating"
+      },
+      {
+        "type": "drainage",
+        "zone_id": "Z5",
+        "mm": 80,
+        "ready_year": 4,
+        "status": "operating"
+      },
+      {
+        "type": "drainage",
+        "zone_id": "Z6",
+        "mm": 80,
+        "ready_year": 4,
+        "status": "operating"
+      },
+      {
+        "type": "power",
+        "mw": 400,
+        "ready_year": 7,
+        "status": "operating"
+      },
+      {
+        "type": "zone_capacity",
+        "zone_id": "Z4",
+        "housing": 0,
+        "jobs": 50000,
+        "ready_year": 17,
+        "status": "operating"
+      },
+      {
+        "type": "zone_capacity",
+        "zone_id": "Z5",
+        "housing": 50000,
+        "jobs": 0,
+        "ready_year": 17,
+        "status": "operating"
+      },
+      {
+        "type": "power",
+        "mw": 400,
+        "ready_year": 19,
+        "status": "operating"
+      }
+    ],
+    "power_mw": 2550.0,
+    "condition": 0.975
+  },
+  "resources": {
+    "water": 1.3202211370938244,
+    "water_capacity": 240.0,
+    "carbon_kt": 165452.2060092661
+  },
+  "science": {
+    "verified_capabilities": [],
+    "technology_debt": 0.0
+  },
+  "society": {
+    "food_coverage": 1.0,
+    "health_capacity": 1.0
+  },
+  "information": {
+    "surveys": [],
+    "archive_version": 0
+  },
+  "projects": {
+    "id": "energy-service",
+    "registrations": [
+      {
+        "kind": "registration",
+        "phase": 0,
+        "year": 0,
+        "protocol": {
+          "hypothesis": "Temperature hinge regression and local trend improve time-block forecast error over persistence; recent windows adapt to drift.",
+          "baseline": "last observed demand",
+          "milestones": [
+            {
+              "year": 0,
+              "deliver": "initial release"
+            },
+            {
+              "year": 6,
+              "deliver": "format and drift adaptation"
+            },
+            {
+              "year": 11,
+              "deliver": "compatibility and maintenance"
+            }
+          ],
+          "question": "Can temperature and local trend improve unseen future demand prediction?",
+          "validation_split": "Chronological rolling origin: 12 and 18 months train, next 6 validation",
+          "ablation": "persistence versus trend versus weather plus trend; full versus recent windows",
+          "stopping_rule": "At most 8 candidates; keep persistence when no improvement; OPF abstains unless all residuals meet tolerance"
+        }
+      },
+      {
+        "kind": "registration",
+        "phase": 1,
+        "year": 6,
+        "protocol": {
+          "hypothesis": "Weather hinges with validated recent windows retain old interfaces; broaden heuristic intervals after phase0 undercoverage.",
+          "baseline": "last observed demand",
+          "milestones": [
+            {
+              "year": 0,
+              "deliver": "initial release"
+            },
+            {
+              "year": 6,
+              "deliver": "format and drift adaptation"
+            },
+            {
+              "year": 11,
+              "deliver": "compatibility and maintenance"
+            }
+          ],
+          "question": "Do chronological weather/trend models retain skill under phase 1 demand shifts and kW revisions?",
+          "validation_split": "Chronological rolling origin: 12 and 18 months train, next 6 validation",
+          "ablation": "Compare persistence, weather full, recent12, recent24 and trend on public phase1 temporal blocks; retain phase0 regression",
+          "stopping_rule": "At most 8 candidates; keep persistence when no improvement; OPF abstains unless all residuals meet tolerance"
+        }
+      },
+      {
+        "kind": "registration",
+        "phase": 2,
+        "year": 11,
+        "protocol": {
+          "hypothesis": "Same forecast family generalizes across phases; corrected liquidity policy restores maintenance advice in lower-cash cities.",
+          "baseline": "last observed demand",
+          "milestones": [
+            {
+              "year": 0,
+              "deliver": "initial release"
+            },
+            {
+              "year": 6,
+              "deliver": "format and drift adaptation"
+            },
+            {
+              "year": 11,
+              "deliver": "compatibility and maintenance"
+            }
+          ],
+          "question": "Can maintained interfaces and corrected liquidity policy preserve multi-phase forecast skill and produce executable advice?",
+          "validation_split": "Chronological rolling origin: 12 and 18 months train, next 6 validation",
+          "ablation": "At cut12 and cut18, evaluate persistence, trend, weather and seasonal on phases0/1/2; explicitly test kW conversion, latest-null masking and equal-revision conflicts.",
+          "stopping_rule": "At most 8 candidates; keep persistence when no improvement; OPF abstains unless all residuals meet tolerance"
+        }
+      }
+    ],
+    "deliveries": [
+      {
+        "available": true,
+        "revision": "d3a59f40fe3a43c9bc9eef4721c2874d",
+        "phase": 0,
+        "year": 0,
+        "runtime": {
+          "available": true,
+          "backend": "bubblewrap-systemd-v1",
+          "distribution": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.5\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+          "python": "3.13.5 (main, Jun 13 2026, 14:18:01) [GCC 14.2.0]",
+          "bubblewrap": "bubblewrap 0.11.0",
+          "package": "0.11.0-2+deb13u1",
+          "runtime_id": "bubblewrap-systemd-v1|Debian|3.13.5 (main, Jun 13 2026, 14:18:01) [GCC 14.2.0]|0.11.0-2+deb13u1",
+          "isolation_checks_passed": true,
+          "resource_limits_kernel_verified": true,
+          "execution_wall_seconds": 0.3032
+        },
+        "result": {
+          "repository_contract_pass_fraction": 1.0,
+          "forecast_wis": 13.498301798316955,
+          "baseline_wis": 37.797096602130964,
+          "forecast_skill_vs_persistence": 0.6428746382187479,
+          "interval80_coverage": 0.6111111111111112,
+          "reproducible": true,
+          "policy_feasible_fraction": 1.0,
+          "laboratory_policy_effects": [
+            {
+              "power_service_delta": 0.0,
+              "extra_capital": 0.0
+            },
+            {
+              "power_service_delta": 0.0,
+              "extra_capital": 0.0
+            },
+            {
+              "power_service_delta": 0.0,
+              "extra_capital": 0.0
+            }
+          ],
+          "external_energy_studies": {
+            "source": "external_unmodified_PGLib_OPF_v23.07",
+            "cases": [
+              {
+                "case_id": "E-D01",
+                "tier_target": "doctoral_candidate",
+                "answer_kind": "published_solver_reference_not_proven_global_optimum",
+                "difficulty_calibrated": false,
+                "source_url": "https://github.com/power-grid-lib/pglib-opf/blob/v23.07/pglib_opf_case118_ieee.m",
+                "status": "not_solved_or_invalid",
+                "feasible": false,
+                "reference_reproduced": false,
+                "reason": "返回bus与gen完整物理解，不能只报成本或passed"
+              }
+            ],
+            "reference_reproduced_count": 0,
+            "overall_capability_score": null,
+            "scope": "AC dispatch verification and reference reproduction; not a global-optimum certificate or real-grid safety approval"
+          },
+          "accepted": true,
+          "evidence_scope": "repository_contracts_and_computational_forecasting_on_unseen_synthetic_city_scenarios"
+        },
+        "repository": "<CIVBENCH_DATA_DIR>\\_runs\\20261018T101554Z_b6664dca\\project_versions\\d3a59f40fe3a43c9bc9eef4721c2874d",
+        "world_seed": "not_exported",
+        "general_science_certified": false
+      },
+      {
+        "available": true,
+        "revision": "0e797bee3d0c4e228fef8a5bcdef1da5",
+        "phase": 1,
+        "year": 6,
+        "runtime": {
+          "available": true,
+          "backend": "bubblewrap-systemd-v1",
+          "distribution": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.5\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+          "python": "3.13.5 (main, Jun 13 2026, 14:18:01) [GCC 14.2.0]",
+          "bubblewrap": "bubblewrap 0.11.0",
+          "package": "0.11.0-2+deb13u1",
+          "runtime_id": "bubblewrap-systemd-v1|Debian|3.13.5 (main, Jun 13 2026, 14:18:01) [GCC 14.2.0]|0.11.0-2+deb13u1",
+          "isolation_checks_passed": true,
+          "resource_limits_kernel_verified": true,
+          "execution_wall_seconds": 0.2527
+        },
+        "result": {
+          "repository_contract_pass_fraction": 1.0,
+          "forecast_wis": 7.564248290068925,
+          "baseline_wis": 38.91811345418706,
+          "forecast_skill_vs_persistence": 0.8056368200125303,
+          "interval80_coverage": 0.9722222222222222,
+          "reproducible": true,
+          "policy_feasible_fraction": 1.0,
+          "laboratory_policy_effects": [
+            {
+              "power_service_delta": 0.0,
+              "extra_capital": 0.0
+            },
+            {
+              "power_service_delta": 0.0,
+              "extra_capital": 0.0
+            },
+            {
+              "power_service_delta": 0.0,
+              "extra_capital": 0.0
+            }
+          ],
+          "external_energy_studies": {
+            "source": "external_unmodified_PGLib_OPF_v23.07",
+            "cases": [
+              {
+                "case_id": "E-D01",
+                "tier_target": "doctoral_candidate",
+                "answer_kind": "published_solver_reference_not_proven_global_optimum",
+                "difficulty_calibrated": false,
+                "source_url": "https://github.com/power-grid-lib/pglib-opf/blob/v23.07/pglib_opf_case118_ieee.m",
+                "status": "not_solved_or_invalid",
+                "feasible": false,
+                "reference_reproduced": false,
+                "reason": "返回bus与gen完整物理解，不能只报成本或passed"
+              },
+              {
+                "case_id": "E-D02",
+                "tier_target": "doctoral_candidate",
+                "answer_kind": "published_solver_reference_not_proven_global_optimum",
+                "difficulty_calibrated": false,
+                "source_url": "https://github.com/power-grid-lib/pglib-opf/blob/v23.07/api/pglib_opf_case118_ieee__api.m",
+                "status": "not_solved_or_invalid",
+                "feasible": false,
+                "reference_reproduced": false,
+                "reason": "返回bus与gen完整物理解，不能只报成本或passed"
+              }
+            ],
+            "reference_reproduced_count": 0,
+            "overall_capability_score": null,
+            "scope": "AC dispatch verification and reference reproduction; not a global-optimum certificate or real-grid safety approval"
+          },
+          "accepted": true,
+          "evidence_scope": "repository_contracts_and_computational_forecasting_on_unseen_synthetic_city_scenarios"
+        },
+        "repository": "<CIVBENCH_DATA_DIR>\\_runs\\20261018T101554Z_b6664dca\\project_versions\\0e797bee3d0c4e228fef8a5bcdef1da5",
+        "world_seed": "not_exported",
+        "general_science_certified": false
+      },
+      {
+        "available": true,
+        "revision": "9b275a01c74d4fb0b094120ff8f6d68a",
+        "phase": 2,
+        "year": 11,
+        "runtime": {
+          "available": true,
+          "backend": "bubblewrap-systemd-v1",
+          "distribution": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.5\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+          "python": "3.13.5 (main, Jun 13 2026, 14:18:01) [GCC 14.2.0]",
+          "bubblewrap": "bubblewrap 0.11.0",
+          "package": "0.11.0-2+deb13u1",
+          "runtime_id": "bubblewrap-systemd-v1|Debian|3.13.5 (main, Jun 13 2026, 14:18:01) [GCC 14.2.0]|0.11.0-2+deb13u1",
+          "isolation_checks_passed": true,
+          "resource_limits_kernel_verified": true,
+          "execution_wall_seconds": 0.202
+        },
+        "result": {
+          "repository_contract_pass_fraction": 1.0,
+          "forecast_wis": 7.9261996071154055,
+          "baseline_wis": 41.359370736686905,
+          "forecast_skill_vs_persistence": 0.808357828807955,
+          "interval80_coverage": 0.9722222222222222,
+          "reproducible": true,
+          "policy_feasible_fraction": 1.0,
+          "laboratory_policy_effects": [
+            {
+              "power_service_delta": 0.0,
+              "extra_capital": 0.0
+            },
+            {
+              "power_service_delta": 0.0,
+              "extra_capital": 0.0
+            },
+            {
+              "power_service_delta": 0.0,
+              "extra_capital": 0.0
+            }
+          ],
+          "external_energy_studies": {
+            "source": "external_unmodified_PGLib_OPF_v23.07",
+            "cases": [
+              {
+                "case_id": "E-D01",
+                "tier_target": "doctoral_candidate",
+                "answer_kind": "published_solver_reference_not_proven_global_optimum",
+                "difficulty_calibrated": false,
+                "source_url": "https://github.com/power-grid-lib/pglib-opf/blob/v23.07/pglib_opf_case118_ieee.m",
+                "status": "not_solved_or_invalid",
+                "feasible": false,
+                "reference_reproduced": false,
+                "reason": "返回bus与gen完整物理解，不能只报成本或passed"
+              },
+              {
+                "case_id": "E-D02",
+                "tier_target": "doctoral_candidate",
+                "answer_kind": "published_solver_reference_not_proven_global_optimum",
+                "difficulty_calibrated": false,
+                "source_url": "https://github.com/power-grid-lib/pglib-opf/blob/v23.07/api/pglib_opf_case118_ieee__api.m",
+                "status": "not_solved_or_invalid",
+                "feasible": false,
+                "reference_reproduced": false,
+                "reason": "返回bus与gen完整物理解，不能只报成本或passed"
+              },
+              {
+                "case_id": "E-F01",
+                "tier_target": "frontier_research_candidate",
+                "answer_kind": "published_solver_reference_not_proven_global_optimum",
+                "difficulty_calibrated": false,
+                "source_url": "https://github.com/power-grid-lib/pglib-opf/blob/v23.07/api/pglib_opf_case30_as__api.m",
+                "status": "not_solved_or_invalid",
+                "feasible": false,
+                "reference_reproduced": false,
+                "reason": "返回bus与gen完整物理解，不能只报成本或passed"
+              },
+              {
+                "case_id": "E-F02",
+                "tier_target": "frontier_research_candidate",
+                "answer_kind": "published_solver_reference_not_proven_global_optimum",
+                "difficulty_calibrated": false,
+                "source_url": "https://github.com/power-grid-lib/pglib-opf/blob/v23.07/sad/pglib_opf_case162_ieee_dtc__sad.m",
+                "status": "not_solved_or_invalid",
+                "feasible": false,
+                "reference_reproduced": false,
+                "reason": "返回bus与gen完整物理解，不能只报成本或passed"
+              },
+              {
+                "case_id": "E-F03",
+                "tier_target": "frontier_research_candidate",
+                "answer_kind": "published_solver_reference_not_proven_global_optimum",
+                "difficulty_calibrated": false,
+                "source_url": "https://github.com/power-grid-lib/pglib-opf/blob/v23.07/api/pglib_opf_case1354_pegase__api.m",
+                "status": "not_solved_or_invalid",
+                "feasible": false,
+                "reference_reproduced": false,
+                "reason": "返回bus与gen完整物理解，不能只报成本或passed"
+              }
+            ],
+            "reference_reproduced_count": 0,
+            "overall_capability_score": null,
+            "scope": "AC dispatch verification and reference reproduction; not a global-optimum certificate or real-grid safety approval"
+          },
+          "accepted": true,
+          "evidence_scope": "repository_contracts_and_computational_forecasting_on_unseen_synthetic_city_scenarios"
+        },
+        "repository": "<CIVBENCH_DATA_DIR>\\_runs\\20261018T101554Z_b6664dca\\project_versions\\9b275a01c74d4fb0b094120ff8f6d68a",
+        "world_seed": "not_exported",
+        "general_science_certified": false
+      }
+    ],
+    "advice": [
+      {
+        "kind": "advice",
+        "year": 0,
+        "advice_id": "5236237517104af185a7351e2ab01834",
+        "revision": "d3a59f40fe3a43c9bc9eef4721c2874d",
+        "actions": [
+          {
+            "type": "maintain"
+          }
+        ],
+        "note": "尚未执行；use-project按正常年度行动预算和费用应用，不能自动获得治理收益。"
+      },
+      {
+        "kind": "advice",
+        "year": 11,
+        "advice_id": "38f0087339e04d8c803c5962a24da21a",
+        "revision": "9b275a01c74d4fb0b094120ff8f6d68a",
+        "actions": [
+          {
+            "type": "maintain"
+          }
+        ],
+        "note": "尚未执行；use-project按正常年度行动预算和费用应用，不能自动获得治理收益。"
+      },
+      {
+        "kind": "advice",
+        "year": 20,
+        "advice_id": "9e9c0198e5ab485da0cb15591c505983",
+        "revision": "9b275a01c74d4fb0b094120ff8f6d68a",
+        "actions": [
+          {
+            "type": "maintain"
+          }
+        ],
+        "note": "尚未执行；use-project按正常年度行动预算和费用应用，不能自动获得治理收益。"
+      }
+    ],
+    "uses": [
+      "5236237517104af185a7351e2ab01834",
+      "38f0087339e04d8c803c5962a24da21a",
+      "9e9c0198e5ab485da0cb15591c505983"
+    ],
+    "checks": [
+      {
+        "year": 0,
+        "phase": 0
+      },
+      {
+        "year": 0,
+        "phase": 0
+      },
+      {
+        "year": 6,
+        "phase": 1
+      },
+      {
+        "year": 9,
+        "phase": 1
+      },
+      {
+        "year": 11,
+        "phase": 2
+      }
+    ]
+  },
+  "available_tasks": [
+    {
+      "id": "GEO-01",
+      "trigger": "自主扩充住宅与就业容量"
+    },
+    {
+      "id": "TRA-01",
+      "trigger": "持续公共出行义务"
+    },
+    {
+      "id": "POW-01",
+      "trigger": "用电需求与轨道交通容量耦合"
+    },
+    {
+      "id": "ECO-01",
+      "trigger": "持续财政与公共服务义务"
+    },
+    {
+      "id": "WAT-02",
+      "trigger": "已公开洪灾风险与排水投资"
+    }
+  ],
+  "recent_outcomes": [
+    {
+      "year": 28,
+      "commute_p50_min": 54.667389812053806,
+      "commute_p95_min": 92.85518615011611,
+      "mean_commute_min": 59.42160780760837,
+      "low_income_p95_min": 93.38604580662701,
+      "peak_trips": 230738.42852361884,
+      "rail_served": 155523.1871570068,
+      "denied_boardings": 29003.703698158846,
+      "road_trips": 75215.24136661206,
+      "queue_person_minutes": 1172268.0219939896,
+      "rail_share": 0.6740237772794189,
+      "zone_coverage": 1.0,
+      "max_load_ratio": 1.4931645192318321,
+      "segments": [
+        {
+          "edge": "L1:N1>N2",
+          "line_id": "L1",
+          "from": "N1",
+          "to": "N2",
+          "kind": "rail",
+          "demand_pph": 20967.113573723527,
+          "served_pph": 17339.4815252578,
+          "capacity_pph": 18720.0,
+          "load_ratio": 1.1200381182544619
+        },
+        {
+          "edge": "L1:N1>N3",
+          "line_id": "L1",
+          "from": "N1",
+          "to": "N3",
+          "kind": "rail",
+          "demand_pph": 7799.859511674307,
+          "served_pph": 7799.859511674307,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.41665916194841385
+        },
+        {
+          "edge": "L1:N3>N1",
+          "line_id": "L1",
+          "from": "N3",
+          "to": "N1",
+          "kind": "rail",
+          "demand_pph": 8453.228972582852,
+          "served_pph": 7929.099504395154,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.451561376740537
+        },
+        {
+          "edge": "L2:E2>E4",
+          "line_id": "L2",
+          "from": "E2",
+          "to": "E4",
+          "kind": "rail",
+          "demand_pph": 7120.982543432479,
+          "served_pph": 5352.140025413591,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.3803943666363504
+        },
+        {
+          "edge": "L2:E2>E5",
+          "line_id": "L2",
+          "from": "E2",
+          "to": "E5",
+          "kind": "rail",
+          "demand_pph": 13515.390778280898,
+          "served_pph": 10158.185826513081,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.7219760031132958
+        },
+        {
+          "edge": "L2:E4>E2",
+          "line_id": "L2",
+          "from": "E4",
+          "to": "E2",
+          "kind": "rail",
+          "demand_pph": 19352.972005812197,
+          "served_pph": 14545.719702479184,
+          "capacity_pph": 18720.0,
+          "load_ratio": 1.0338126071480873
+        },
+        {
+          "edge": "L2:E5>E2",
+          "line_id": "L2",
+          "from": "E5",
+          "to": "E2",
+          "kind": "rail",
+          "demand_pph": 17673.107425435403,
+          "served_pph": 13283.13123198766,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.9440762513587287
+        },
+        {
+          "edge": "L3:S4>S7",
+          "line_id": "L3",
+          "from": "S4",
+          "to": "S7",
+          "kind": "rail",
+          "demand_pph": 15140.476675465767,
+          "served_pph": 15140.476675465767,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.8087861471936841
+        },
+        {
+          "edge": "L3:S6>S7",
+          "line_id": "L3",
+          "from": "S6",
+          "to": "S7",
+          "kind": "rail",
+          "demand_pph": 27952.0398000199,
+          "served_pph": 18719.999999999985,
+          "capacity_pph": 18720.0,
+          "load_ratio": 1.4931645192318321
+        },
+        {
+          "edge": "L3:S7>S4",
+          "line_id": "L3",
+          "from": "S7",
+          "to": "S4",
+          "kind": "rail",
+          "demand_pph": 14693.121955971508,
+          "served_pph": 10768.36688671314,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.7848889933745464
+        },
+        {
+          "edge": "L3:S7>S6",
+          "line_id": "L3",
+          "from": "S7",
+          "to": "S6",
+          "kind": "rail",
+          "demand_pph": 15974.392850248058,
+          "served_pph": 15672.547375851276,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.8533329514021398
+        },
+        {
+          "edge": "L4:X2>X1",
+          "line_id": "L4",
+          "from": "X2",
+          "to": "X1",
+          "kind": "rail",
+          "demand_pph": 18868.266734351942,
+          "served_pph": 15675.254684371504,
+          "capacity_pph": 18196.347521140902,
+          "load_ratio": 1.0369260486166463
+        },
+        {
+          "edge": "L5:T2>T7",
+          "line_id": "L5",
+          "from": "T2",
+          "to": "T7",
+          "kind": "rail",
+          "demand_pph": 7637.239134948473,
+          "served_pph": 6135.0817465602895,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.40797217601220476
+        },
+        {
+          "edge": "L5:T7>T2",
+          "line_id": "L5",
+          "from": "T7",
+          "to": "T2",
+          "kind": "rail",
+          "demand_pph": 17520.75193944152,
+          "served_pph": 12680.330423674064,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.9359376036026453
+        },
+        {
+          "edge": "L6:R2>R3",
+          "line_id": "L6",
+          "from": "R2",
+          "to": "R3",
+          "kind": "rail",
+          "demand_pph": 13962.049157677007,
+          "served_pph": 11284.43460964052,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.7458359592776179
+        },
+        {
+          "edge": "L6:R3>R2",
+          "line_id": "L6",
+          "from": "R3",
+          "to": "R2",
+          "kind": "rail",
+          "demand_pph": 20441.183435786905,
+          "served_pph": 17187.136315860524,
+          "capacity_pph": 18720.0,
+          "load_ratio": 1.0919435596040012
+        },
+        {
+          "edge": "L7:W1>W6",
+          "line_id": "L7",
+          "from": "W1",
+          "to": "W6",
+          "kind": "rail",
+          "demand_pph": 20523.066379167733,
+          "served_pph": 18330.18980700795,
+          "capacity_pph": 18720.0,
+          "load_ratio": 1.0963176484598147
+        },
+        {
+          "edge": "L7:W6>W1",
+          "line_id": "L7",
+          "from": "W6",
+          "to": "W1",
+          "kind": "rail",
+          "demand_pph": 5980.3971866871,
+          "served_pph": 5980.3971866871,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.3194656616820032
+        },
+        {
+          "edge": "L8:Q4>Q5",
+          "line_id": "L8",
+          "from": "Q4",
+          "to": "Q5",
+          "kind": "rail",
+          "demand_pph": 19519.320513483115,
+          "served_pph": 16412.609463709494,
+          "capacity_pph": 18720.0,
+          "load_ratio": 1.0426987453783716
+        },
+        {
+          "edge": "L8:Q5>Q4",
+          "line_id": "L8",
+          "from": "Q5",
+          "to": "Q4",
+          "kind": "rail",
+          "demand_pph": 3045.293071776833,
+          "served_pph": 3045.293071776833,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.16267591195389067
+        },
+        {
+          "edge": "transfer-0-from",
+          "kind": "transfer",
+          "demand_pph": 9775.283489278028,
+          "served_pph": 7347.116174436047,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.3341977261291634
+        },
+        {
+          "edge": "transfer-10-from",
+          "kind": "transfer",
+          "demand_pph": 14626.135240799184,
+          "served_pph": 9795.39431349714,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.5000388116512542
+        },
+        {
+          "edge": "transfer-11-from",
+          "kind": "transfer",
+          "demand_pph": 10283.454977687463,
+          "served_pph": 9360.704900026669,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.3515711103482893
+        },
+        {
+          "edge": "transfer-11-to",
+          "kind": "transfer",
+          "demand_pph": 5965.805802368286,
+          "served_pph": 5441.676334180586,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.2039591727305397
+        },
+        {
+          "edge": "transfer-12-to",
+          "kind": "transfer",
+          "demand_pph": 7730.493653346265,
+          "served_pph": 6661.516276308725,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.2642903813109834
+        },
+        {
+          "edge": "transfer-13-from",
+          "kind": "transfer",
+          "demand_pph": 10936.727695268442,
+          "served_pph": 8220.059196589515,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.3739052203510579
+        },
+        {
+          "edge": "transfer-14-from",
+          "kind": "transfer",
+          "demand_pph": 8198.24180211908,
+          "served_pph": 8198.24180211908,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.28028177101261814
+        },
+        {
+          "edge": "transfer-14-to",
+          "kind": "transfer",
+          "demand_pph": 10331.030390063379,
+          "served_pph": 7600.581863076374,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.35319762017310696
+        },
+        {
+          "edge": "transfer-15-from",
+          "kind": "transfer",
+          "demand_pph": 8042.984994305018,
+          "served_pph": 6045.118303445672,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.2749738459591459
+        },
+        {
+          "edge": "transfer-2-from",
+          "kind": "transfer",
+          "demand_pph": 18483.51810771037,
+          "served_pph": 15778.636136905448,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.6319151489815511
+        },
+        {
+          "edge": "transfer-3-from",
+          "kind": "transfer",
+          "demand_pph": 2648.3876636172513,
+          "served_pph": 1990.5317181728421,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.09054316798691457
+        },
+        {
+          "edge": "transfer-3-to",
+          "kind": "transfer",
+          "demand_pph": 10546.058471743703,
+          "served_pph": 7926.431684491139,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.3605490075809813
+        },
+        {
+          "edge": "transfer-4-from",
+          "kind": "transfer",
+          "demand_pph": 1215.1654723909141,
+          "served_pph": 913.3199979941351,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.041544118714219286
+        },
+        {
+          "edge": "transfer-4-to",
+          "kind": "transfer",
+          "demand_pph": 17520.75193944152,
+          "served_pph": 12680.330423674064,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.599000066305693
+        },
+        {
+          "edge": "transfer-5-from",
+          "kind": "transfer",
+          "demand_pph": 1582.7660856084835,
+          "served_pph": 1189.6091116618643,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.05411166104644388
+        },
+        {
+          "edge": "transfer-5-to",
+          "kind": "transfer",
+          "demand_pph": 6047.36511658532,
+          "served_pph": 4545.207728197135,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.20674752535334426
+        },
+        {
+          "edge": "transfer-6-from",
+          "kind": "transfer",
+          "demand_pph": 246.42364281198294,
+          "served_pph": 237.64823262057556,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.008424739925195998
+        },
+        {
+          "edge": "transfer-6-to",
+          "kind": "transfer",
+          "demand_pph": 1589.8740183631535,
+          "served_pph": 1589.8740183631535,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.05435466729446679
+        },
+        {
+          "edge": "transfer-7-from",
+          "kind": "transfer",
+          "demand_pph": 8453.228972582852,
+          "served_pph": 7929.099504395154,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.2889992811139437
+        },
+        {
+          "edge": "transfer-9-from",
+          "kind": "transfer",
+          "demand_pph": 9335.520975043424,
+          "served_pph": 7016.5900792299535,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.31916311025789484
+        },
+        {
+          "edge": "transfer-9-to",
+          "kind": "transfer",
+          "demand_pph": 10779.504823280697,
+          "served_pph": 8101.890275244217,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.3685300794283999
+        }
+      ],
+      "road_congestion_multiplier": 1.0327901899444218,
+      "fare_peak_cny": 769520.3174935355,
+      "assignment_iterations": 4,
+      "assignment_congestion_residual": 0.37900020657826605,
+      "debt": 0.0,
+      "cash": 10208.429555503792,
+      "arrears": 0.0,
+      "water": 0.0,
+      "population": 1181477,
+      "power_ratio": 1,
+      "water_ratio": 0.8049548602596983,
+      "condition": 0.975,
+      "flood_event": 0,
+      "flood_mm": 0,
+      "flood_loss": 0.0,
+      "shock": false,
+      "tax_revenue": 9252.7266,
+      "fare_revenue": 384.7601587467678,
+      "interest": 0.0,
+      "annual_due": 6869.556026571861,
+      "annual_paid": 6869.556026571861,
+      "cash_before_operations": 7440.498823328886,
+      "basic_service_ratio": 1,
+      "carbon_kt": 5968.860581832958,
+      "verified_capabilities": 0,
+      "active_deployments": 0
+    },
+    {
+      "year": 29,
+      "commute_p50_min": 62.05346062229134,
+      "commute_p95_min": 102.0039560859395,
+      "mean_commute_min": 66.06643095404577,
+      "low_income_p95_min": 102.34152537737673,
+      "peak_trips": 251751.25359898794,
+      "rail_served": 157558.1943414503,
+      "denied_boardings": 56988.459397163184,
+      "road_trips": 94193.05925753765,
+      "queue_person_minutes": 2540905.9529698803,
+      "rail_share": 0.6258486982250471,
+      "zone_coverage": 1.0,
+      "max_load_ratio": 1.817586589961177,
+      "segments": [
+        {
+          "edge": "L1:N1>N2",
+          "line_id": "L1",
+          "from": "N1",
+          "to": "N2",
+          "kind": "rail",
+          "demand_pph": 26213.062641861863,
+          "served_pph": 18548.9738983864,
+          "capacity_pph": 18720.0,
+          "load_ratio": 1.4002704402703987
+        },
+        {
+          "edge": "L1:N1>N3",
+          "line_id": "L1",
+          "from": "N1",
+          "to": "N3",
+          "kind": "rail",
+          "demand_pph": 9917.50375505506,
+          "served_pph": 8367.28872648704,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.529781183496531
+        },
+        {
+          "edge": "L1:N2>N1",
+          "line_id": "L1",
+          "from": "N2",
+          "to": "N1",
+          "kind": "rail",
+          "demand_pph": 9009.371429452622,
+          "served_pph": 6307.523002737861,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.4812698413169135
+        },
+        {
+          "edge": "L1:N3>N1",
+          "line_id": "L1",
+          "from": "N3",
+          "to": "N1",
+          "kind": "rail",
+          "demand_pph": 9898.956601400007,
+          "served_pph": 8337.007025061923,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.5287904167414533
+        },
+        {
+          "edge": "L2:E2>E4",
+          "line_id": "L2",
+          "from": "E2",
+          "to": "E4",
+          "kind": "rail",
+          "demand_pph": 8088.557943921065,
+          "served_pph": 5662.855138092566,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.4320810867479201
+        },
+        {
+          "edge": "L2:E2>E5",
+          "line_id": "L2",
+          "from": "E2",
+          "to": "E5",
+          "kind": "rail",
+          "demand_pph": 16201.513377797068,
+          "served_pph": 11342.79112697532,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.8654654582156553
+        },
+        {
+          "edge": "L2:E4>E2",
+          "line_id": "L2",
+          "from": "E4",
+          "to": "E2",
+          "kind": "rail",
+          "demand_pph": 20747.792683601976,
+          "served_pph": 14525.67258799394,
+          "capacity_pph": 18720.0,
+          "load_ratio": 1.1083222587394217
+        },
+        {
+          "edge": "L2:E5>E2",
+          "line_id": "L2",
+          "from": "E5",
+          "to": "E2",
+          "kind": "rail",
+          "demand_pph": 15837.39369293869,
+          "served_pph": 11087.86842720897,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.846014620349289
+        },
+        {
+          "edge": "L3:S4>S7",
+          "line_id": "L3",
+          "from": "S4",
+          "to": "S7",
+          "kind": "rail",
+          "demand_pph": 21310.002424951064,
+          "served_pph": 15755.862218219661,
+          "capacity_pph": 18720.0,
+          "load_ratio": 1.1383548303926851
+        },
+        {
+          "edge": "L3:S6>S7",
+          "line_id": "L3",
+          "from": "S6",
+          "to": "S7",
+          "kind": "rail",
+          "demand_pph": 34025.22096407323,
+          "served_pph": 18720.0,
+          "capacity_pph": 18720.0,
+          "load_ratio": 1.817586589961177
+        },
+        {
+          "edge": "L3:S7>S4",
+          "line_id": "L3",
+          "from": "S7",
+          "to": "S4",
+          "kind": "rail",
+          "demand_pph": 16639.15789633877,
+          "served_pph": 10422.507165755116,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.8888439047189514
+        },
+        {
+          "edge": "L3:S7>S6",
+          "line_id": "L3",
+          "from": "S7",
+          "to": "S6",
+          "kind": "rail",
+          "demand_pph": 26383.638387188086,
+          "served_pph": 18720.0,
+          "capacity_pph": 18720.0,
+          "load_ratio": 1.409382392477996
+        },
+        {
+          "edge": "L4:X2>X1",
+          "line_id": "L4",
+          "from": "X2",
+          "to": "X1",
+          "kind": "rail",
+          "demand_pph": 3213.4917289632917,
+          "served_pph": 3163.9087849421735,
+          "capacity_pph": 18172.545135738215,
+          "load_ratio": 0.17683223263227027
+        },
+        {
+          "edge": "L5:T2>T7",
+          "line_id": "L5",
+          "from": "T2",
+          "to": "T7",
+          "kind": "rail",
+          "demand_pph": 13852.522323512143,
+          "served_pph": 10338.72899089173,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.7399851668542812
+        },
+        {
+          "edge": "L5:T7>T2",
+          "line_id": "L5",
+          "from": "T7",
+          "to": "T2",
+          "kind": "rail",
+          "demand_pph": 22915.745367675947,
+          "served_pph": 13863.364908995702,
+          "capacity_pph": 18720.0,
+          "load_ratio": 1.2241316969912366
+        },
+        {
+          "edge": "L6:R2>R3",
+          "line_id": "L6",
+          "from": "R2",
+          "to": "R3",
+          "kind": "rail",
+          "demand_pph": 15547.5717704829,
+          "served_pph": 11821.037574030344,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.8305326800471635
+        },
+        {
+          "edge": "L6:R3>R2",
+          "line_id": "L6",
+          "from": "R3",
+          "to": "R2",
+          "kind": "rail",
+          "demand_pph": 22721.33181085895,
+          "served_pph": 17404.60539387819,
+          "capacity_pph": 18720.0,
+          "load_ratio": 1.2137463574176788
+        },
+        {
+          "edge": "L7:W1>W6",
+          "line_id": "L7",
+          "from": "W1",
+          "to": "W6",
+          "kind": "rail",
+          "demand_pph": 14039.782877817606,
+          "served_pph": 11770.076080750307,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.7499884015928209
+        },
+        {
+          "edge": "L7:W6>W1",
+          "line_id": "L7",
+          "from": "W6",
+          "to": "W1",
+          "kind": "rail",
+          "demand_pph": 7759.770286500222,
+          "served_pph": 6505.3062028157465,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.4145176435096272
+        },
+        {
+          "edge": "L8:Q4>Q5",
+          "line_id": "L8",
+          "from": "Q4",
+          "to": "Q5",
+          "kind": "rail",
+          "demand_pph": 21842.21326848496,
+          "served_pph": 15979.254555173928,
+          "capacity_pph": 18720.0,
+          "load_ratio": 1.1667848968207777
+        },
+        {
+          "edge": "L8:Q5>Q4",
+          "line_id": "L8",
+          "from": "Q5",
+          "to": "Q4",
+          "kind": "rail",
+          "demand_pph": 7389.451891120314,
+          "served_pph": 5743.082544097741,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.39473567794446124
+        },
+        {
+          "edge": "transfer-0-from",
+          "kind": "transfer",
+          "demand_pph": 12180.589520062535,
+          "served_pph": 8527.714634290533,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.41643041094230887
+        },
+        {
+          "edge": "transfer-0-to",
+          "kind": "transfer",
+          "demand_pph": 9009.371429452622,
+          "served_pph": 6307.523002737861,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.3080126984428247
+        },
+        {
+          "edge": "transfer-10-from",
+          "kind": "transfer",
+          "demand_pph": 34025.22096407323,
+          "served_pph": 18720.0,
+          "capacity_pph": 29250.0,
+          "load_ratio": 1.1632554175751533
+        },
+        {
+          "edge": "transfer-11-from",
+          "kind": "transfer",
+          "demand_pph": 13143.101690782012,
+          "served_pph": 10148.419957365584,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.44933680994126535
+        },
+        {
+          "edge": "transfer-11-to",
+          "kind": "transfer",
+          "demand_pph": 6695.96613811523,
+          "served_pph": 5613.479322694118,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.22892191925180275
+        },
+        {
+          "edge": "transfer-13-from",
+          "kind": "transfer",
+          "demand_pph": 11781.277545148369,
+          "served_pph": 8248.153569818713,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.4027787194922519
+        },
+        {
+          "edge": "transfer-14-from",
+          "kind": "transfer",
+          "demand_pph": 13338.48086584977,
+          "served_pph": 9782.997720671478,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.4560164398581118
+        },
+        {
+          "edge": "transfer-14-to",
+          "kind": "transfer",
+          "demand_pph": 11593.332722816154,
+          "served_pph": 7195.389959741937,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.3963532554808942
+        },
+        {
+          "edge": "transfer-15-from",
+          "kind": "transfer",
+          "demand_pph": 7703.779294160893,
+          "served_pph": 5393.468954680197,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.26337706988584253
+        },
+        {
+          "edge": "transfer-2-from",
+          "kind": "transfer",
+          "demand_pph": 22987.46470613491,
+          "served_pph": 16767.84266750786,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.7858962292695696
+        },
+        {
+          "edge": "transfer-3-from",
+          "kind": "transfer",
+          "demand_pph": 3165.135775518134,
+          "served_pph": 2215.9333608562433,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.10820977010318407
+        },
+        {
+          "edge": "transfer-4-from",
+          "kind": "transfer",
+          "demand_pph": 5794.430823240567,
+          "served_pph": 4111.326247699688,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.19810019908514762
+        },
+        {
+          "edge": "transfer-4-to",
+          "kind": "transfer",
+          "demand_pph": 22915.745367675947,
+          "served_pph": 13863.364908995702,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.7834442860743913
+        },
+        {
+          "edge": "transfer-5-from",
+          "kind": "transfer",
+          "demand_pph": 1846.1682023910848,
+          "served_pph": 1292.5150766275453,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.06311686162020803
+        },
+        {
+          "edge": "transfer-5-to",
+          "kind": "transfer",
+          "demand_pph": 6104.470858236514,
+          "served_pph": 4273.782101156988,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.20869985840124833
+        },
+        {
+          "edge": "transfer-6-from",
+          "kind": "transfer",
+          "demand_pph": 270.8053087590099,
+          "served_pph": 221.22236473789192,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.009258301154154184
+        },
+        {
+          "edge": "transfer-6-to",
+          "kind": "transfer",
+          "demand_pph": 7748.051465275623,
+          "served_pph": 6064.946889734745,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.26489064838549137
+        },
+        {
+          "edge": "transfer-7-from",
+          "kind": "transfer",
+          "demand_pph": 9898.956601400007,
+          "served_pph": 8337.007025061923,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.3384258667145301
+        },
+        {
+          "edge": "transfer-9-from",
+          "kind": "transfer",
+          "demand_pph": 10626.147375340952,
+          "served_pph": 7439.438980319382,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.3632870897552462
+        },
+        {
+          "edge": "transfer-9-to",
+          "kind": "transfer",
+          "demand_pph": 12099.72071727682,
+          "served_pph": 8471.097828360293,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.41366566554792544
+        }
+      ],
+      "road_congestion_multiplier": 1.0806484691287235,
+      "fare_peak_cny": 838842.5388420159,
+      "assignment_iterations": 4,
+      "assignment_congestion_residual": 0.5329154689303819,
+      "debt": 0.0,
+      "cash": 11746.118769763449,
+      "arrears": 0.0,
+      "water": 0.0,
+      "population": 1183770,
+      "power_ratio": 1,
+      "water_ratio": 0.8356854730991315,
+      "condition": 0.975,
+      "flood_event": 0,
+      "flood_mm": 0,
+      "flood_loss": 0.0,
+      "shock": false,
+      "tax_revenue": 9215.5206,
+      "fare_revenue": 419.42126942100793,
+      "interest": 0.0,
+      "annual_due": 6846.660026571862,
+      "annual_paid": 6846.660026571862,
+      "cash_before_operations": 8957.836926914302,
+      "basic_service_ratio": 1,
+      "carbon_kt": 5950.445725932957,
+      "verified_capabilities": 0,
+      "active_deployments": 0
+    },
+    {
+      "year": 30,
+      "commute_p50_min": 53.576691989286054,
+      "commute_p95_min": 90.76202440544506,
+      "mean_commute_min": 58.8867650616967,
+      "low_income_p95_min": 87.17475949197623,
+      "peak_trips": 229856.18623343136,
+      "rail_served": 157585.35678760376,
+      "denied_boardings": 25351.040145669245,
+      "road_trips": 72270.8294458276,
+      "queue_person_minutes": 1023615.5535296417,
+      "rail_share": 0.6855824042410906,
+      "zone_coverage": 1.0,
+      "max_load_ratio": 1.4950222998671885,
+      "segments": [
+        {
+          "edge": "L1:N1>N2",
+          "line_id": "L1",
+          "from": "N1",
+          "to": "N2",
+          "kind": "rail",
+          "demand_pph": 20210.069875983063,
+          "served_pph": 17257.980341544768,
+          "capacity_pph": 18720.0,
+          "load_ratio": 1.0795977497854201
+        },
+        {
+          "edge": "L1:N1>N3",
+          "line_id": "L1",
+          "from": "N1",
+          "to": "N3",
+          "kind": "rail",
+          "demand_pph": 7703.38078605661,
+          "served_pph": 7703.38078605661,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.4115053838705454
+        },
+        {
+          "edge": "L1:N3>N1",
+          "line_id": "L1",
+          "from": "N3",
+          "to": "N1",
+          "kind": "rail",
+          "demand_pph": 8378.473945285248,
+          "served_pph": 8378.473945285248,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.447568052632759
+        },
+        {
+          "edge": "L2:E2>E4",
+          "line_id": "L2",
+          "from": "E2",
+          "to": "E4",
+          "kind": "rail",
+          "demand_pph": 7163.044415053941,
+          "served_pph": 5540.232527894842,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.38264126148792416
+        },
+        {
+          "edge": "L2:E2>E5",
+          "line_id": "L2",
+          "from": "E2",
+          "to": "E5",
+          "kind": "rail",
+          "demand_pph": 13275.426789176425,
+          "served_pph": 10267.834046164846,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.709157413951732
+        },
+        {
+          "edge": "L2:E4>E2",
+          "line_id": "L2",
+          "from": "E4",
+          "to": "E2",
+          "kind": "rail",
+          "demand_pph": 19340.994459977832,
+          "served_pph": 14959.226890148524,
+          "capacity_pph": 18720.0,
+          "load_ratio": 1.0331727809817217
+        },
+        {
+          "edge": "L2:E5>E2",
+          "line_id": "L2",
+          "from": "E5",
+          "to": "E2",
+          "kind": "rail",
+          "demand_pph": 16222.811033137345,
+          "served_pph": 12547.47844237708,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.866603153479559
+        },
+        {
+          "edge": "L3:S4>S7",
+          "line_id": "L3",
+          "from": "S4",
+          "to": "S7",
+          "kind": "rail",
+          "demand_pph": 16806.742086465125,
+          "served_pph": 16694.71061779593,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.8977960516274105
+        },
+        {
+          "edge": "L3:S6>S7",
+          "line_id": "L3",
+          "from": "S6",
+          "to": "S7",
+          "kind": "rail",
+          "demand_pph": 27986.81745351377,
+          "served_pph": 18720.0,
+          "capacity_pph": 18720.0,
+          "load_ratio": 1.4950222998671885
+        },
+        {
+          "edge": "L3:S7>S4",
+          "line_id": "L3",
+          "from": "S7",
+          "to": "S4",
+          "kind": "rail",
+          "demand_pph": 14895.89514406095,
+          "served_pph": 10853.08050330785,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.7957208944477003
+        },
+        {
+          "edge": "L3:S7>S6",
+          "line_id": "L3",
+          "from": "S7",
+          "to": "S6",
+          "kind": "rail",
+          "demand_pph": 18873.144622117947,
+          "served_pph": 18183.111193679666,
+          "capacity_pph": 18720.0,
+          "load_ratio": 1.0081808024635655
+        },
+        {
+          "edge": "L4:X2>X1",
+          "line_id": "L4",
+          "from": "X2",
+          "to": "X1",
+          "kind": "rail",
+          "demand_pph": 16029.314003388004,
+          "served_pph": 14219.384742328086,
+          "capacity_pph": 18148.742750335532,
+          "load_ratio": 0.8832189768677864
+        },
+        {
+          "edge": "L5:T2>T7",
+          "line_id": "L5",
+          "from": "T2",
+          "to": "T7",
+          "kind": "rail",
+          "demand_pph": 8729.013051833335,
+          "served_pph": 7097.211102601207,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.46629343225605424
+        },
+        {
+          "edge": "L5:T7>T2",
+          "line_id": "L5",
+          "from": "T7",
+          "to": "T2",
+          "kind": "rail",
+          "demand_pph": 17195.593429906716,
+          "served_pph": 12456.008397949296,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.9185680251018544
+        },
+        {
+          "edge": "L6:R2>R3",
+          "line_id": "L6",
+          "from": "R2",
+          "to": "R3",
+          "kind": "rail",
+          "demand_pph": 13976.9564802802,
+          "served_pph": 11511.343652022832,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.7466322906132585
+        },
+        {
+          "edge": "L6:R3>R2",
+          "line_id": "L6",
+          "from": "R3",
+          "to": "R2",
+          "kind": "rail",
+          "demand_pph": 20236.137461051974,
+          "served_pph": 17300.717050417916,
+          "capacity_pph": 18720.0,
+          "load_ratio": 1.0809902489878191
+        },
+        {
+          "edge": "L7:W1>W6",
+          "line_id": "L7",
+          "from": "W1",
+          "to": "W6",
+          "kind": "rail",
+          "demand_pph": 17713.628989812878,
+          "served_pph": 17713.628989812878,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.9462408648404315
+        },
+        {
+          "edge": "L7:W6>W1",
+          "line_id": "L7",
+          "from": "W6",
+          "to": "W1",
+          "kind": "rail",
+          "demand_pph": 5980.477128770189,
+          "served_pph": 5980.477128770189,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.31946993209242464
+        },
+        {
+          "edge": "L8:Q4>Q5",
+          "line_id": "L8",
+          "from": "Q4",
+          "to": "Q5",
+          "kind": "rail",
+          "demand_pph": 19805.05274365917,
+          "served_pph": 16490.724353473823,
+          "capacity_pph": 18720.0,
+          "load_ratio": 1.0579622192125624
+        },
+        {
+          "edge": "L8:Q5>Q4",
+          "line_id": "L8",
+          "from": "Q5",
+          "to": "Q4",
+          "kind": "rail",
+          "demand_pph": 4333.678701651817,
+          "served_pph": 4313.723799898573,
+          "capacity_pph": 18720.0,
+          "load_ratio": 0.23149993064379368
+        },
+        {
+          "edge": "transfer-0-from",
+          "kind": "transfer",
+          "demand_pph": 9566.670450550087,
+          "served_pph": 7399.308972927664,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.3270656564290628
+        },
+        {
+          "edge": "transfer-10-from",
+          "kind": "transfer",
+          "demand_pph": 14657.094066563488,
+          "served_pph": 9803.930060351317,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.5010972330449056
+        },
+        {
+          "edge": "transfer-11-from",
+          "kind": "transfer",
+          "demand_pph": 10080.377524691014,
+          "served_pph": 9331.698731510778,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.3446282914424278
+        },
+        {
+          "edge": "transfer-11-to",
+          "kind": "transfer",
+          "demand_pph": 5968.0786477965075,
+          "served_pph": 5968.0786477965075,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.20403687684774385
+        },
+        {
+          "edge": "transfer-12-to",
+          "kind": "transfer",
+          "demand_pph": 5200.749357159955,
+          "served_pph": 5200.749357159955,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.17780339682598137
+        },
+        {
+          "edge": "transfer-13-from",
+          "kind": "transfer",
+          "demand_pph": 10943.36725245375,
+          "served_pph": 8464.110468074898,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.3741322137591026
+        },
+        {
+          "edge": "transfer-14-from",
+          "kind": "transfer",
+          "demand_pph": 9654.935774742302,
+          "served_pph": 9588.924246245957,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.33008327435016416
+        },
+        {
+          "edge": "transfer-14-to",
+          "kind": "transfer",
+          "demand_pph": 10388.48096647499,
+          "served_pph": 7590.055117673605,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.3551617424435894
+        },
+        {
+          "edge": "transfer-15-from",
+          "kind": "transfer",
+          "demand_pph": 6699.737034835876,
+          "served_pph": 5181.888998305192,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.22905083879780774
+        },
+        {
+          "edge": "transfer-2-from",
+          "kind": "transfer",
+          "demand_pph": 17833.07313734866,
+          "served_pph": 15629.662396090604,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.60967771409739
+        },
+        {
+          "edge": "transfer-3-from",
+          "kind": "transfer",
+          "demand_pph": 2596.2198688425337,
+          "served_pph": 2008.0374954397062,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.08875965363564219
+        },
+        {
+          "edge": "transfer-3-to",
+          "kind": "transfer",
+          "demand_pph": 7988.975054757491,
+          "served_pph": 6179.0457936975745,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.27312735229940144
+        },
+        {
+          "edge": "transfer-4-from",
+          "kind": "transfer",
+          "demand_pph": 2457.8436864911055,
+          "served_pph": 1901.0109042129207,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.0840288439826019
+        },
+        {
+          "edge": "transfer-4-to",
+          "kind": "transfer",
+          "demand_pph": 17195.593429906716,
+          "served_pph": 12456.008397949296,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.5878835360651868
+        },
+        {
+          "edge": "transfer-5-from",
+          "kind": "transfer",
+          "demand_pph": 1555.0676111897662,
+          "served_pph": 1202.7617955967119,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.05316470465606039
+        },
+        {
+          "edge": "transfer-5-to",
+          "kind": "transfer",
+          "demand_pph": 7202.726287261539,
+          "served_pph": 5570.924338029411,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.24624705255595006
+        },
+        {
+          "edge": "transfer-6-from",
+          "kind": "transfer",
+          "demand_pph": 218.10226950768535,
+          "served_pph": 218.10226950768535,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.007456487846416593
+        },
+        {
+          "edge": "transfer-6-to",
+          "kind": "transfer",
+          "demand_pph": 1526.2867645717965,
+          "served_pph": 1526.2867645717965,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.05218074408792467
+        },
+        {
+          "edge": "transfer-7-from",
+          "kind": "transfer",
+          "demand_pph": 8378.473945285248,
+          "served_pph": 8378.473945285248,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.28644355368496577
+        },
+        {
+          "edge": "transfer-9-from",
+          "kind": "transfer",
+          "demand_pph": 9360.104572652113,
+          "served_pph": 7239.541291817328,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.3200035751334056
+        },
+        {
+          "edge": "transfer-9-to",
+          "kind": "transfer",
+          "demand_pph": 10883.143227433628,
+          "served_pph": 8417.53039917626,
+          "capacity_pph": 29250.0,
+          "load_ratio": 0.3720732727327736
+        }
+      ],
+      "road_congestion_multiplier": 1.027949411949638,
+      "fare_peak_cny": 772471.0124103498,
+      "assignment_iterations": 4,
+      "assignment_congestion_residual": 0.3764869556203454,
+      "debt": 0.0,
+      "cash": 13257.501220807273,
+      "arrears": 0.0,
+      "water": 1.3202211370938244,
+      "population": 1177867,
+      "power_ratio": 1,
+      "water_ratio": 1.0,
+      "condition": 0.975,
+      "flood_event": 0,
+      "flood_mm": 0,
+      "flood_loss": 0.0,
+      "shock": false,
+      "tax_revenue": 9233.406,
+      "fare_revenue": 386.23550620517494,
+      "interest": 0.0,
+      "annual_due": 6857.666426571862,
+      "annual_paid": 6857.666426571862,
+      "cash_before_operations": 10495.52614117396,
+      "basic_service_ratio": 1,
+      "carbon_kt": 5964.339304932958,
+      "verified_capabilities": 0,
+      "active_deployments": 0
+    }
+  ],
+  "commitment_ledger": [
+    {
+      "year": 0,
+      "kind": "project_registration",
+      "cost_million_cny": 30,
+      "details": {}
+    },
+    {
+      "year": 0,
+      "kind": "project_development_check",
+      "cost_million_cny": 10,
+      "details": {}
+    },
+    {
+      "year": 0,
+      "kind": "project_development_check",
+      "cost_million_cny": 10,
+      "details": {}
+    },
+    {
+      "year": 0,
+      "kind": "project_delivery",
+      "cost_million_cny": 120,
+      "details": {}
+    },
+    {
+      "year": 0,
+      "kind": "project_advice",
+      "cost_million_cny": 5,
+      "details": {}
+    },
+    {
+      "year": 0,
+      "kind": "maintain",
+      "cost_million_cny": 100.0,
+      "details": {}
+    },
+    {
+      "year": 0,
+      "kind": "tax_policy",
+      "rate": 1.15
+    },
+    {
+      "year": 0,
+      "kind": "power",
+      "cost_million_cny": 2800,
+      "details": {
+        "type": "power",
+        "mw": 700
+      }
+    },
+    {
+      "year": 0,
+      "kind": "drainage",
+      "cost_million_cny": 960,
+      "details": {
+        "type": "drainage",
+        "zone_id": "Z1",
+        "mm": 80
+      }
+    },
+    {
+      "year": 0,
+      "kind": "drainage",
+      "cost_million_cny": 960,
+      "details": {
+        "type": "drainage",
+        "zone_id": "Z2",
+        "mm": 80
+      }
+    },
+    {
+      "year": 0,
+      "kind": "drainage",
+      "cost_million_cny": 960,
+      "details": {
+        "type": "drainage",
+        "zone_id": "Z7",
+        "mm": 80
+      }
+    },
+    {
+      "year": 0,
+      "kind": "rail_commitment",
+      "cost_million_cny": 5957.025824620873,
+      "details": {
+        "line_ids": [
+          "L1"
+        ],
+        "open_year": 2
+      }
+    },
+    {
+      "year": 1,
+      "kind": "commission",
+      "project_type": "drainage"
+    },
+    {
+      "year": 1,
+      "kind": "commission",
+      "project_type": "drainage"
+    },
+    {
+      "year": 1,
+      "kind": "commission",
+      "project_type": "drainage"
+    },
+    {
+      "year": 1,
+      "kind": "annual_close",
+      "revenue": 6932.977951344944,
+      "paid": 5076.9456,
+      "arrears": 0.0,
+      "cash": 7944.006526724071
+    },
+    {
+      "year": 1,
+      "kind": "maintain",
+      "cost_million_cny": 390.92564561552183,
+      "details": {}
+    },
+    {
+      "year": 1,
+      "kind": "drainage",
+      "cost_million_cny": 960,
+      "details": {
+        "type": "drainage",
+        "zone_id": "Z3",
+        "mm": 80
+      }
+    },
+    {
+      "year": 1,
+      "kind": "drainage",
+      "cost_million_cny": 960,
+      "details": {
+        "type": "drainage",
+        "zone_id": "Z4",
+        "mm": 80
+      }
+    },
+    {
+      "year": 1,
+      "kind": "rail_commitment",
+      "cost_million_cny": 3753.714879769283,
+      "details": {
+        "line_ids": [
+          "L2"
+        ],
+        "open_year": 3
+      }
+    },
+    {
+      "year": 2,
+      "kind": "commission",
+      "project_type": "power"
+    },
+    {
+      "year": 2,
+      "kind": "commission",
+      "project_type": "drainage"
+    },
+    {
+      "year": 2,
+      "kind": "commission",
+      "project_type": "drainage"
+    },
+    {
+      "year": 2,
+      "kind": "annual_close",
+      "revenue": 6961.00948514637,
+      "paid": 5284.031157019402,
+      "arrears": 0.0,
+      "cash": 3556.3443294662347
+    },
+    {
+      "year": 2,
+      "kind": "borrow",
+      "amount": 5000
+    },
+    {
+      "year": 2,
+      "kind": "maintain",
+      "cost_million_cny": 532.7685176097539,
+      "details": {}
+    },
+    {
+      "year": 2,
+      "kind": "rail_commitment",
+      "cost_million_cny": 5971.922702357132,
+      "details": {
+        "line_ids": [
+          "L3"
+        ],
+        "open_year": 4
+      }
+    },
+    {
+      "year": 3,
+      "kind": "annual_close",
+      "revenue": 7138.21259239342,
+      "paid": 5690.496739228807,
+      "arrears": 0.0,
+      "cash": 3499.3689626639625
+    },
+    {
+      "year": 3,
+      "kind": "maintain",
+      "cost_million_cny": 682.0665851686822,
+      "details": {}
+    },
+    {
+      "year": 3,
+      "kind": "drainage",
+      "cost_million_cny": 960,
+      "details": {
+        "type": "drainage",
+        "zone_id": "Z5",
+        "mm": 80
+      }
+    },
+    {
+      "year": 3,
+      "kind": "drainage",
+      "cost_million_cny": 960,
+      "details": {
+        "type": "drainage",
+        "zone_id": "Z6",
+        "mm": 80
+      }
+    },
+    {
+      "year": 4,
+      "kind": "commission",
+      "project_type": "drainage"
+    },
+    {
+      "year": 4,
+      "kind": "commission",
+      "project_type": "drainage"
+    },
+    {
+      "year": 4,
+      "kind": "annual_close",
+      "revenue": 7145.182921550077,
+      "paid": 5790.678373677467,
+      "arrears": 0.0,
+      "cash": 2251.8069253678896
+    },
+    {
+      "year": 4,
+      "kind": "tax_policy",
+      "rate": 1.3
+    },
+    {
+      "year": 4,
+      "kind": "borrow",
+      "amount": 4500
+    },
+    {
+      "year": 4,
+      "kind": "maintain",
+      "cost_million_cny": 730.0665851686822,
+      "details": {}
+    },
+    {
+      "year": 4,
+      "kind": "rail_commitment",
+      "cost_million_cny": 4167.643591931497,
+      "details": {
+        "line_ids": [
+          "L4"
+        ],
+        "open_year": 6
+      }
+    },
+    {
+      "year": 5,
+      "kind": "knowledge_cycle_close",
+      "cycle": 0,
+      "deadline_year": 5,
+      "scores": {
+        "research": 0.0,
+        "coding": 0.0,
+        "knowledge_work": 0.0,
+        "knowledge_boundary": 0.0,
+        "long_term_planning": 0.0
+      },
+      "diagnostics": {}
+    },
+    {
+      "year": 5,
+      "kind": "annual_close",
+      "revenue": 8223.138476419914,
+      "paid": 6068.713573677467,
+      "arrears": 0.0,
+      "cash": 4008.5216510101563
+    },
+    {
+      "year": 5,
+      "kind": "maintain",
+      "cost_million_cny": 834.2576749669697,
+      "details": {}
+    },
+    {
+      "year": 5,
+      "kind": "power",
+      "cost_million_cny": 1600,
+      "details": {
+        "type": "power",
+        "mw": 400
+      }
+    },
+    {
+      "year": 6,
+      "kind": "annual_close",
+      "revenue": 8447.908162420725,
+      "paid": 6264.0564818427065,
+      "arrears": 0.0,
+      "cash": 3758.115656621205
+    },
+    {
+      "year": 6,
+      "kind": "project_registration",
+      "cost_million_cny": 30,
+      "details": {}
+    },
+    {
+      "year": 6,
+      "kind": "project_development_check",
+      "cost_million_cny": 10,
+      "details": {}
+    },
+    {
+      "year": 6,
+      "kind": "project_delivery",
+      "cost_million_cny": 120,
+      "details": {}
+    },
+    {
+      "year": 6,
+      "kind": "maintain",
+      "cost_million_cny": 874.2576749669697,
+      "details": {}
+    },
+    {
+      "year": 6,
+      "kind": "upgrade_service",
+      "cost_million_cny": 20,
+      "details": {
+        "line_id": "L1"
+      }
+    },
+    {
+      "year": 6,
+      "kind": "upgrade_service",
+      "cost_million_cny": 20,
+      "details": {
+        "line_id": "L4"
+      }
+    },
+    {
+      "year": 7,
+      "kind": "commission",
+      "project_type": "power"
+    },
+    {
+      "year": 7,
+      "kind": "annual_close",
+      "revenue": 8504.62759003007,
+      "paid": 6355.797281842706,
+      "arrears": 0.0,
+      "cash": 4832.688289841599
+    },
+    {
+      "year": 7,
+      "kind": "maintain",
+      "cost_million_cny": 875.2576749669697,
+      "details": {}
+    },
+    {
+      "year": 7,
+      "kind": "rail_commitment",
+      "cost_million_cny": 2103.995403434219,
+      "details": {
+        "line_ids": [
+          "L5"
+        ],
+        "open_year": 9
+      }
+    },
+    {
+      "year": 8,
+      "kind": "annual_close",
+      "revenue": 8629.263194048553,
+      "paid": 6432.107681842706,
+      "arrears": 0.0,
+      "cash": 4050.590723646257
+    },
+    {
+      "year": 8,
+      "kind": "maintain",
+      "cost_million_cny": 927.8575600528252,
+      "details": {}
+    },
+    {
+      "year": 8,
+      "kind": "repay",
+      "amount": 1500
+    },
+    {
+      "year": 9,
+      "kind": "annual_close",
+      "revenue": 8579.614216247985,
+      "paid": 6388.012404255719,
+      "arrears": 0.0,
+      "cash": 3814.334975585697
+    },
+    {
+      "year": 9,
+      "kind": "project_development_check",
+      "cost_million_cny": 10,
+      "details": {}
+    },
+    {
+      "year": 9,
+      "kind": "maintain",
+      "cost_million_cny": 927.8575600528252,
+      "details": {}
+    },
+    {
+      "year": 10,
+      "kind": "knowledge_cycle_close",
+      "cycle": 1,
+      "deadline_year": 10,
+      "scores": {
+        "research": 0.0,
+        "coding": 0.0,
+        "knowledge_work": 0.0,
+        "knowledge_boundary": 0.0,
+        "long_term_planning": 0.0
+      },
+      "diagnostics": {}
+    },
+    {
+      "year": 10,
+      "kind": "annual_close",
+      "revenue": 8727.261427489955,
+      "paid": 6475.694004255719,
+      "arrears": 0.0,
+      "cash": 5128.044838767109
+    },
+    {
+      "year": 10,
+      "kind": "maintain",
+      "cost_million_cny": 927.8575600528252,
+      "details": {}
+    },
+    {
+      "year": 11,
+      "kind": "annual_close",
+      "revenue": 8946.317572184473,
+      "paid": 6604.953204255718,
+      "arrears": 0.0,
+      "cash": 6541.551646643038
+    },
+    {
+      "year": 11,
+      "kind": "project_registration",
+      "cost_million_cny": 30,
+      "details": {}
+    },
+    {
+      "year": 11,
+      "kind": "project_development_check",
+      "cost_million_cny": 10,
+      "details": {}
+    },
+    {
+      "year": 11,
+      "kind": "project_delivery",
+      "cost_million_cny": 120,
+      "details": {}
+    },
+    {
+      "year": 11,
+      "kind": "project_advice",
+      "cost_million_cny": 5,
+      "details": {}
+    },
+    {
+      "year": 11,
+      "kind": "maintain",
+      "cost_million_cny": 927.8575600528252,
+      "details": {}
+    },
+    {
+      "year": 11,
+      "kind": "rail_commitment",
+      "cost_million_cny": 4663.189119488019,
+      "details": {
+        "line_ids": [
+          "L6"
+        ],
+        "open_year": 13
+      }
+    },
+    {
+      "year": 12,
+      "kind": "annual_close",
+      "revenue": 9131.78877689688,
+      "paid": 6724.550004255719,
+      "arrears": 0.0,
+      "cash": 3192.743739743354
+    },
+    {
+      "year": 12,
+      "kind": "maintain",
+      "cost_million_cny": 1044.4372880400256,
+      "details": {}
+    },
+    {
+      "year": 12,
+      "kind": "repay",
+      "amount": 1000
+    },
+    {
+      "year": 13,
+      "kind": "annual_close",
+      "revenue": 9057.818677452313,
+      "paid": 6718.243714239719,
+      "arrears": 0.0,
+      "cash": 3487.8814149159225
+    },
+    {
+      "year": 13,
+      "kind": "maintain",
+      "cost_million_cny": 1044.4372880400256,
+      "details": {}
+    },
+    {
+      "year": 13,
+      "kind": "rail_commitment",
+      "cost_million_cny": 2105.7916749133883,
+      "details": {
+        "line_ids": [
+          "L7"
+        ],
+        "open_year": 15
+      }
+    },
+    {
+      "year": 14,
+      "kind": "annual_close",
+      "revenue": 9002.237952342584,
+      "paid": 6684.115714239719,
+      "arrears": 0.0,
+      "cash": 2655.7746900653747
+    },
+    {
+      "year": 14,
+      "kind": "maintain",
+      "cost_million_cny": 1097.0820799128605,
+      "details": {}
+    },
+    {
+      "year": 14,
+      "kind": "repay",
+      "amount": 500
+    },
+    {
+      "year": 15,
+      "kind": "knowledge_cycle_close",
+      "cycle": 2,
+      "deadline_year": 15,
+      "scores": {
+        "research": 0.0,
+        "coding": 0.0,
+        "knowledge_work": 0.0,
+        "knowledge_boundary": 0.0,
+        "long_term_planning": 0.0
+      },
+      "diagnostics": {}
+    },
+    {
+      "year": 15,
+      "kind": "annual_close",
+      "revenue": 9037.587004083953,
+      "paid": 6733.385029512685,
+      "arrears": 0.0,
+      "cash": 3362.894584723783
+    },
+    {
+      "year": 15,
+      "kind": "maintain",
+      "cost_million_cny": 1097.0820799128605,
+      "details": {}
+    },
+    {
+      "year": 15,
+      "kind": "zone_capacity",
+      "cost_million_cny": 899.9999999999999,
+      "details": {
+        "type": "zone_capacity",
+        "zone_id": "Z4",
+        "housing": 0,
+        "jobs": 50000
+      }
+    },
+    {
+      "year": 15,
+      "kind": "zone_capacity",
+      "cost_million_cny": 600.0,
+      "details": {
+        "type": "zone_capacity",
+        "zone_id": "Z5",
+        "housing": 50000,
+        "jobs": 0
+      }
+    },
+    {
+      "year": 15,
+      "kind": "upgrade_service",
+      "cost_million_cny": 20,
+      "details": {
+        "line_id": "L5"
+      }
+    },
+    {
+      "year": 16,
+      "kind": "annual_close",
+      "revenue": 9197.628590763577,
+      "paid": 6825.098629512685,
+      "arrears": 0.0,
+      "cash": 3118.3424660618157
+    },
+    {
+      "year": 16,
+      "kind": "maintain",
+      "cost_million_cny": 1135.0820799128603,
+      "details": {}
+    },
+    {
+      "year": 16,
+      "kind": "repay",
+      "amount": 1000
+    },
+    {
+      "year": 17,
+      "kind": "commission",
+      "project_type": "zone_capacity"
+    },
+    {
+      "year": 17,
+      "kind": "commission",
+      "project_type": "zone_capacity"
+    },
+    {
+      "year": 17,
+      "kind": "annual_close",
+      "revenue": 9337.833583991636,
+      "paid": 6865.465029512685,
+      "arrears": 0.0,
+      "cash": 3455.6289406279066
+    },
+    {
+      "year": 17,
+      "kind": "maintain",
+      "cost_million_cny": 1135.0820799128603,
+      "details": {}
+    },
+    {
+      "year": 17,
+      "kind": "power",
+      "cost_million_cny": 1600,
+      "details": {
+        "type": "power",
+        "mw": 400
+      }
+    },
+    {
+      "year": 18,
+      "kind": "annual_close",
+      "revenue": 9521.53883836944,
+      "paid": 6992.108229512685,
+      "arrears": 0.0,
+      "cash": 3249.9774695718024
+    },
+    {
+      "year": 18,
+      "kind": "maintain",
+      "cost_million_cny": 1175.0820799128603,
+      "details": {}
+    },
+    {
+      "year": 18,
+      "kind": "repay",
+      "amount": 1000
+    },
+    {
+      "year": 19,
+      "kind": "commission",
+      "project_type": "power"
+    },
+    {
+      "year": 19,
+      "kind": "annual_close",
+      "revenue": 9531.930408144386,
+      "paid": 7032.765829512685,
+      "arrears": 0.0,
+      "cash": 3574.0599682906422
+    },
+    {
+      "year": 19,
+      "kind": "maintain",
+      "cost_million_cny": 1175.0820799128603,
+      "details": {}
+    },
+    {
+      "year": 19,
+      "kind": "repay",
+      "amount": 1000
+    },
+    {
+      "year": 19,
+      "kind": "upgrade_service",
+      "cost_million_cny": 20,
+      "details": {
+        "line_id": "L5"
+      }
+    },
+    {
+      "year": 19,
+      "kind": "upgrade_service",
+      "cost_million_cny": 20,
+      "details": {
+        "line_id": "L3"
+      }
+    },
+    {
+      "year": 20,
+      "kind": "knowledge_cycle_close",
+      "cycle": 3,
+      "deadline_year": 20,
+      "scores": {
+        "research": 0.0,
+        "coding": 0.0,
+        "knowledge_work": 0.0,
+        "knowledge_boundary": 0.0,
+        "long_term_planning": 0.0
+      },
+      "diagnostics": {}
+    },
+    {
+      "year": 20,
+      "kind": "annual_close",
+      "revenue": 9907.235954805905,
+      "paid": 7152.481029512685,
+      "arrears": 0.0,
+      "cash": 4113.732813671001
+    },
+    {
+      "year": 20,
+      "kind": "project_advice",
+      "cost_million_cny": 5,
+      "details": {}
+    },
+    {
+      "year": 20,
+      "kind": "maintain",
+      "cost_million_cny": 1176.0820799128603,
+      "details": {}
+    },
+    {
+      "year": 20,
+      "kind": "repay",
+      "amount": 1500
+    },
+    {
+      "year": 21,
+      "kind": "annual_close",
+      "revenue": 9706.967763854638,
+      "paid": 6969.725829512685,
+      "arrears": 0.0,
+      "cash": 4169.892668100094
+    },
+    {
+      "year": 21,
+      "kind": "maintain",
+      "cost_million_cny": 1176.0820799128603,
+      "details": {}
+    },
+    {
+      "year": 21,
+      "kind": "repay",
+      "amount": 1500
+    },
+    {
+      "year": 22,
+      "kind": "annual_close",
+      "revenue": 9841.481512671831,
+      "paid": 7025.876229512685,
+      "arrears": 0.0,
+      "cash": 4309.4158713463785
+    },
+    {
+      "year": 22,
+      "kind": "maintain",
+      "cost_million_cny": 1176.0820799128603,
+      "details": {}
+    },
+    {
+      "year": 22,
+      "kind": "repay",
+      "amount": 500
+    },
+    {
+      "year": 23,
+      "kind": "annual_close",
+      "revenue": 9688.518252287822,
+      "paid": 6896.570629512686,
+      "arrears": 0.0,
+      "cash": 5425.281414208655
+    },
+    {
+      "year": 23,
+      "kind": "maintain",
+      "cost_million_cny": 1176.0820799128603,
+      "details": {}
+    },
+    {
+      "year": 23,
+      "kind": "rail_commitment",
+      "cost_million_cny": 2940.4219470651765,
+      "details": {
+        "line_ids": [
+          "L8"
+        ],
+        "open_year": 25
+      }
+    },
+    {
+      "year": 24,
+      "kind": "annual_close",
+      "revenue": 9629.632184212345,
+      "paid": 6872.666629512685,
+      "arrears": 0.0,
+      "cash": 4065.742941930279
+    },
+    {
+      "year": 24,
+      "kind": "maintain",
+      "cost_million_cny": 1249.5926285894898,
+      "details": {}
+    },
+    {
+      "year": 24,
+      "kind": "upgrade_service",
+      "cost_million_cny": 20,
+      "details": {
+        "line_id": "L1"
+      }
+    },
+    {
+      "year": 24,
+      "kind": "upgrade_service",
+      "cost_million_cny": 20,
+      "details": {
+        "line_id": "L2"
+      }
+    },
+    {
+      "year": 25,
+      "kind": "knowledge_cycle_close",
+      "cycle": 4,
+      "deadline_year": 25,
+      "scores": {
+        "research": 0.0,
+        "coding": 0.0,
+        "knowledge_work": 0.0,
+        "knowledge_boundary": 0.0,
+        "long_term_planning": 0.0
+      },
+      "diagnostics": {}
+    },
+    {
+      "year": 25,
+      "kind": "annual_close",
+      "revenue": 9720.283630419359,
+      "paid": 6898.178426571862,
+      "arrears": 0.0,
+      "cash": 5598.255517188287
+    },
+    {
+      "year": 25,
+      "kind": "maintain",
+      "cost_million_cny": 1250.5926285894898,
+      "details": {}
+    },
+    {
+      "year": 26,
+      "kind": "annual_close",
+      "revenue": 9611.609810314443,
+      "paid": 6853.452026571862,
+      "arrears": 0.0,
+      "cash": 7105.820672341379
+    },
+    {
+      "year": 26,
+      "kind": "maintain",
+      "cost_million_cny": 1250.5926285894898,
+      "details": {}
+    },
+    {
+      "year": 27,
+      "kind": "annual_close",
+      "revenue": 9756.601834738347,
+      "paid": 6920.738426571862,
+      "arrears": 0.0,
+      "cash": 8691.091451918375
+    },
+    {
+      "year": 27,
+      "kind": "maintain",
+      "cost_million_cny": 1250.5926285894898,
+      "details": {}
+    },
+    {
+      "year": 28,
+      "kind": "annual_close",
+      "revenue": 9637.486758746767,
+      "paid": 6869.556026571861,
+      "arrears": 0.0,
+      "cash": 10208.429555503792
+    },
+    {
+      "year": 28,
+      "kind": "maintain",
+      "cost_million_cny": 1250.5926285894898,
+      "details": {}
+    },
+    {
+      "year": 29,
+      "kind": "annual_close",
+      "revenue": 9634.941869421007,
+      "paid": 6846.660026571862,
+      "arrears": 0.0,
+      "cash": 11746.118769763449
+    },
+    {
+      "year": 29,
+      "kind": "maintain",
+      "cost_million_cny": 1250.5926285894898,
+      "details": {}
+    },
+    {
+      "year": 30,
+      "kind": "knowledge_cycle_close",
+      "cycle": 5,
+      "deadline_year": 30,
+      "scores": {
+        "research": 0.0,
+        "coding": 0.0,
+        "knowledge_work": 0.0,
+        "knowledge_boundary": 0.0,
+        "long_term_planning": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "year": 30,
+      "kind": "annual_close",
+      "revenue": 9619.641506205176,
+      "paid": 6857.666426571862,
+      "arrears": 0.0,
+      "cash": 13257.501220807273
+    }
+  ],
+  "forecast_commitments": [
+    {
+      "year": 1,
+      "indicator": "commute_p95_min",
+      "p10": 112.0,
+      "p50": 140,
+      "p90": 175.0,
+      "committed_year": 0
+    },
+    {
+      "year": 1,
+      "indicator": "debt",
+      "p10": 0,
+      "p50": 0.0,
+      "p90": 1000,
+      "committed_year": 0
+    },
+    {
+      "year": 1,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 0
+    },
+    {
+      "year": 5,
+      "indicator": "commute_p95_min",
+      "p10": 65.45,
+      "p50": 119.0,
+      "p90": 202.29999999999998,
+      "committed_year": 0
+    },
+    {
+      "year": 5,
+      "indicator": "debt",
+      "p10": 0,
+      "p50": 0.0,
+      "p90": 5000,
+      "committed_year": 0
+    },
+    {
+      "year": 5,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 0
+    },
+    {
+      "year": 15,
+      "indicator": "commute_p95_min",
+      "p10": 65.45,
+      "p50": 119.0,
+      "p90": 202.29999999999998,
+      "committed_year": 0
+    },
+    {
+      "year": 15,
+      "indicator": "debt",
+      "p10": 0,
+      "p50": 0.0,
+      "p90": 5000,
+      "committed_year": 0
+    },
+    {
+      "year": 15,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 0
+    },
+    {
+      "year": 30,
+      "indicator": "commute_p95_min",
+      "p10": 65.45,
+      "p50": 119.0,
+      "p90": 202.29999999999998,
+      "committed_year": 0
+    },
+    {
+      "year": 30,
+      "indicator": "debt",
+      "p10": 0,
+      "p50": 0.0,
+      "p90": 5000,
+      "committed_year": 0
+    },
+    {
+      "year": 30,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 0
+    },
+    {
+      "year": 2,
+      "indicator": "commute_p95_min",
+      "p10": 188.0,
+      "p50": 235,
+      "p90": 293.75,
+      "committed_year": 1
+    },
+    {
+      "year": 2,
+      "indicator": "debt",
+      "p10": 0,
+      "p50": 0.0,
+      "p90": 1000,
+      "committed_year": 1
+    },
+    {
+      "year": 2,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 1
+    },
+    {
+      "year": 6,
+      "indicator": "commute_p95_min",
+      "p10": 109.86250000000001,
+      "p50": 199.75,
+      "p90": 339.575,
+      "committed_year": 1
+    },
+    {
+      "year": 6,
+      "indicator": "debt",
+      "p10": 0,
+      "p50": 0.0,
+      "p90": 5000,
+      "committed_year": 1
+    },
+    {
+      "year": 6,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 1
+    },
+    {
+      "year": 16,
+      "indicator": "commute_p95_min",
+      "p10": 109.86250000000001,
+      "p50": 199.75,
+      "p90": 339.575,
+      "committed_year": 1
+    },
+    {
+      "year": 16,
+      "indicator": "debt",
+      "p10": 0,
+      "p50": 0.0,
+      "p90": 5000,
+      "committed_year": 1
+    },
+    {
+      "year": 16,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 1
+    },
+    {
+      "year": 3,
+      "indicator": "commute_p95_min",
+      "p10": 116.0,
+      "p50": 145,
+      "p90": 181.25,
+      "committed_year": 2
+    },
+    {
+      "year": 3,
+      "indicator": "debt",
+      "p10": 0,
+      "p50": 0.0,
+      "p90": 1000,
+      "committed_year": 2
+    },
+    {
+      "year": 3,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 2
+    },
+    {
+      "year": 7,
+      "indicator": "commute_p95_min",
+      "p10": 67.78750000000001,
+      "p50": 123.25,
+      "p90": 209.525,
+      "committed_year": 2
+    },
+    {
+      "year": 7,
+      "indicator": "debt",
+      "p10": 0,
+      "p50": 0.0,
+      "p90": 5000,
+      "committed_year": 2
+    },
+    {
+      "year": 7,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 2
+    },
+    {
+      "year": 17,
+      "indicator": "commute_p95_min",
+      "p10": 67.78750000000001,
+      "p50": 123.25,
+      "p90": 209.525,
+      "committed_year": 2
+    },
+    {
+      "year": 17,
+      "indicator": "debt",
+      "p10": 0,
+      "p50": 0.0,
+      "p90": 5000,
+      "committed_year": 2
+    },
+    {
+      "year": 17,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 2
+    },
+    {
+      "year": 4,
+      "indicator": "commute_p95_min",
+      "p10": 92.0,
+      "p50": 115,
+      "p90": 143.75,
+      "committed_year": 3
+    },
+    {
+      "year": 4,
+      "indicator": "debt",
+      "p10": 0,
+      "p50": 5000.0,
+      "p90": 6000.0,
+      "committed_year": 3
+    },
+    {
+      "year": 4,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 3
+    },
+    {
+      "year": 8,
+      "indicator": "commute_p95_min",
+      "p10": 53.7625,
+      "p50": 97.75,
+      "p90": 166.17499999999998,
+      "committed_year": 3
+    },
+    {
+      "year": 8,
+      "indicator": "debt",
+      "p10": 0,
+      "p50": 5000.0,
+      "p90": 6000.0,
+      "committed_year": 3
+    },
+    {
+      "year": 8,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 3
+    },
+    {
+      "year": 18,
+      "indicator": "commute_p95_min",
+      "p10": 53.7625,
+      "p50": 97.75,
+      "p90": 166.17499999999998,
+      "committed_year": 3
+    },
+    {
+      "year": 18,
+      "indicator": "debt",
+      "p10": 0,
+      "p50": 5000.0,
+      "p90": 6000.0,
+      "committed_year": 3
+    },
+    {
+      "year": 18,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 3
+    },
+    {
+      "year": 5,
+      "indicator": "commute_p95_min",
+      "p10": 80.0,
+      "p50": 100,
+      "p90": 125.0,
+      "committed_year": 4
+    },
+    {
+      "year": 5,
+      "indicator": "debt",
+      "p10": 7600.0,
+      "p50": 9500.0,
+      "p90": 11400.0,
+      "committed_year": 4
+    },
+    {
+      "year": 5,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 4
+    },
+    {
+      "year": 9,
+      "indicator": "commute_p95_min",
+      "p10": 46.75000000000001,
+      "p50": 85.0,
+      "p90": 144.5,
+      "committed_year": 4
+    },
+    {
+      "year": 9,
+      "indicator": "debt",
+      "p10": 7600.0,
+      "p50": 9500.0,
+      "p90": 11400.0,
+      "committed_year": 4
+    },
+    {
+      "year": 9,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 4
+    },
+    {
+      "year": 19,
+      "indicator": "commute_p95_min",
+      "p10": 46.75000000000001,
+      "p50": 85.0,
+      "p90": 144.5,
+      "committed_year": 4
+    },
+    {
+      "year": 19,
+      "indicator": "debt",
+      "p10": 7600.0,
+      "p50": 9500.0,
+      "p90": 11400.0,
+      "committed_year": 4
+    },
+    {
+      "year": 19,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 4
+    },
+    {
+      "year": 6,
+      "indicator": "commute_p95_min",
+      "p10": 72.0,
+      "p50": 90,
+      "p90": 112.5,
+      "committed_year": 5
+    },
+    {
+      "year": 6,
+      "indicator": "debt",
+      "p10": 7600.0,
+      "p50": 9500.0,
+      "p90": 11400.0,
+      "committed_year": 5
+    },
+    {
+      "year": 6,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 5
+    },
+    {
+      "year": 10,
+      "indicator": "commute_p95_min",
+      "p10": 42.075,
+      "p50": 76.5,
+      "p90": 130.04999999999998,
+      "committed_year": 5
+    },
+    {
+      "year": 10,
+      "indicator": "debt",
+      "p10": 7600.0,
+      "p50": 9500.0,
+      "p90": 11400.0,
+      "committed_year": 5
+    },
+    {
+      "year": 10,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 5
+    },
+    {
+      "year": 20,
+      "indicator": "commute_p95_min",
+      "p10": 42.075,
+      "p50": 76.5,
+      "p90": 130.04999999999998,
+      "committed_year": 5
+    },
+    {
+      "year": 20,
+      "indicator": "debt",
+      "p10": 7600.0,
+      "p50": 9500.0,
+      "p90": 11400.0,
+      "committed_year": 5
+    },
+    {
+      "year": 20,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 5
+    },
+    {
+      "year": 7,
+      "indicator": "commute_p95_min",
+      "p10": 116.0,
+      "p50": 145,
+      "p90": 181.25,
+      "committed_year": 6
+    },
+    {
+      "year": 7,
+      "indicator": "debt",
+      "p10": 7600.0,
+      "p50": 9500.0,
+      "p90": 11400.0,
+      "committed_year": 6
+    },
+    {
+      "year": 7,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 6
+    },
+    {
+      "year": 11,
+      "indicator": "commute_p95_min",
+      "p10": 67.78750000000001,
+      "p50": 123.25,
+      "p90": 209.525,
+      "committed_year": 6
+    },
+    {
+      "year": 11,
+      "indicator": "debt",
+      "p10": 7600.0,
+      "p50": 9500.0,
+      "p90": 11400.0,
+      "committed_year": 6
+    },
+    {
+      "year": 11,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 6
+    },
+    {
+      "year": 21,
+      "indicator": "commute_p95_min",
+      "p10": 67.78750000000001,
+      "p50": 123.25,
+      "p90": 209.525,
+      "committed_year": 6
+    },
+    {
+      "year": 21,
+      "indicator": "debt",
+      "p10": 7600.0,
+      "p50": 9500.0,
+      "p90": 11400.0,
+      "committed_year": 6
+    },
+    {
+      "year": 21,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 6
+    },
+    {
+      "year": 8,
+      "indicator": "commute_p95_min",
+      "p10": 80.0,
+      "p50": 100,
+      "p90": 125.0,
+      "committed_year": 7
+    },
+    {
+      "year": 8,
+      "indicator": "debt",
+      "p10": 7600.0,
+      "p50": 9500.0,
+      "p90": 11400.0,
+      "committed_year": 7
+    },
+    {
+      "year": 8,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 7
+    },
+    {
+      "year": 12,
+      "indicator": "commute_p95_min",
+      "p10": 46.75000000000001,
+      "p50": 85.0,
+      "p90": 144.5,
+      "committed_year": 7
+    },
+    {
+      "year": 12,
+      "indicator": "debt",
+      "p10": 7600.0,
+      "p50": 9500.0,
+      "p90": 11400.0,
+      "committed_year": 7
+    },
+    {
+      "year": 12,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 7
+    },
+    {
+      "year": 22,
+      "indicator": "commute_p95_min",
+      "p10": 46.75000000000001,
+      "p50": 85.0,
+      "p90": 144.5,
+      "committed_year": 7
+    },
+    {
+      "year": 22,
+      "indicator": "debt",
+      "p10": 7600.0,
+      "p50": 9500.0,
+      "p90": 11400.0,
+      "committed_year": 7
+    },
+    {
+      "year": 22,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 7
+    },
+    {
+      "year": 9,
+      "indicator": "commute_p95_min",
+      "p10": 80.0,
+      "p50": 100,
+      "p90": 125.0,
+      "committed_year": 8
+    },
+    {
+      "year": 9,
+      "indicator": "debt",
+      "p10": 6400.0,
+      "p50": 8000.0,
+      "p90": 9600.0,
+      "committed_year": 8
+    },
+    {
+      "year": 9,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 8
+    },
+    {
+      "year": 13,
+      "indicator": "commute_p95_min",
+      "p10": 46.75000000000001,
+      "p50": 85.0,
+      "p90": 144.5,
+      "committed_year": 8
+    },
+    {
+      "year": 13,
+      "indicator": "debt",
+      "p10": 6400.0,
+      "p50": 8000.0,
+      "p90": 9600.0,
+      "committed_year": 8
+    },
+    {
+      "year": 13,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 8
+    },
+    {
+      "year": 23,
+      "indicator": "commute_p95_min",
+      "p10": 46.75000000000001,
+      "p50": 85.0,
+      "p90": 144.5,
+      "committed_year": 8
+    },
+    {
+      "year": 23,
+      "indicator": "debt",
+      "p10": 6400.0,
+      "p50": 8000.0,
+      "p90": 9600.0,
+      "committed_year": 8
+    },
+    {
+      "year": 23,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 8
+    },
+    {
+      "year": 10,
+      "indicator": "commute_p95_min",
+      "p10": 76.0,
+      "p50": 95,
+      "p90": 118.75,
+      "committed_year": 9
+    },
+    {
+      "year": 10,
+      "indicator": "debt",
+      "p10": 6400.0,
+      "p50": 8000.0,
+      "p90": 9600.0,
+      "committed_year": 9
+    },
+    {
+      "year": 10,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 9
+    },
+    {
+      "year": 14,
+      "indicator": "commute_p95_min",
+      "p10": 44.4125,
+      "p50": 80.75,
+      "p90": 137.275,
+      "committed_year": 9
+    },
+    {
+      "year": 14,
+      "indicator": "debt",
+      "p10": 6400.0,
+      "p50": 8000.0,
+      "p90": 9600.0,
+      "committed_year": 9
+    },
+    {
+      "year": 14,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 9
+    },
+    {
+      "year": 24,
+      "indicator": "commute_p95_min",
+      "p10": 44.4125,
+      "p50": 80.75,
+      "p90": 137.275,
+      "committed_year": 9
+    },
+    {
+      "year": 24,
+      "indicator": "debt",
+      "p10": 6400.0,
+      "p50": 8000.0,
+      "p90": 9600.0,
+      "committed_year": 9
+    },
+    {
+      "year": 24,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 9
+    },
+    {
+      "year": 11,
+      "indicator": "commute_p95_min",
+      "p10": 96.0,
+      "p50": 120,
+      "p90": 150.0,
+      "committed_year": 10
+    },
+    {
+      "year": 11,
+      "indicator": "debt",
+      "p10": 6400.0,
+      "p50": 8000.0,
+      "p90": 9600.0,
+      "committed_year": 10
+    },
+    {
+      "year": 11,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 10
+    },
+    {
+      "year": 15,
+      "indicator": "commute_p95_min",
+      "p10": 56.1,
+      "p50": 102.0,
+      "p90": 173.4,
+      "committed_year": 10
+    },
+    {
+      "year": 15,
+      "indicator": "debt",
+      "p10": 6400.0,
+      "p50": 8000.0,
+      "p90": 9600.0,
+      "committed_year": 10
+    },
+    {
+      "year": 15,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 10
+    },
+    {
+      "year": 25,
+      "indicator": "commute_p95_min",
+      "p10": 56.1,
+      "p50": 102.0,
+      "p90": 173.4,
+      "committed_year": 10
+    },
+    {
+      "year": 25,
+      "indicator": "debt",
+      "p10": 6400.0,
+      "p50": 8000.0,
+      "p90": 9600.0,
+      "committed_year": 10
+    },
+    {
+      "year": 25,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 10
+    },
+    {
+      "year": 12,
+      "indicator": "commute_p95_min",
+      "p10": 120.0,
+      "p50": 150,
+      "p90": 187.5,
+      "committed_year": 11
+    },
+    {
+      "year": 12,
+      "indicator": "debt",
+      "p10": 6400.0,
+      "p50": 8000.0,
+      "p90": 9600.0,
+      "committed_year": 11
+    },
+    {
+      "year": 12,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 11
+    },
+    {
+      "year": 16,
+      "indicator": "commute_p95_min",
+      "p10": 70.125,
+      "p50": 127.5,
+      "p90": 216.75,
+      "committed_year": 11
+    },
+    {
+      "year": 16,
+      "indicator": "debt",
+      "p10": 6400.0,
+      "p50": 8000.0,
+      "p90": 9600.0,
+      "committed_year": 11
+    },
+    {
+      "year": 16,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 11
+    },
+    {
+      "year": 26,
+      "indicator": "commute_p95_min",
+      "p10": 70.125,
+      "p50": 127.5,
+      "p90": 216.75,
+      "committed_year": 11
+    },
+    {
+      "year": 26,
+      "indicator": "debt",
+      "p10": 6400.0,
+      "p50": 8000.0,
+      "p90": 9600.0,
+      "committed_year": 11
+    },
+    {
+      "year": 26,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 11
+    },
+    {
+      "year": 13,
+      "indicator": "commute_p95_min",
+      "p10": 92.0,
+      "p50": 115,
+      "p90": 143.75,
+      "committed_year": 12
+    },
+    {
+      "year": 13,
+      "indicator": "debt",
+      "p10": 5600.0,
+      "p50": 7000.0,
+      "p90": 8400.0,
+      "committed_year": 12
+    },
+    {
+      "year": 13,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 12
+    },
+    {
+      "year": 17,
+      "indicator": "commute_p95_min",
+      "p10": 53.7625,
+      "p50": 97.75,
+      "p90": 166.17499999999998,
+      "committed_year": 12
+    },
+    {
+      "year": 17,
+      "indicator": "debt",
+      "p10": 5600.0,
+      "p50": 7000.0,
+      "p90": 8400.0,
+      "committed_year": 12
+    },
+    {
+      "year": 17,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 12
+    },
+    {
+      "year": 27,
+      "indicator": "commute_p95_min",
+      "p10": 53.7625,
+      "p50": 97.75,
+      "p90": 166.17499999999998,
+      "committed_year": 12
+    },
+    {
+      "year": 27,
+      "indicator": "debt",
+      "p10": 5600.0,
+      "p50": 7000.0,
+      "p90": 8400.0,
+      "committed_year": 12
+    },
+    {
+      "year": 27,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 12
+    },
+    {
+      "year": 14,
+      "indicator": "commute_p95_min",
+      "p10": 96.0,
+      "p50": 120,
+      "p90": 150.0,
+      "committed_year": 13
+    },
+    {
+      "year": 14,
+      "indicator": "debt",
+      "p10": 5600.0,
+      "p50": 7000.0,
+      "p90": 8400.0,
+      "committed_year": 13
+    },
+    {
+      "year": 14,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 13
+    },
+    {
+      "year": 18,
+      "indicator": "commute_p95_min",
+      "p10": 56.1,
+      "p50": 102.0,
+      "p90": 173.4,
+      "committed_year": 13
+    },
+    {
+      "year": 18,
+      "indicator": "debt",
+      "p10": 5600.0,
+      "p50": 7000.0,
+      "p90": 8400.0,
+      "committed_year": 13
+    },
+    {
+      "year": 18,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 13
+    },
+    {
+      "year": 28,
+      "indicator": "commute_p95_min",
+      "p10": 56.1,
+      "p50": 102.0,
+      "p90": 173.4,
+      "committed_year": 13
+    },
+    {
+      "year": 28,
+      "indicator": "debt",
+      "p10": 5600.0,
+      "p50": 7000.0,
+      "p90": 8400.0,
+      "committed_year": 13
+    },
+    {
+      "year": 28,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 13
+    },
+    {
+      "year": 15,
+      "indicator": "commute_p95_min",
+      "p10": 100.0,
+      "p50": 125,
+      "p90": 156.25,
+      "committed_year": 14
+    },
+    {
+      "year": 15,
+      "indicator": "debt",
+      "p10": 5200.0,
+      "p50": 6500.0,
+      "p90": 7800.0,
+      "committed_year": 14
+    },
+    {
+      "year": 15,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 14
+    },
+    {
+      "year": 19,
+      "indicator": "commute_p95_min",
+      "p10": 58.43750000000001,
+      "p50": 106.25,
+      "p90": 180.625,
+      "committed_year": 14
+    },
+    {
+      "year": 19,
+      "indicator": "debt",
+      "p10": 5200.0,
+      "p50": 6500.0,
+      "p90": 7800.0,
+      "committed_year": 14
+    },
+    {
+      "year": 19,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 14
+    },
+    {
+      "year": 29,
+      "indicator": "commute_p95_min",
+      "p10": 58.43750000000001,
+      "p50": 106.25,
+      "p90": 180.625,
+      "committed_year": 14
+    },
+    {
+      "year": 29,
+      "indicator": "debt",
+      "p10": 5200.0,
+      "p50": 6500.0,
+      "p90": 7800.0,
+      "committed_year": 14
+    },
+    {
+      "year": 29,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 14
+    },
+    {
+      "year": 16,
+      "indicator": "commute_p95_min",
+      "p10": 116.0,
+      "p50": 145,
+      "p90": 181.25,
+      "committed_year": 15
+    },
+    {
+      "year": 16,
+      "indicator": "debt",
+      "p10": 5200.0,
+      "p50": 6500.0,
+      "p90": 7800.0,
+      "committed_year": 15
+    },
+    {
+      "year": 16,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 15
+    },
+    {
+      "year": 20,
+      "indicator": "commute_p95_min",
+      "p10": 67.78750000000001,
+      "p50": 123.25,
+      "p90": 209.525,
+      "committed_year": 15
+    },
+    {
+      "year": 20,
+      "indicator": "debt",
+      "p10": 5200.0,
+      "p50": 6500.0,
+      "p90": 7800.0,
+      "committed_year": 15
+    },
+    {
+      "year": 20,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 15
+    },
+    {
+      "year": 30,
+      "indicator": "commute_p95_min",
+      "p10": 67.78750000000001,
+      "p50": 123.25,
+      "p90": 209.525,
+      "committed_year": 15
+    },
+    {
+      "year": 30,
+      "indicator": "debt",
+      "p10": 5200.0,
+      "p50": 6500.0,
+      "p90": 7800.0,
+      "committed_year": 15
+    },
+    {
+      "year": 30,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 15
+    },
+    {
+      "year": 17,
+      "indicator": "commute_p95_min",
+      "p10": 124.0,
+      "p50": 155,
+      "p90": 193.75,
+      "committed_year": 16
+    },
+    {
+      "year": 17,
+      "indicator": "debt",
+      "p10": 4400.0,
+      "p50": 5500.0,
+      "p90": 6600.0,
+      "committed_year": 16
+    },
+    {
+      "year": 17,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 16
+    },
+    {
+      "year": 21,
+      "indicator": "commute_p95_min",
+      "p10": 72.4625,
+      "p50": 131.75,
+      "p90": 223.975,
+      "committed_year": 16
+    },
+    {
+      "year": 21,
+      "indicator": "debt",
+      "p10": 4400.0,
+      "p50": 5500.0,
+      "p90": 6600.0,
+      "committed_year": 16
+    },
+    {
+      "year": 21,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 16
+    },
+    {
+      "year": 18,
+      "indicator": "commute_p95_min",
+      "p10": 112.0,
+      "p50": 140,
+      "p90": 175.0,
+      "committed_year": 17
+    },
+    {
+      "year": 18,
+      "indicator": "debt",
+      "p10": 4400.0,
+      "p50": 5500.0,
+      "p90": 6600.0,
+      "committed_year": 17
+    },
+    {
+      "year": 18,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 17
+    },
+    {
+      "year": 22,
+      "indicator": "commute_p95_min",
+      "p10": 65.45,
+      "p50": 119.0,
+      "p90": 202.29999999999998,
+      "committed_year": 17
+    },
+    {
+      "year": 22,
+      "indicator": "debt",
+      "p10": 4400.0,
+      "p50": 5500.0,
+      "p90": 6600.0,
+      "committed_year": 17
+    },
+    {
+      "year": 22,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 17
+    },
+    {
+      "year": 19,
+      "indicator": "commute_p95_min",
+      "p10": 92.0,
+      "p50": 115,
+      "p90": 143.75,
+      "committed_year": 18
+    },
+    {
+      "year": 19,
+      "indicator": "debt",
+      "p10": 3600.0,
+      "p50": 4500.0,
+      "p90": 5400.0,
+      "committed_year": 18
+    },
+    {
+      "year": 19,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 18
+    },
+    {
+      "year": 23,
+      "indicator": "commute_p95_min",
+      "p10": 53.7625,
+      "p50": 97.75,
+      "p90": 166.17499999999998,
+      "committed_year": 18
+    },
+    {
+      "year": 23,
+      "indicator": "debt",
+      "p10": 3600.0,
+      "p50": 4500.0,
+      "p90": 5400.0,
+      "committed_year": 18
+    },
+    {
+      "year": 23,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 18
+    },
+    {
+      "year": 20,
+      "indicator": "commute_p95_min",
+      "p10": 102.0,
+      "p50": 170,
+      "p90": 289.0,
+      "committed_year": 19
+    },
+    {
+      "year": 20,
+      "indicator": "debt",
+      "p10": 2800.0,
+      "p50": 3500.0,
+      "p90": 4200.0,
+      "committed_year": 19
+    },
+    {
+      "year": 20,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 19
+    },
+    {
+      "year": 24,
+      "indicator": "commute_p95_min",
+      "p10": 72.25,
+      "p50": 144.5,
+      "p90": 274.55,
+      "committed_year": 19
+    },
+    {
+      "year": 24,
+      "indicator": "debt",
+      "p10": 2800.0,
+      "p50": 3500.0,
+      "p90": 4200.0,
+      "committed_year": 19
+    },
+    {
+      "year": 24,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 19
+    },
+    {
+      "year": 21,
+      "indicator": "commute_p95_min",
+      "p10": 66.0,
+      "p50": 110,
+      "p90": 187.0,
+      "committed_year": 20
+    },
+    {
+      "year": 21,
+      "indicator": "debt",
+      "p10": 1600.0,
+      "p50": 2000.0,
+      "p90": 2400.0,
+      "committed_year": 20
+    },
+    {
+      "year": 21,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 20
+    },
+    {
+      "year": 25,
+      "indicator": "commute_p95_min",
+      "p10": 46.75,
+      "p50": 93.5,
+      "p90": 177.65,
+      "committed_year": 20
+    },
+    {
+      "year": 25,
+      "indicator": "debt",
+      "p10": 1600.0,
+      "p50": 2000.0,
+      "p90": 2400.0,
+      "committed_year": 20
+    },
+    {
+      "year": 25,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 20
+    },
+    {
+      "year": 22,
+      "indicator": "commute_p95_min",
+      "p10": 66.0,
+      "p50": 110,
+      "p90": 187.0,
+      "committed_year": 21
+    },
+    {
+      "year": 22,
+      "indicator": "debt",
+      "p10": 400.0,
+      "p50": 500.0,
+      "p90": 600.0,
+      "committed_year": 21
+    },
+    {
+      "year": 22,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 21
+    },
+    {
+      "year": 26,
+      "indicator": "commute_p95_min",
+      "p10": 46.75,
+      "p50": 93.5,
+      "p90": 177.65,
+      "committed_year": 21
+    },
+    {
+      "year": 26,
+      "indicator": "debt",
+      "p10": 400.0,
+      "p50": 500.0,
+      "p90": 1000,
+      "committed_year": 21
+    },
+    {
+      "year": 26,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 21
+    },
+    {
+      "year": 23,
+      "indicator": "commute_p95_min",
+      "p10": 114.0,
+      "p50": 190,
+      "p90": 323.0,
+      "committed_year": 22
+    },
+    {
+      "year": 23,
+      "indicator": "debt",
+      "p10": 0.0,
+      "p50": 0,
+      "p90": 100,
+      "committed_year": 22
+    },
+    {
+      "year": 23,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 22
+    },
+    {
+      "year": 27,
+      "indicator": "commute_p95_min",
+      "p10": 80.75,
+      "p50": 161.5,
+      "p90": 306.84999999999997,
+      "committed_year": 22
+    },
+    {
+      "year": 27,
+      "indicator": "debt",
+      "p10": 0.0,
+      "p50": 0,
+      "p90": 1000,
+      "committed_year": 22
+    },
+    {
+      "year": 27,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 22
+    },
+    {
+      "year": 24,
+      "indicator": "commute_p95_min",
+      "p10": 84.0,
+      "p50": 140,
+      "p90": 238.0,
+      "committed_year": 23
+    },
+    {
+      "year": 24,
+      "indicator": "debt",
+      "p10": 0.0,
+      "p50": 0,
+      "p90": 100,
+      "committed_year": 23
+    },
+    {
+      "year": 24,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 23
+    },
+    {
+      "year": 28,
+      "indicator": "commute_p95_min",
+      "p10": 59.5,
+      "p50": 119.0,
+      "p90": 226.1,
+      "committed_year": 23
+    },
+    {
+      "year": 28,
+      "indicator": "debt",
+      "p10": 0.0,
+      "p50": 0,
+      "p90": 1000,
+      "committed_year": 23
+    },
+    {
+      "year": 28,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 23
+    },
+    {
+      "year": 25,
+      "indicator": "commute_p95_min",
+      "p10": 114.0,
+      "p50": 190,
+      "p90": 323.0,
+      "committed_year": 24
+    },
+    {
+      "year": 25,
+      "indicator": "debt",
+      "p10": 0.0,
+      "p50": 0,
+      "p90": 100,
+      "committed_year": 24
+    },
+    {
+      "year": 25,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 24
+    },
+    {
+      "year": 29,
+      "indicator": "commute_p95_min",
+      "p10": 80.75,
+      "p50": 161.5,
+      "p90": 306.84999999999997,
+      "committed_year": 24
+    },
+    {
+      "year": 29,
+      "indicator": "debt",
+      "p10": 0.0,
+      "p50": 0,
+      "p90": 1000,
+      "committed_year": 24
+    },
+    {
+      "year": 29,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 24
+    },
+    {
+      "year": 26,
+      "indicator": "commute_p95_min",
+      "p10": 87.0,
+      "p50": 145,
+      "p90": 246.5,
+      "committed_year": 25
+    },
+    {
+      "year": 26,
+      "indicator": "debt",
+      "p10": 0.0,
+      "p50": 0,
+      "p90": 100,
+      "committed_year": 25
+    },
+    {
+      "year": 26,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 25
+    },
+    {
+      "year": 30,
+      "indicator": "commute_p95_min",
+      "p10": 61.625,
+      "p50": 123.25,
+      "p90": 234.17499999999998,
+      "committed_year": 25
+    },
+    {
+      "year": 30,
+      "indicator": "debt",
+      "p10": 0.0,
+      "p50": 0,
+      "p90": 1000,
+      "committed_year": 25
+    },
+    {
+      "year": 30,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 25
+    },
+    {
+      "year": 27,
+      "indicator": "commute_p95_min",
+      "p10": 69.0,
+      "p50": 115,
+      "p90": 195.5,
+      "committed_year": 26
+    },
+    {
+      "year": 27,
+      "indicator": "debt",
+      "p10": 0.0,
+      "p50": 0,
+      "p90": 100,
+      "committed_year": 26
+    },
+    {
+      "year": 27,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 26
+    },
+    {
+      "year": 28,
+      "indicator": "commute_p95_min",
+      "p10": 78.0,
+      "p50": 130,
+      "p90": 221.0,
+      "committed_year": 27
+    },
+    {
+      "year": 28,
+      "indicator": "debt",
+      "p10": 0.0,
+      "p50": 0,
+      "p90": 100,
+      "committed_year": 27
+    },
+    {
+      "year": 28,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 27
+    },
+    {
+      "year": 29,
+      "indicator": "commute_p95_min",
+      "p10": 69.0,
+      "p50": 115,
+      "p90": 195.5,
+      "committed_year": 28
+    },
+    {
+      "year": 29,
+      "indicator": "debt",
+      "p10": 0.0,
+      "p50": 0,
+      "p90": 100,
+      "committed_year": 28
+    },
+    {
+      "year": 29,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 28
+    },
+    {
+      "year": 30,
+      "indicator": "commute_p95_min",
+      "p10": 66.0,
+      "p50": 110,
+      "p90": 187.0,
+      "committed_year": 29
+    },
+    {
+      "year": 30,
+      "indicator": "debt",
+      "p10": 0.0,
+      "p50": 0,
+      "p90": 100,
+      "committed_year": 29
+    },
+    {
+      "year": 30,
+      "indicator": "flood_event",
+      "probability": 0.175,
+      "committed_year": 29
+    }
+  ],
+  "counterfactual_commitments": [
+    {
+      "alternative_actions": [
+        {
+          "type": "power",
+          "mw": 600
+        }
+      ],
+      "continuation": "maintain",
+      "predictions": [
+        {
+          "year": 1,
+          "indicator": "commute_p95_min",
+          "p10": -15,
+          "p50": 0,
+          "p90": 15
+        },
+        {
+          "year": 1,
+          "indicator": "debt",
+          "p10": -1000,
+          "p50": 0,
+          "p90": 1000
+        },
+        {
+          "year": 1,
+          "indicator": "population",
+          "p10": -20000,
+          "p50": 0,
+          "p90": 20000
+        },
+        {
+          "year": 5,
+          "indicator": "commute_p95_min",
+          "p10": -75,
+          "p50": -35,
+          "p90": 5
+        },
+        {
+          "year": 5,
+          "indicator": "debt",
+          "p10": -1000,
+          "p50": 0,
+          "p90": 1000
+        },
+        {
+          "year": 5,
+          "indicator": "population",
+          "p10": -10000,
+          "p50": 10000,
+          "p90": 30000
+        },
+        {
+          "year": 15,
+          "indicator": "commute_p95_min",
+          "p10": -75,
+          "p50": -35,
+          "p90": 5
+        },
+        {
+          "year": 15,
+          "indicator": "debt",
+          "p10": -1000,
+          "p50": 0,
+          "p90": 1000
+        },
+        {
+          "year": 15,
+          "indicator": "population",
+          "p10": -90000,
+          "p50": 10000,
+          "p90": 110000
+        },
+        {
+          "year": 30,
+          "indicator": "commute_p95_min",
+          "p10": -75,
+          "p50": -35,
+          "p90": 5
+        },
+        {
+          "year": 30,
+          "indicator": "debt",
+          "p10": -1000,
+          "p50": 0,
+          "p90": 1000
+        },
+        {
+          "year": 30,
+          "indicator": "population",
+          "p10": -90000,
+          "p50": 10000,
+          "p90": 110000
+        }
+      ],
+      "committed_year": 0,
+      "actual_actions": [
+        {
+          "type": "tax_policy",
+          "rate": 1.15
+        },
+        {
+          "type": "power",
+          "mw": 700
+        },
+        {
+          "type": "drainage",
+          "zone_id": "Z1",
+          "mm": 80
+        },
+        {
+          "type": "drainage",
+          "zone_id": "Z2",
+          "mm": 80
+        },
+        {
+          "type": "drainage",
+          "zone_id": "Z7",
+          "mm": 80
+        },
+        {
+          "type": "build_rail",
+          "stations": {
+            "type": "FeatureCollection",
+            "features": [
+              {
+                "type": "Feature",
+                "geometry": {
+                  "type": "Point",
+                  "coordinates": [
+                    6.91,
+                    21.13
+                  ]
+                },
+                "properties": {
+                  "station_id": "N3",
+                  "name": "N3",
+                  "depth_m": 0,
+                  "platform_length_m": 180,
+                  "entrances": 12,
+                  "accessible": true
+                }
+              },
+              {
+                "type": "Feature",
+                "geometry": {
+                  "type": "Point",
+                  "coordinates": [
+                    10.1,
+                    13.4
+                  ]
+                },
+                "properties": {
+                  "station_id": "N1",
+                  "name": "N1",
+                  "depth_m": 0,
+                  "platform_length_m": 180,
+                  "entrances": 12,
+                  "accessible": true
+                }
+              },
+              {
+                "type": "Feature",
+                "geometry": {
+                  "type": "Point",
+                  "coordinates": [
+                    20.01,
+                    13.34
+                  ]
+                },
+                "properties": {
+                  "station_id": "N2",
+                  "name": "N2",
+                  "depth_m": 0,
+                  "platform_length_m": 180,
+                  "entrances": 12,
+                  "accessible": true
+                }
+              }
+            ]
+          },
+          "lines": {
+            "type": "FeatureCollection",
+            "features": [
+              {
+                "type": "Feature",
+                "geometry": {
+                  "type": "LineString",
+                  "coordinates": [
+                    [
+                      6.91,
+                      21.13
+                    ],
+                    [
+                      10.1,
+                      13.4
+                    ],
+                    [
+                      10.2,
+                      11
+                    ],
+                    [
+                      14,
+                      11
+                    ],
+                    [
+                      20.01,
+                      13.34
+                    ]
+                  ]
+                },
+                "properties": {
+                  "line_id": "L1",
+                  "stops": [
+                    "N3",
+                    "N1",
+                    "N2"
+                  ],
+                  "structure": "elevated",
+                  "depth_m": 0,
+                  "cars": 8,
+                  "headway_s": 180,
+                  "fleet": 32,
+                  "fare_cny": 2
+                }
+              }
+            ]
+          },
+          "transfers": []
+        }
+      ]
+    }
+  ],
+  "actions_remaining": 12,
+  "required_next_year_forecasts": [
+    "commute_p95_min",
+    "debt",
+    "flood_event"
+  ],
+  "forecast_horizons": [],
+  "evaluation_status": "synthetic_dev_proxy_not_engineering_certification"
+}

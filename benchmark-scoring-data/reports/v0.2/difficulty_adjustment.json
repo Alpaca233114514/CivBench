@@ -1,0 +1,102 @@
+{
+  "method": "within_world_baseline_gain",
+  "rows": [
+    {
+      "label": "Astra",
+      "raw_score": 81.9160399121335,
+      "engine_version": "0.1.2-dev",
+      "baselines": {
+        "do_nothing": 46.80874708279548,
+        "greedy": 48.12132286899798,
+        "precautionary": 56.92256798159728,
+        "nominal_search": 69.21890718505978
+      },
+      "rejections": {
+        "do_nothing": 0,
+        "greedy": 0,
+        "precautionary": 0,
+        "nominal_search": 0
+      },
+      "gain_by_baseline": {
+        "do_nothing": 35.10729282933802,
+        "greedy": 33.79471704313552,
+        "precautionary": 24.993471930536217,
+        "nominal_search": 12.697132727073722
+      },
+      "gain_vs_baseline_mean": 26.648153632520874
+    },
+    {
+      "label": "Sol",
+      "raw_score": 79.66923601336232,
+      "engine_version": "0.1.2-dev",
+      "baselines": {
+        "do_nothing": 45.301626071341616,
+        "greedy": 46.969865221690206,
+        "precautionary": 55.5516673750137,
+        "nominal_search": 66.80159715787885
+      },
+      "rejections": {
+        "do_nothing": 0,
+        "greedy": 0,
+        "precautionary": 0,
+        "nominal_search": 0
+      },
+      "gain_by_baseline": {
+        "do_nothing": 34.36760994202071,
+        "greedy": 32.699370791672116,
+        "precautionary": 24.117568638348622,
+        "nominal_search": 12.867638855483477
+      },
+      "gain_vs_baseline_mean": 26.013047056881234
+    },
+    {
+      "label": "DS",
+      "raw_score": 75.44512533026756,
+      "engine_version": "0.1.2-dev",
+      "baselines": {
+        "do_nothing": 48.247159223074306,
+        "greedy": 50.06819857869787,
+        "precautionary": 60.807363872420744,
+        "nominal_search": 71.35300121694083
+      },
+      "rejections": {
+        "do_nothing": 0,
+        "greedy": 0,
+        "precautionary": 0,
+        "nominal_search": 0
+      },
+      "gain_by_baseline": {
+        "do_nothing": 27.197966107193253,
+        "greedy": 25.37692675156969,
+        "precautionary": 14.637761457846814,
+        "nominal_search": 4.092124113326733
+      },
+      "gain_vs_baseline_mean": 17.826194607484126
+    }
+  ],
+  "rank_sensitivity": {
+    "do_nothing": [
+      "Astra",
+      "Sol",
+      "DS"
+    ],
+    "greedy": [
+      "Astra",
+      "Sol",
+      "DS"
+    ],
+    "precautionary": [
+      "Astra",
+      "Sol",
+      "DS"
+    ],
+    "nominal_search": [
+      "Sol",
+      "Astra",
+      "DS"
+    ]
+  },
+  "conditions": "Original engine 0.1.2, each run's own seed/horizon; 4 deterministic policies, zero real model inference.",
+  "formula": "gain=raw_score - baseline_score(same initial world/calendar/engine/horizon)",
+  "claim_boundary": "Baseline-dependent retrospective diagnostic with n=1 per label; does not remove strategy-world interaction or certify model rank."
+}

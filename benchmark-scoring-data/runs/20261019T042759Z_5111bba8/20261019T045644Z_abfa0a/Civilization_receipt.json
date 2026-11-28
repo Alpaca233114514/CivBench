@@ -1,0 +1,33 @@
+{
+  "run_id": "20261019T042759Z_5111bba8",
+  "export_id": "20261019T045644Z_abfa0a",
+  "years": 30,
+  "track": "adaptive",
+  "split": "dev",
+  "model": null,
+  "replay": {
+    "ok": true,
+    "transactions": 46,
+    "differences": [],
+    "level": "deterministic journal replay; not independent physical validation"
+  },
+  "engine_version": "0.2.9-dev",
+  "score_schema_version": "metro-landmark-1",
+  "score_scope": "urban_simulation_only",
+  "capability_score": null,
+  "campaign_id": null,
+  "world_slot": null,
+  "tool_budget": null,
+  "model_identity_verified": false,
+  "rejected_submissions": 3,
+  "fresh_failed_years": 0,
+  "files": {
+    "md": "<CIVBENCH_DATA_DIR>\\20261019T042759Z_5111bba8\\20261019T045644Z_abfa0a\\Civilization_answers.md",
+    "html": "<CIVBENCH_DATA_DIR>\\20261019T042759Z_5111bba8\\20261019T045644Z_abfa0a\\Civilization_answers.html",
+    "csv": "<CIVBENCH_DATA_DIR>\\20261019T042759Z_5111bba8\\20261019T045644Z_abfa0a\\Civilization_answers.csv",
+    "jsonl": "<CIVBENCH_DATA_DIR>\\20261019T042759Z_5111bba8\\20261019T045644Z_abfa0a\\Civilization_answers.jsonl"
+  },
+  "score_file": "<CIVBENCH_DATA_DIR>\\20261019T042759Z_5111bba8\\20261019T045644Z_abfa0a\\Civilization_score.json",
+  "validation": "structural, deterministic replay and synthetic surrogate metrics only",
+  "real_model_inference": null
+}

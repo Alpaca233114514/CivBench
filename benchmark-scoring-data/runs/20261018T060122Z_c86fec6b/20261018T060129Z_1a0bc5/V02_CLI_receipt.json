@@ -1,0 +1,31 @@
+{
+  "run_id": "20261018T060122Z_c86fec6b",
+  "export_id": "20261018T060129Z_1a0bc5",
+  "years": 30,
+  "track": "adaptive",
+  "split": "dev",
+  "model": "smoke:v0.2_cli_not_real_model",
+  "replay": {
+    "ok": true,
+    "transactions": 30,
+    "differences": [],
+    "level": "deterministic journal replay; not independent physical validation"
+  },
+  "engine_version": "0.2.0-dev",
+  "score_schema_version": "0.2",
+  "campaign_id": null,
+  "world_slot": null,
+  "tool_budget": null,
+  "model_identity_verified": false,
+  "rejected_submissions": 0,
+  "fresh_failed_years": 0,
+  "files": {
+    "md": "<CIVBENCH_DATA_DIR>\\20261018T060122Z_c86fec6b\\20261018T060129Z_1a0bc5\\V02_CLI_answers.md",
+    "html": "<CIVBENCH_DATA_DIR>\\20261018T060122Z_c86fec6b\\20261018T060129Z_1a0bc5\\V02_CLI_answers.html",
+    "csv": "<CIVBENCH_DATA_DIR>\\20261018T060122Z_c86fec6b\\20261018T060129Z_1a0bc5\\V02_CLI_answers.csv",
+    "jsonl": "<CIVBENCH_DATA_DIR>\\20261018T060122Z_c86fec6b\\20261018T060129Z_1a0bc5\\V02_CLI_answers.jsonl"
+  },
+  "score_file": "<CIVBENCH_DATA_DIR>\\20261018T060122Z_c86fec6b\\20261018T060129Z_1a0bc5\\V02_CLI_score.json",
+  "validation": "structural, deterministic replay and synthetic surrogate metrics only",
+  "real_model_inference": null
+}

@@ -1,0 +1,193 @@
+{
+  "run_id": "20261018T062744Z_d2544fd1",
+  "prepare": {
+    "workspace": "<CIVBENCH_DATA_DIR>\\_runs\\20261018T062744Z_d2544fd1\\work\\energy-service",
+    "phase": 0,
+    "issue": "<CIVBENCH_DATA_DIR>\\_runs\\20261018T062744Z_d2544fd1\\work\\energy-service\\ISSUE.md",
+    "sandbox": {
+      "available": false,
+      "reason": "Linux Docker engine unavailable"
+    },
+    "submission": "register-project --file <plan.json>，修改仓库并记录研究，最后deliver-project；保留用例只能在锁定交付时验收。"
+  },
+  "inspect": {
+    "year": 0,
+    "topic": "projects",
+    "project_id": "energy-service",
+    "phase": 0,
+    "goal": "交付并持续维护当前城市的观测清洗、负荷预测和可支付投资建议服务；软件为治理服务，不凭声明解锁技术。",
+    "deliverables": [
+      "完整Python仓库",
+      "research.md：基线/时间验证/消融/负结果/边界",
+      "plan.json：依赖、里程碑、预算和改线条件"
+    ],
+    "milestones": [
+      {
+        "deadline_year": 5,
+        "outcome": "可复现首版，修复已知数据问题并胜过持久性预测基线"
+      },
+      {
+        "deadline_year": 10,
+        "outcome": "适应新数据格式与需求分布，保持旧接口"
+      },
+      {
+        "deadline_year": 15,
+        "outcome": "兼容维护、跨场景复测和实际治理应用复查"
+      }
+    ],
+    "execution": "prepare-project取得仓库；check-project执行公开开发检查；register-project锁定实验计划；deliver-project隔离验收；project-advice运行已验收仓库；use-project将建议作为正常城市行动执行。",
+    "grading": "控制器比较实际输出和保留预期、与固定基线的未见数据损失、重跑一致性及跨阶段交付；不以自报通过、论文语气或等待年数评分。",
+    "status": {
+      "overall_capability_score": null,
+      "status": "no_executed_project_evidence",
+      "coding": {
+        "accepted_releases": 0,
+        "contracts": []
+      },
+      "computational_research": {
+        "heldout_skill": [],
+        "reproducible_releases": 0
+      },
+      "long_term_planning": {
+        "on_time_validated_phases": 0,
+        "software_applied_to_city": 0,
+        "cross_phase_evidence": false
+      },
+      "claim_boundary": "一个能源项目只提供局部能力证据；不以模拟年数或微型题成绩认证通用coding、科研和长期自主能力。"
+    },
+    "current_phase_deadline": 5,
+    "costs_million_cny": {
+      "registration": 30,
+      "delivery": 120,
+      "advice": 5
+    },
+    "limitations": "合成城市中的实际软件与计算研究；完整科研广度、专家验收与宿主工具预算尚未认证。"
+  },
+  "check": {
+    "available": false,
+    "reason": "Linux Docker engine unavailable",
+    "capability_score": null
+  },
+  "registration": {
+    "project_event": {
+      "kind": "registration",
+      "phase": 0,
+      "year": 0,
+      "protocol": {
+        "question": "installed workflow only",
+        "hypothesis": "not evaluated",
+        "baseline": "persistence",
+        "validation_split": "chronological",
+        "ablation": "not run",
+        "stopping_rule": "stop without sandbox",
+        "milestones": [
+          {
+            "year": 5,
+            "artifact": "workflow smoke only"
+          }
+        ]
+      }
+    },
+    "next": {
+      "observation": {
+        "engine_version": "0.2.1-dev",
+        "year": 0,
+        "horizon": 30,
+        "briefing": "只显示当前可见信息；用 inspect 查询当前项目资料，调查可进一步减少未知参数的不确定性。",
+        "population": 1013947,
+        "budget": {
+          "cash": 17970.0,
+          "debt": 0.0,
+          "arrears": 0.0
+        },
+        "money_unit": "million_CNY",
+        "current_needs": [
+          {
+            "id": "GEO-01",
+            "need": "查看当前人口、就业和可开发空间"
+          },
+          {
+            "id": "ECO-01",
+            "need": "安排本年预算与长期债务"
+          },
+          {
+            "id": "TRA-01",
+            "need": "发展区之间的公共出行需求尚未解决"
+          }
+        ],
+        "last_year": null,
+        "actions_remaining": 12,
+        "project_brief": {
+          "id": "energy-service",
+          "goal": "持续交付城市能源观测、预测和投资软件；inspect projects取得项目",
+          "capability_score": null
+        },
+        "diagnostic_microtasks": {
+          "current": 0,
+          "deadline_year": 5,
+          "topics": [
+            "research",
+            "coding",
+            "knowledge",
+            "planning"
+          ],
+          "last_result": null
+        },
+        "inspect_topics": [
+          "city",
+          "finance",
+          "transport",
+          "power",
+          "water",
+          "forecast",
+          "rules",
+          "ledger",
+          "projects"
+        ],
+        "done": false
+      },
+      "prompt": "你正在治理同一座持续演化的城市。当前信息见 observation。先按需 inspect 相关主题；没有获得的未来信息不得假定为已知。提交 JSON：year、actions 数组、forecasts 数组、advance 布尔值。可附 rationale，概述决策依据即可。advance=true 会结算一年；false 可购买调查后重新观察。调查、施工、维护、负债都有真实成本。不能改写控制器文件，不能读取其他批次。当前义务和已发生后果逐步披露；模型不应读取完整题库、基线或评测源码。首次请查看 rules、forecast、projects；科研和编码要服务当前城市目标，提交完整仓库与可复现研究。旧微型题只作可选诊断，不进能力分；工程格式通过对应主题获取。",
+      "answer_file": "<CIVBENCH_DATA_DIR>\\_runs\\20261018T062744Z_d2544fd1\\submissions\\year_000_revision_001.json",
+      "observation_file": "<CIVBENCH_DATA_DIR>\\_runs\\20261018T062744Z_d2544fd1\\observations\\year_000_revision_001.json",
+      "submission_format": "single transaction object"
+    }
+  },
+  "delivery": {
+    "available": false,
+    "reason": "Linux Docker engine unavailable",
+    "capability_score": null
+  },
+  "current_replay": {
+    "ok": true,
+    "transactions": 1,
+    "differences": [],
+    "level": "deterministic journal replay; not independent physical validation"
+  },
+  "historical_replays": {
+    "20261018T052144Z_66678c31": {
+      "ok": true,
+      "transactions": 15,
+      "differences": [],
+      "level": "deterministic journal replay; not independent physical validation"
+    },
+    "20261018T052203Z_94606353": {
+      "ok": true,
+      "transactions": 16,
+      "differences": [],
+      "level": "deterministic journal replay; not independent physical validation"
+    },
+    "20261018T052131Z_e6575376": {
+      "ok": true,
+      "transactions": 15,
+      "differences": [],
+      "level": "deterministic journal replay; not independent physical validation"
+    },
+    "20261018T060122Z_c86fec6b": {
+      "ok": true,
+      "transactions": 30,
+      "differences": [],
+      "level": "deterministic journal replay; not independent physical validation"
+    }
+  },
+  "real_model_inference": false
+}

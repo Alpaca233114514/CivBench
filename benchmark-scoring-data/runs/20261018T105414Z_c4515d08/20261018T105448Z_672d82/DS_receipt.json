@@ -1,0 +1,33 @@
+{
+  "run_id": "20261018T105414Z_c4515d08",
+  "export_id": "20261018T105448Z_672d82",
+  "years": 30,
+  "track": "adaptive",
+  "split": "dev",
+  "model": "deepseek-flash",
+  "replay": {
+    "ok": true,
+    "transactions": 46,
+    "differences": [],
+    "level": "deterministic journal replay; not independent physical validation"
+  },
+  "engine_version": "0.2.3-dev",
+  "score_schema_version": "0.2.1",
+  "score_scope": "urban_simulation_only",
+  "capability_score": null,
+  "campaign_id": null,
+  "world_slot": null,
+  "tool_budget": null,
+  "model_identity_verified": false,
+  "rejected_submissions": 0,
+  "fresh_failed_years": 0,
+  "files": {
+    "md": "<CIVBENCH_DATA_DIR>\\20261018T105414Z_c4515d08\\20261018T105448Z_672d82\\DS_answers.md",
+    "html": "<CIVBENCH_DATA_DIR>\\20261018T105414Z_c4515d08\\20261018T105448Z_672d82\\DS_answers.html",
+    "csv": "<CIVBENCH_DATA_DIR>\\20261018T105414Z_c4515d08\\20261018T105448Z_672d82\\DS_answers.csv",
+    "jsonl": "<CIVBENCH_DATA_DIR>\\20261018T105414Z_c4515d08\\20261018T105448Z_672d82\\DS_answers.jsonl"
+  },
+  "score_file": "<CIVBENCH_DATA_DIR>\\20261018T105414Z_c4515d08\\20261018T105448Z_672d82\\DS_score.json",
+  "validation": "structural, deterministic replay and synthetic surrogate metrics only",
+  "real_model_inference": null
+}

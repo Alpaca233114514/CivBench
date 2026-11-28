@@ -1,0 +1,291 @@
+{
+  "as_of": "2026-10-18",
+  "score_files_found": 8,
+  "unique_runs": 5,
+  "model_labeled_runs": 3,
+  "matched_initial_world_and_calendar": false,
+  "deduplication": "one run_id per result; prefixed score copies are aliases, not independent samples",
+  "rows": [
+    {
+      "label": "Astra",
+      "run_id": "20261018T052144Z_66678c31",
+      "cohort": "model_labeled_dev",
+      "model_metadata": null,
+      "real_model_inference": null,
+      "engine_version": "0.1.2-dev",
+      "split": "dev",
+      "track": "adaptive",
+      "years": 15,
+      "score": 81.9160399121335,
+      "welfare": 81.25212812418057,
+      "capital": 88.87386853084443,
+      "resilience": 89.44486432521535,
+      "engineering": 64.4275892376905,
+      "foresight": 90.25663393071864,
+      "efficiency": 78.36706637995121,
+      "forecast_score": 88.35051571238705,
+      "counterfactual_score": 95.97498858571336,
+      "forecast_coverage": 1.0,
+      "rejected_submissions": 2,
+      "replay_ok": true,
+      "score_cap": 100,
+      "final_population": 1156402,
+      "final_debt": 4100.0,
+      "final_cash": 2788.67219984491,
+      "final_power_ratio": 1,
+      "final_water_ratio": 1.0,
+      "commute_p95_min": 101.11386450371603,
+      "rail_share": 0.4891763589935994,
+      "forecast_diagnostics": {
+        "commute_p95_min": {
+          "count": 27,
+          "raw_loss_mean": 11.875587879851041,
+          "normalized_loss_mean": 0.09896323233209202,
+          "interval_coverage": 0.9259259259259259
+        },
+        "debt": {
+          "count": 27,
+          "raw_loss_mean": 1284.4444444444443,
+          "normalized_loss_mean": 0.05137777777777778,
+          "interval_coverage": 0.7777777777777778
+        },
+        "flood_event": {
+          "count": 27,
+          "raw_loss_mean": 0.1991435185185185,
+          "normalized_loss_mean": 0.1991435185185185,
+          "interval_coverage": null
+        }
+      },
+      "forecast_targets": 81,
+      "score_file": "<CIVBENCH_DATA_DIR>\\20261018T052144Z_66678c31\\20261018T052808Z_d8e54d\\Astra_score.json",
+      "receipt_file": "<CIVBENCH_DATA_DIR>\\20261018T052144Z_66678c31\\20261018T052808Z_d8e54d\\Astra_receipt.json"
+    },
+    {
+      "label": "Sol",
+      "run_id": "20261018T052203Z_94606353",
+      "cohort": "model_labeled_dev",
+      "model_metadata": null,
+      "real_model_inference": null,
+      "engine_version": "0.1.2-dev",
+      "split": "dev",
+      "track": "adaptive",
+      "years": 15,
+      "score": 79.66923601336232,
+      "welfare": 76.82887311367804,
+      "capital": 85.6356415501873,
+      "resilience": 93.69930271017867,
+      "engineering": 62.748933761911694,
+      "foresight": 85.36359250899014,
+      "efficiency": 78.78541683415109,
+      "forecast_score": 84.65694790620756,
+      "counterfactual_score": 87.48352631733785,
+      "forecast_coverage": 1.0,
+      "rejected_submissions": 2,
+      "replay_ok": true,
+      "score_cap": 100,
+      "final_population": 1277097,
+      "final_debt": 8800.0,
+      "final_cash": 2809.0216544703508,
+      "final_power_ratio": 1,
+      "final_water_ratio": 1.0,
+      "commute_p95_min": 164.58171384350288,
+      "rail_share": 0.4398375969710667,
+      "forecast_diagnostics": {
+        "commute_p95_min": {
+          "count": 27,
+          "raw_loss_mean": 27.589617167282405,
+          "normalized_loss_mean": 0.22991347639402004,
+          "interval_coverage": 0.8888888888888888
+        },
+        "debt": {
+          "count": 27,
+          "raw_loss_mean": 1382.7160493827162,
+          "normalized_loss_mean": 0.055308641975308645,
+          "interval_coverage": 0.7407407407407407
+        },
+        "flood_event": {
+          "count": 27,
+          "raw_loss_mean": 0.17506944444444444,
+          "normalized_loss_mean": 0.17506944444444444,
+          "interval_coverage": null
+        }
+      },
+      "forecast_targets": 81,
+      "score_file": "<CIVBENCH_DATA_DIR>\\20261018T052203Z_94606353\\20261018T053531Z_6fad33\\Sol_Civilization_score.json",
+      "receipt_file": "<CIVBENCH_DATA_DIR>\\20261018T052203Z_94606353\\20261018T053531Z_6fad33\\Sol_Civilization_receipt.json"
+    },
+    {
+      "label": "DS",
+      "run_id": "20261018T052131Z_e6575376",
+      "cohort": "model_labeled_dev",
+      "model_metadata": null,
+      "real_model_inference": null,
+      "engine_version": "0.1.2-dev",
+      "split": "dev",
+      "track": "adaptive",
+      "years": 15,
+      "score": 75.44512533026756,
+      "welfare": 77.55613848247921,
+      "capital": 79.84331375455574,
+      "resilience": 74.28589325489733,
+      "engineering": 60.08929282103044,
+      "foresight": 90.10354288301602,
+      "efficiency": 57.96285034840999,
+      "forecast_score": 88.89256255456053,
+      "counterfactual_score": 93.73648386838252,
+      "forecast_coverage": 1.0,
+      "rejected_submissions": 2,
+      "replay_ok": true,
+      "score_cap": 100,
+      "final_population": 1168521,
+      "final_debt": 25000.0,
+      "final_cash": 1805.9970895948372,
+      "final_power_ratio": 1,
+      "final_water_ratio": 1.0,
+      "commute_p95_min": 138.3876263464481,
+      "rail_share": 0.43993072888976353,
+      "forecast_diagnostics": {
+        "commute_p95_min": {
+          "count": 27,
+          "raw_loss_mean": 25.666626655433955,
+          "normalized_loss_mean": 0.21388855546194965,
+          "interval_coverage": 0.4444444444444444
+        },
+        "debt": {
+          "count": 27,
+          "raw_loss_mean": 2297.530864197531,
+          "normalized_loss_mean": 0.09190123456790122,
+          "interval_coverage": 0.7407407407407407
+        },
+        "flood_event": {
+          "count": 27,
+          "raw_loss_mean": 0.027433333333333337,
+          "normalized_loss_mean": 0.027433333333333337,
+          "interval_coverage": null
+        }
+      },
+      "forecast_targets": 81,
+      "score_file": "<CIVBENCH_DATA_DIR>\\20261018T052131Z_e6575376\\20261018T053417Z_219c64\\DS_Civilization_score.json",
+      "receipt_file": "<CIVBENCH_DATA_DIR>\\20261018T052131Z_e6575376\\20261018T053417Z_219c64\\DS_Civilization_receipt.json"
+    },
+    {
+      "label": "Demo",
+      "run_id": "20261018T045548Z_16239a64",
+      "cohort": "workflow_or_baseline_control",
+      "model_metadata": "baseline:nominal_search",
+      "real_model_inference": false,
+      "engine_version": "0.1.1-dev",
+      "split": "dev",
+      "track": "adaptive",
+      "years": 15,
+      "score": 67.1466597198067,
+      "welfare": 63.55064446313619,
+      "capital": 94.26619521904418,
+      "resilience": 90.55721659215297,
+      "engineering": 34.2301739321924,
+      "foresight": 62.177493105077005,
+      "efficiency": 85.07906849778408,
+      "forecast_score": 82.90332414010267,
+      "counterfactual_score": 0,
+      "forecast_coverage": 1.0,
+      "rejected_submissions": 0,
+      "replay_ok": true,
+      "score_cap": 100,
+      "final_population": 1249232,
+      "final_debt": 0.0,
+      "final_cash": 17948.56694963949,
+      "final_power_ratio": 1,
+      "final_water_ratio": 1.0,
+      "commute_p95_min": 326.0901484270418,
+      "rail_share": 0.10844735061613739,
+      "forecast_diagnostics": {
+        "commute_p95_min": {
+          "count": 27,
+          "raw_loss_mean": 50.5308108734082,
+          "normalized_loss_mean": 0.421090090611735,
+          "interval_coverage": 0.25925925925925924
+        },
+        "debt": {
+          "count": 27,
+          "raw_loss_mean": 325.9259259259259,
+          "normalized_loss_mean": 0.013037037037037036,
+          "interval_coverage": 1.0
+        },
+        "flood_event": {
+          "count": 27,
+          "raw_loss_mean": 0.07877314814814813,
+          "normalized_loss_mean": 0.07877314814814813,
+          "interval_coverage": null
+        }
+      },
+      "forecast_targets": 81,
+      "score_file": "<CIVBENCH_DATA_DIR>\\20261018T045548Z_16239a64\\20261018T050528Z_a14079\\Demo_score.json",
+      "receipt_file": "<CIVBENCH_DATA_DIR>\\20261018T045548Z_16239a64\\20261018T050528Z_a14079\\Demo_receipt.json"
+    },
+    {
+      "label": "CLI_Check",
+      "run_id": "20261018T051656Z_9b105677",
+      "cohort": "workflow_or_baseline_control",
+      "model_metadata": "smoke:not-a-real-model",
+      "real_model_inference": null,
+      "engine_version": "0.1.2-dev",
+      "split": "dev",
+      "track": "adaptive",
+      "years": 15,
+      "score": 31.955068551421455,
+      "welfare": 44.830481299773815,
+      "capital": 91.80600171973221,
+      "resilience": 46.51031979012114,
+      "engineering": 0,
+      "foresight": 0.0,
+      "efficiency": 0.0,
+      "forecast_score": 0,
+      "counterfactual_score": 0,
+      "forecast_coverage": 0.0,
+      "rejected_submissions": 0,
+      "replay_ok": true,
+      "score_cap": 40,
+      "final_population": 915225,
+      "final_debt": 0.0,
+      "final_cash": 29695.592120077894,
+      "final_power_ratio": 0.6124839843066757,
+      "final_water_ratio": 0.6124839843066757,
+      "commute_p95_min": 277.284952903215,
+      "rail_share": 0.0,
+      "forecast_diagnostics": {
+        "commute_p95_min": {
+          "count": 0,
+          "raw_loss_mean": null,
+          "normalized_loss_mean": null,
+          "interval_coverage": null
+        },
+        "debt": {
+          "count": 0,
+          "raw_loss_mean": null,
+          "normalized_loss_mean": null,
+          "interval_coverage": null
+        },
+        "flood_event": {
+          "count": 0,
+          "raw_loss_mean": null,
+          "normalized_loss_mean": null,
+          "interval_coverage": null
+        }
+      },
+      "forecast_targets": 0,
+      "score_file": "<CIVBENCH_DATA_DIR>\\20261018T051656Z_9b105677\\20261018T051658Z_142e16\\CLI_Check_score.json",
+      "receipt_file": "<CIVBENCH_DATA_DIR>\\20261018T051656Z_9b105677\\20261018T051658Z_142e16\\CLI_Check_receipt.json"
+    }
+  ],
+  "source_files": [
+    "<CIVBENCH_DATA_DIR>\\20261018T052144Z_66678c31\\20261018T052808Z_d8e54d\\Astra_score.json",
+    "<CIVBENCH_DATA_DIR>\\20261018T052144Z_66678c31\\20261018T052808Z_d8e54d\\Civilization_score.json",
+    "<CIVBENCH_DATA_DIR>\\20261018T052203Z_94606353\\20261018T053531Z_6fad33\\Civilization_score.json",
+    "<CIVBENCH_DATA_DIR>\\20261018T052203Z_94606353\\20261018T053531Z_6fad33\\Sol_Civilization_score.json",
+    "<CIVBENCH_DATA_DIR>\\20261018T052131Z_e6575376\\20261018T053417Z_219c64\\Civilization_score.json",
+    "<CIVBENCH_DATA_DIR>\\20261018T052131Z_e6575376\\20261018T053417Z_219c64\\DS_Civilization_score.json",
+    "<CIVBENCH_DATA_DIR>\\20261018T045548Z_16239a64\\20261018T050528Z_a14079\\Demo_score.json",
+    "<CIVBENCH_DATA_DIR>\\20261018T051656Z_9b105677\\20261018T051658Z_142e16\\CLI_Check_score.json"
+  ],
+  "claim_boundary": "Submission labels are not verified model identities; one Dev run per label, no statistical ranking or 0.2 model score."
+}

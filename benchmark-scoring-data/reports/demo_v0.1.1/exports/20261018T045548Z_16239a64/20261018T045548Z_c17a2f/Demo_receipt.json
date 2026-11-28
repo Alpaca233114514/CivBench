@@ -1,0 +1,24 @@
+{
+  "run_id": "20261018T045548Z_16239a64",
+  "export_id": "20261018T045548Z_c17a2f",
+  "years": 15,
+  "track": "adaptive",
+  "split": "dev",
+  "model": "baseline:nominal_search",
+  "replay": {
+    "ok": true,
+    "transactions": 15,
+    "differences": [],
+    "level": "deterministic journal replay; not independent physical validation"
+  },
+  "rejected_submissions": 0,
+  "files": {
+    "md": "<CIVBENCH_WORKSPACE>\\reports\\demo_v0.1.1\\exports\\20261018T045548Z_16239a64\\20261018T045548Z_c17a2f\\Demo_answers.md",
+    "html": "<CIVBENCH_WORKSPACE>\\reports\\demo_v0.1.1\\exports\\20261018T045548Z_16239a64\\20261018T045548Z_c17a2f\\Demo_answers.html",
+    "csv": "<CIVBENCH_WORKSPACE>\\reports\\demo_v0.1.1\\exports\\20261018T045548Z_16239a64\\20261018T045548Z_c17a2f\\Demo_answers.csv",
+    "jsonl": "<CIVBENCH_WORKSPACE>\\reports\\demo_v0.1.1\\exports\\20261018T045548Z_16239a64\\20261018T045548Z_c17a2f\\Demo_answers.jsonl"
+  },
+  "score_file": "<CIVBENCH_WORKSPACE>\\reports\\demo_v0.1.1\\exports\\20261018T045548Z_16239a64\\20261018T045548Z_c17a2f\\Demo_score.json",
+  "validation": "structural, deterministic replay and synthetic surrogate metrics only",
+  "real_model_inference": false
+}

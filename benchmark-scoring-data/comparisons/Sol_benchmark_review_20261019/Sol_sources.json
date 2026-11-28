@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "new-results",
+      "title": "本次两份新答卷及分数来源",
+      "queries": [
+        {
+          "id": "completed-runs",
+          "source": {
+            "label": "2026-10-19 Civbench 导出",
+            "files": [
+              {
+                "label": "A Civilization_score.json / receipt.json / answers.csv"
+              },
+              {
+                "label": "B Civilization_score.json / receipt.json / answers.csv"
+              }
+            ],
+            "filters": [
+              "引擎：0.2.9-dev",
+              "赛道：Adaptive",
+              "完成时域：30 年",
+              "世界种子：100"
+            ],
+            "caveats": [
+              "两份收据均未记录模型名或宿主预算，不能据此做模型排名。",
+              "历史收据报告回放成功；本次未重新执行回放或独立物理验证。"
+            ],
+            "metricDefinitions": [
+              {
+                "label": "城市模拟分",
+                "definition": "总分由福利、资本状态、韧性、轨道工程、前瞻与效率按现有权重加权。"
+              }
+            ],
+            "evidenceFlow": [
+              {
+                "kind": "validation",
+                "title": "分数复算",
+                "detail": "逐项乘权重后与两份原始 uncapped_score 一致，误差容限 1e-9。"
+              }
+            ]
+          },
+          "columns": [
+            "label",
+            "score",
+            "capital",
+            "engineering",
+            "efficiency",
+            "accepted_releases",
+            "coding_passed",
+            "coding_offered",
+            "final_debt_million_cny",
+            "final_population"
+          ],
+          "rows": [
+            {
+              "label": "A",
+              "score": 64.16362128695074,
+              "capital": 64.37171035717651,
+              "engineering": 12.48762281076086,
+              "efficiency": 6.292789558190817,
+              "accepted_releases": 1,
+              "coding_passed": 9,
+              "coding_offered": 9,
+              "final_debt_million_cny": 22420.37,
+              "final_population": 902247.0
+            },
+            {
+              "label": "B",
+              "score": 67.77852935857746,
+              "capital": 85.25806366872894,
+              "engineering": 10.07763604671829,
+              "efficiency": 9.703769291564035,
+              "accepted_releases": 3,
+              "coding_passed": 12,
+              "coding_offered": 12,
+              "final_debt_million_cny": 0.0,
+              "final_population": 1000080.0
+            }
+          ],
+          "methods": [
+            {
+              "language": "calculation",
+              "code": "B - A = 67.77852935857746 - 64.16362128695074 = 3.614908071626715\nCapital contribution = (85.25806366872894 - 64.37171035717651) * 0.16 = 3.3418165298483884"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project-value",
+      "title": "项目应用记录和实际增益需要分开",
+      "queries": [
+        {
+          "id": "policy-evidence",
+          "source": {
+            "label": "B capability_profile.project_city_effects",
+            "files": [
+              {
+                "label": "B Civilization_score.json"
+              },
+              {
+                "label": "civitas/projects.py"
+              }
+            ],
+            "caveats": [
+              "效果来自五年配对模拟，不能解读为真实城市因果效应。",
+              "第 9、11 年服务增益为零不排除观测窗口以外或未计入指标的维护价值。"
+            ],
+            "metricDefinitions": [
+              {
+                "label": "软件应用数",
+                "definition": "software_applied_to_city 统计 uses 记录数量，不要求每次产生正向服务增益。"
+              }
+            ]
+          },
+          "columns": [
+            "year",
+            "power_service_delta_vs_fixed",
+            "cost_delta_million_cny"
+          ],
+          "rows": [
+            {
+              "year": 0,
+              "power_service_delta_vs_fixed": -0.016509120416796974,
+              "cost_delta_million_cny": -556.0
+            },
+            {
+              "year": 9,
+              "power_service_delta_vs_fixed": 0,
+              "cost_delta_million_cny": 0
+            },
+            {
+              "year": 11,
+              "power_service_delta_vs_fixed": 0,
+              "cost_delta_million_cny": 0
+            }
+          ],
+          "summary": "第一阶段降低资本成本但服务略低于固定策略；后两次服务增益为零、运维费用更高。"
+        }
+      ]
+    },
+    {
+      "id": "calibration",
+      "title": "预测、交通收敛和题目覆盖的校准问题",
+      "queries": [
+        {
+          "id": "mechanism-review",
+          "source": {
+            "label": "预测行、年度轨迹和实现",
+            "files": [
+              {
+                "label": "A/B Civilization_score.json 与 answers.csv"
+              },
+              {
+                "label": "civitas/scoring.py"
+              },
+              {
+                "label": "civitas/transport.py"
+              },
+              {
+                "label": "civitas/coding_bank.py"
+              }
+            ],
+            "caveats": [
+              "四轮分配和较大残差只建立敏感性检查需求，本次没有测定通勤误差幅度。",
+              "A 最后一次交付通过所开放 9 题，缺失的第三阶段交付不算三道已观察失败。"
+            ],
+            "evidenceFlow": [
+              {
+                "kind": "result",
+                "title": "固定概率基线",
+                "detail": "B 所有洪灾概率为 0.175，Brier 0.13747431506849314，等于相同固定概率基线。"
+              },
+              {
+                "kind": "result",
+                "title": "交通分配轮数",
+                "detail": "assign 在 iteration < 3 时递归，第四轮直接返回；A/B 分别有 2/7 个年份的拥堵倍率变化残差超过 1。"
+              },
+              {
+                "kind": "result",
+                "title": "用例覆盖",
+                "detail": "每道编码题验收四个随机实例并重跑；图生成器对每个有向节点对最多生成一条边，尚未覆盖契约允许的平行边。"
+              }
+            ]
+          },
+          "summary": "建议以相对基线技能、统一反事实探针、交通收敛验证和确定性边界用例改进测量。"
+        }
+      ]
+    }
+  ]
+}

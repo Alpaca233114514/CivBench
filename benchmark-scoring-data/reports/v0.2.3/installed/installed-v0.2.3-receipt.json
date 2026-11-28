@@ -1,0 +1,43 @@
+{
+  "installed_version": "0.2.3-dev",
+  "target": "<CIVBENCH_WORKSPACE>",
+  "archived_version": "0.2.2-dev",
+  "archive": "<CIVBENCH_WORKSPACE>\\archive\\0.2.2-dev",
+  "changed_files": [
+    "README.md",
+    "AGENTS.md",
+    "civitas\\__init__.py",
+    "civitas\\legacy.py",
+    "civitas\\projects.py",
+    "civitas\\energy_reference.py",
+    "project_templates\\energy\\ISSUE.md",
+    "project_templates\\energy\\runner.py",
+    "project_templates\\energy\\citylab\\opf.py",
+    "tests\\test_projects.py",
+    "tests\\test_energy_reference.py",
+    "tools\\validate_real_projects.py",
+    "tools\\build_energy_reference_pack.py",
+    "tools\\validate_energy_reference.py",
+    "tools\\validate_energy_template.py",
+    "catalog\\expansion_sources.json",
+    "catalog\\energy_reference_tasks.json",
+    "docs\\real-projects-v0.2.md",
+    "docs\\energy-reference-v0.2.md"
+  ],
+  "architecture_files_byte_identical": [
+    "civitas\\engine.py",
+    "civitas\\world.py",
+    "civitas\\actions.py",
+    "civitas\\scoring.py",
+    "civitas\\storage.py",
+    "civitas\\campaign.py",
+    "civitas\\protocol.py",
+    "civitas\\sandbox.py",
+    "benchmark.py",
+    "civbench.py",
+    "benchmark.config.json"
+  ],
+  "new_python_dependencies": 0,
+  "docker_called": false,
+  "historical_runs_modified": false
+}

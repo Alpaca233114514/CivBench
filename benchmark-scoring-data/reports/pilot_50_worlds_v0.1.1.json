@@ -1,0 +1,4633 @@
+{
+  "split": "public_dev",
+  "horizon": 15,
+  "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149
+  ],
+  "policies": [
+    "do_nothing",
+    "greedy",
+    "precautionary",
+    "nominal_search"
+  ],
+  "summary": {
+    "do_nothing": {
+      "n": 50,
+      "mean": 43.91583567588846,
+      "standard_error": 0.4916287546743504,
+      "normal_ci95": [
+        42.95224331672673,
+        44.87942803505019
+      ],
+      "cvar10_lower": 39.858397452109116,
+      "minimum": 39.581206521996954,
+      "maximum": 49.52757948627461
+    },
+    "greedy": {
+      "n": 50,
+      "mean": 44.60368942212825,
+      "standard_error": 0.5936398473128536,
+      "normal_ci95": [
+        43.44015532139505,
+        45.76722352286144
+      ],
+      "cvar10_lower": 40.0,
+      "minimum": 40,
+      "maximum": 50.83238876592178
+    },
+    "precautionary": {
+      "n": 50,
+      "mean": 53.309644069098795,
+      "standard_error": 0.5884438411812275,
+      "normal_ci95": [
+        52.15629414038359,
+        54.462993997814
+      ],
+      "cvar10_lower": 45.06118049486134,
+      "minimum": 41.88015037451045,
+      "maximum": 61.82333530942
+    },
+    "nominal_search": {
+      "n": 50,
+      "mean": 65.17040566087552,
+      "standard_error": 0.5110488387813537,
+      "normal_ci95": [
+        64.16874993686406,
+        66.17206138488697
+      ],
+      "cvar10_lower": 57.2728101677018,
+      "minimum": 53.19442035141904,
+      "maximum": 70.96291680497347
+    }
+  },
+  "paired": {
+    "do_nothing minus greedy": {
+      "n": 50,
+      "mean": -0.6878537462397948,
+      "standard_error": 0.17679319916857406,
+      "normal_ci95": [
+        -1.0343684166101998,
+        -0.34133907586938966
+      ],
+      "cvar10_lower": -1.7605085825994364,
+      "minimum": -1.9549342744490232,
+      "maximum": 5.323142868593635,
+      "paired_bootstrap_ci95": [
+        -1.0136788850375955,
+        -0.3074236275821505
+      ],
+      "bootstrap_replicates": 1000,
+      "unit": "paired_world",
+      "wins_a": 2
+    },
+    "do_nothing minus precautionary": {
+      "n": 50,
+      "mean": -9.393808393210335,
+      "standard_error": 0.4819861496943039,
+      "normal_ci95": [
+        -10.338501246611171,
+        -8.4491155398095
+      ],
+      "cvar10_lower": -15.271014594623136,
+      "minimum": -17.664800857940875,
+      "maximum": -2.2989438525134958,
+      "paired_bootstrap_ci95": [
+        -10.349374748230687,
+        -8.455706253291753
+      ],
+      "bootstrap_replicates": 1000,
+      "unit": "paired_world",
+      "wins_a": 0
+    },
+    "do_nothing minus nominal_search": {
+      "n": 50,
+      "mean": -21.25456998498707,
+      "standard_error": 0.4471071079932522,
+      "normal_ci95": [
+        -22.130899916653846,
+        -20.378240053320297
+      ],
+      "cvar10_lower": -26.74487784256636,
+      "minimum": -27.731721329503912,
+      "maximum": -13.19442035141904,
+      "paired_bootstrap_ci95": [
+        -22.085308490022975,
+        -20.36413214019115
+      ],
+      "bootstrap_replicates": 1000,
+      "unit": "paired_world",
+      "wins_a": 0
+    },
+    "greedy minus precautionary": {
+      "n": 50,
+      "mean": -8.705954646970541,
+      "standard_error": 0.5327124712371419,
+      "normal_ci95": [
+        -9.75007109059534,
+        -7.661838203345743
+      ],
+      "cvar10_lower": -15.198544076797798,
+      "minimum": -17.664800857940875,
+      "maximum": -1.5144119886261151,
+      "paired_bootstrap_ci95": [
+        -9.779472448792061,
+        -7.635992216849893
+      ],
+      "bootstrap_replicates": 1000,
+      "unit": "paired_world",
+      "wins_a": 0
+    },
+    "greedy minus nominal_search": {
+      "n": 50,
+      "mean": -20.566716238747276,
+      "standard_error": 0.5110456445069008,
+      "normal_ci95": [
+        -21.568365701980802,
+        -19.56506677551375
+      ],
+      "cvar10_lower": -26.88286670272696,
+      "minimum": -27.731721329503912,
+      "maximum": -13.19442035141904,
+      "paired_bootstrap_ci95": [
+        -21.56298969412785,
+        -19.49002552780569
+      ],
+      "bootstrap_replicates": 1000,
+      "unit": "paired_world",
+      "wins_a": 0
+    },
+    "precautionary minus nominal_search": {
+      "n": 50,
+      "mean": -11.860761591776734,
+      "standard_error": 0.2623449218114978,
+      "normal_ci95": [
+        -12.37495763852727,
+        -11.346565545026198
+      ],
+      "cvar10_lower": -14.694457463964735,
+      "minimum": -15.567876681513575,
+      "maximum": -6.27086406350017,
+      "paired_bootstrap_ci95": [
+        -12.352455097636634,
+        -11.317039223553572
+      ],
+      "bootstrap_replicates": 1000,
+      "unit": "paired_world",
+      "wins_a": 0
+    }
+  },
+  "records": [
+    {
+      "seed": 100,
+      "policy": "do_nothing",
+      "score": 48.49395743402114,
+      "components": {
+        "welfare": 50.61691361814949,
+        "capital": 92.0,
+        "resilience": 63.41606873252634,
+        "engineering": 0,
+        "foresight": 62.63659359802407,
+        "efficiency": 0.0
+      },
+      "violations": 2,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 880704,
+      "discount_sensitivity": {
+        "0": 48.49395743402114,
+        "0.02": 48.58194364016822,
+        "0.05": 48.708695463912264
+      }
+    },
+    {
+      "seed": 100,
+      "policy": "greedy",
+      "score": 50.13511519618029,
+      "components": {
+        "welfare": 50.73193737488233,
+        "capital": 92.0,
+        "resilience": 63.09426424258623,
+        "engineering": 2.30445732396359,
+        "foresight": 63.640213347199314,
+        "efficiency": 19.981141636783832
+      },
+      "violations": 2,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 880911,
+      "discount_sensitivity": {
+        "0": 50.13511519618029,
+        "0.02": 50.24933468254579,
+        "0.05": 50.41442590411471
+      }
+    },
+    {
+      "seed": 100,
+      "policy": "precautionary",
+      "score": 55.680450814886875,
+      "components": {
+        "welfare": 59.57153078891784,
+        "capital": 79.47721935442505,
+        "resilience": 95.47925741601765,
+        "engineering": 15.032833080061256,
+        "foresight": 50.96596192259645,
+        "efficiency": 26.886752031189342
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1161245,
+      "discount_sensitivity": {
+        "0": 55.680450814886875,
+        "0.02": 55.71619501125787,
+        "0.05": 55.740631932078344
+      }
+    },
+    {
+      "seed": 100,
+      "policy": "nominal_search",
+      "score": 68.70180182748734,
+      "components": {
+        "welfare": 65.14011590916841,
+        "capital": 92.19059303392478,
+        "resilience": 90.36519709183989,
+        "engineering": 42.0062633235626,
+        "foresight": 61.83057961305198,
+        "efficiency": 85.32071488015241
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1163312,
+      "discount_sensitivity": {
+        "0": 68.70180182748734,
+        "0.02": 68.70939422742106,
+        "0.05": 68.6974428296592
+      }
+    },
+    {
+      "seed": 101,
+      "policy": "do_nothing",
+      "score": 48.005975827659476,
+      "components": {
+        "welfare": 49.32920962569406,
+        "capital": 92.0,
+        "resilience": 56.23797824025773,
+        "engineering": 0,
+        "foresight": 67.1898834259865,
+        "efficiency": 0.0
+      },
+      "violations": 2,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 945460,
+      "discount_sensitivity": {
+        "0": 48.005975827659476,
+        "0.02": 48.08976100636225,
+        "0.05": 48.21486791844813
+      }
+    },
+    {
+      "seed": 101,
+      "policy": "greedy",
+      "score": 49.316259921204136,
+      "components": {
+        "welfare": 49.27266367316224,
+        "capital": 92.0,
+        "resilience": 55.92637347582988,
+        "engineering": 1.3552205218763893,
+        "foresight": 67.72828453854865,
+        "efficiency": 19.848739389081672
+      },
+      "violations": 2,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 946401,
+      "discount_sensitivity": {
+        "0": 49.316259921204136,
+        "0.02": 49.404818312004856,
+        "0.05": 49.53623871299828
+      }
+    },
+    {
+      "seed": 101,
+      "policy": "precautionary",
+      "score": 57.16786323808532,
+      "components": {
+        "welfare": 57.77676152931114,
+        "capital": 82.06175318018263,
+        "resilience": 97.45561862472296,
+        "engineering": 11.52054088161047,
+        "foresight": 60.96773457057209,
+        "efficiency": 25.96823989170371
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1277380,
+      "discount_sensitivity": {
+        "0": 57.16786323808532,
+        "0.02": 57.16914918684211,
+        "0.05": 57.158573290146194
+      }
+    },
+    {
+      "seed": 101,
+      "policy": "nominal_search",
+      "score": 68.3480045358984,
+      "components": {
+        "welfare": 63.60338967531168,
+        "capital": 95.25052334955042,
+        "resilience": 87.8508320187665,
+        "engineering": 39.62545814583435,
+        "foresight": 65.37521850673107,
+        "efficiency": 79.6363696261971
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1271403,
+      "discount_sensitivity": {
+        "0": 68.3480045358984,
+        "0.02": 68.31874453781138,
+        "0.05": 68.26030434758695
+      }
+    },
+    {
+      "seed": 102,
+      "policy": "do_nothing",
+      "score": 45.24430272555434,
+      "components": {
+        "welfare": 49.316846983428356,
+        "capital": 89.63366068884743,
+        "resilience": 52.7491581854712,
+        "engineering": 0,
+        "foresight": 57.78834074274728,
+        "efficiency": 0.0
+      },
+      "violations": 2,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 885272,
+      "discount_sensitivity": {
+        "0": 45.24430272555434,
+        "0.02": 45.37509272485802,
+        "0.05": 45.56530571924013
+      }
+    },
+    {
+      "seed": 102,
+      "policy": "greedy",
+      "score": 46.54442600142163,
+      "components": {
+        "welfare": 49.29681946732053,
+        "capital": 89.63309409418389,
+        "resilience": 52.42562364207,
+        "engineering": 1.271187287670679,
+        "foresight": 58.4529103016815,
+        "efficiency": 19.33187912565943
+      },
+      "violations": 2,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 886365,
+      "discount_sensitivity": {
+        "0": 46.54442600142163,
+        "0.02": 46.6819936438405,
+        "0.05": 46.881094090613175
+      }
+    },
+    {
+      "seed": 102,
+      "policy": "precautionary",
+      "score": 53.78849881329722,
+      "components": {
+        "welfare": 58.35726763507022,
+        "capital": 84.81281477039369,
+        "resilience": 93.55880675017784,
+        "engineering": 12.531639979870032,
+        "foresight": 43.01982190807513,
+        "efficiency": 26.662925977098016
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1212049,
+      "discount_sensitivity": {
+        "0": 53.78849881329722,
+        "0.02": 53.80800454029581,
+        "0.05": 53.81722910835236
+      }
+    },
+    {
+      "seed": 102,
+      "policy": "nominal_search",
+      "score": 64.6510356111238,
+      "components": {
+        "welfare": 62.92592025123435,
+        "capital": 96.8414378637448,
+        "resilience": 85.00845359891488,
+        "engineering": 33.366200524128864,
+        "foresight": 51.05118181026857,
+        "efficiency": 95.17190724073538
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1209027,
+      "discount_sensitivity": {
+        "0": 64.6510356111238,
+        "0.02": 64.64955828075053,
+        "0.05": 64.63094305388766
+      }
+    },
+    {
+      "seed": 103,
+      "policy": "do_nothing",
+      "score": 40,
+      "components": {
+        "welfare": 46.73799467662297,
+        "capital": 91.03634333634949,
+        "resilience": 46.58721641141507,
+        "engineering": 0,
+        "foresight": 58.07063073798865,
+        "efficiency": 0.0
+      },
+      "violations": 12,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1063095,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 103,
+      "policy": "greedy",
+      "score": 40,
+      "components": {
+        "welfare": 46.59207687375407,
+        "capital": 91.03524817905478,
+        "resilience": 46.36166421520713,
+        "engineering": 1.2617424270016158,
+        "foresight": 59.073438620771796,
+        "efficiency": 18.664452852414573
+      },
+      "violations": 12,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1063834,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 103,
+      "policy": "precautionary",
+      "score": 52.10949019508033,
+      "components": {
+        "welfare": 56.99674103410473,
+        "capital": 80.22260026417611,
+        "resilience": 96.02987910215495,
+        "engineering": 10.07138466479309,
+        "foresight": 40.3698705984183,
+        "efficiency": 26.68363957924435
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1506947,
+      "discount_sensitivity": {
+        "0": 52.10949019508033,
+        "0.02": 52.25582931022493,
+        "0.05": 52.43953203994866
+      }
+    },
+    {
+      "seed": 103,
+      "policy": "nominal_search",
+      "score": 64.77263854019432,
+      "components": {
+        "welfare": 62.72785062979737,
+        "capital": 93.54623684262347,
+        "resilience": 84.47578188089996,
+        "engineering": 40.40669326667242,
+        "foresight": 50.52949000489361,
+        "efficiency": 84.0027283980652
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1496087,
+      "discount_sensitivity": {
+        "0": 64.77263854019432,
+        "0.02": 64.8591822962201,
+        "0.05": 64.95629404125948
+      }
+    },
+    {
+      "seed": 104,
+      "policy": "do_nothing",
+      "score": 48.301983610638665,
+      "components": {
+        "welfare": 51.81481322484577,
+        "capital": 91.7731397798613,
+        "resilience": 61.29854283919363,
+        "engineering": 0,
+        "foresight": 61.93763955784488,
+        "efficiency": 0.0
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 909288,
+      "discount_sensitivity": {
+        "0": 48.301983610638665,
+        "0.02": 48.40368252778574,
+        "0.05": 48.55123417762934
+      }
+    },
+    {
+      "seed": 104,
+      "policy": "greedy",
+      "score": 49.4972127967381,
+      "components": {
+        "welfare": 51.67634415917117,
+        "capital": 91.77524176018667,
+        "resilience": 60.94018772976227,
+        "engineering": 1.3445117274297629,
+        "foresight": 62.20659471023855,
+        "efficiency": 19.21182091838585
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 909943,
+      "discount_sensitivity": {
+        "0": 49.4972127967381,
+        "0.02": 49.6046463772615,
+        "0.05": 49.759681377298996
+      }
+    },
+    {
+      "seed": 104,
+      "policy": "precautionary",
+      "score": 55.74203195125981,
+      "components": {
+        "welfare": 60.114551601876045,
+        "capital": 81.05147634468328,
+        "resilience": 95.53371923688556,
+        "engineering": 14.18819225803882,
+        "foresight": 50.376479833258976,
+        "efficiency": 26.253605905918313
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1202238,
+      "discount_sensitivity": {
+        "0": 55.74203195125981,
+        "0.02": 55.79493906560525,
+        "0.05": 55.84230720830363
+      }
+    },
+    {
+      "seed": 104,
+      "policy": "nominal_search",
+      "score": 69.21218468055609,
+      "components": {
+        "welfare": 66.46617787683023,
+        "capital": 92.62242688392332,
+        "resilience": 94.43995330855945,
+        "engineering": 40.9413044238419,
+        "foresight": 58.67727395893657,
+        "efficiency": 92.25135011840854
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1209284,
+      "discount_sensitivity": {
+        "0": 69.21218468055609,
+        "0.02": 69.23643354527026,
+        "0.05": 69.246531177831
+      }
+    },
+    {
+      "seed": 105,
+      "policy": "do_nothing",
+      "score": 46.58843761902044,
+      "components": {
+        "welfare": 52.84145600447484,
+        "capital": 91.51144240355357,
+        "resilience": 45.51105369198868,
+        "engineering": 0,
+        "foresight": 64.12349601785198,
+        "efficiency": 0.0
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 890654,
+      "discount_sensitivity": {
+        "0": 46.58843761902044,
+        "0.02": 46.670658604749725,
+        "0.05": 46.78574320073084
+      }
+    },
+    {
+      "seed": 105,
+      "policy": "greedy",
+      "score": 47.97815624154369,
+      "components": {
+        "welfare": 53.14815801134996,
+        "capital": 91.51082741984983,
+        "resilience": 45.18170308084592,
+        "engineering": 1.4575322879539727,
+        "foresight": 64.50308831449513,
+        "efficiency": 19.90226086224013
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 891407,
+      "discount_sensitivity": {
+        "0": 47.97815624154369,
+        "0.02": 48.06620713580237,
+        "0.05": 48.18932044283348
+      }
+    },
+    {
+      "seed": 105,
+      "policy": "precautionary",
+      "score": 58.79394442594142,
+      "components": {
+        "welfare": 63.70843606586378,
+        "capital": 86.98834254595123,
+        "resilience": 82.4402387954566,
+        "engineering": 25.56239464758497,
+        "foresight": 54.522244417500744,
+        "efficiency": 28.712407904943145
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1185870,
+      "discount_sensitivity": {
+        "0": 58.79394442594142,
+        "0.02": 58.61770427248388,
+        "0.05": 58.33204227796646
+      }
+    },
+    {
+      "seed": 105,
+      "policy": "nominal_search",
+      "score": 68.77812607344161,
+      "components": {
+        "welfare": 67.87645966385935,
+        "capital": 98.94086111593064,
+        "resilience": 78.1930131461178,
+        "engineering": 41.97574080417998,
+        "foresight": 64.05129069298033,
+        "efficiency": 80.67047437474902
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1187096,
+      "discount_sensitivity": {
+        "0": 68.77812607344161,
+        "0.02": 68.6617975681971,
+        "0.05": 68.47033234454415
+      }
+    },
+    {
+      "seed": 106,
+      "policy": "do_nothing",
+      "score": 48.69934458266017,
+      "components": {
+        "welfare": 52.88791008444184,
+        "capital": 91.52118824494501,
+        "resilience": 56.06715125770543,
+        "engineering": 0,
+        "foresight": 66.69558068076071,
+        "efficiency": 0.0
+      },
+      "violations": 2,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 867736,
+      "discount_sensitivity": {
+        "0": 48.69934458266017,
+        "0.02": 48.78667403700742,
+        "0.05": 48.91763871720371
+      }
+    },
+    {
+      "seed": 106,
+      "policy": "greedy",
+      "score": 49.77343159836605,
+      "components": {
+        "welfare": 52.77334850786557,
+        "capital": 91.52848687580413,
+        "resilience": 55.784731098826654,
+        "engineering": 1.2730453964393504,
+        "foresight": 66.78888347535849,
+        "efficiency": 17.414520016909513
+      },
+      "violations": 2,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 868445,
+      "discount_sensitivity": {
+        "0": 49.77343159836605,
+        "0.02": 49.86598859224917,
+        "0.05": 50.004120643905566
+      }
+    },
+    {
+      "seed": 106,
+      "policy": "precautionary",
+      "score": 59.878719185646766,
+      "components": {
+        "welfare": 63.781293355021795,
+        "capital": 80.06498424783543,
+        "resilience": 98.52523802962364,
+        "engineering": 23.326101410301455,
+        "foresight": 55.31751648712019,
+        "efficiency": 28.322778515762675
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1159421,
+      "discount_sensitivity": {
+        "0": 59.878719185646766,
+        "0.02": 59.88609117686109,
+        "0.05": 59.86397331994388
+      }
+    },
+    {
+      "seed": 106,
+      "policy": "nominal_search",
+      "score": 68.22938749487696,
+      "components": {
+        "welfare": 66.20081070129892,
+        "capital": 92.5774107802407,
+        "resilience": 88.02643911637495,
+        "engineering": 34.68038201977135,
+        "foresight": 66.32461833515693,
+        "efficiency": 87.7521452814847
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1151936,
+      "discount_sensitivity": {
+        "0": 68.22938749487696,
+        "0.02": 68.23151276547922,
+        "0.05": 68.2197295282566
+      }
+    },
+    {
+      "seed": 107,
+      "policy": "do_nothing",
+      "score": 40,
+      "components": {
+        "welfare": 48.0063013625322,
+        "capital": 90.6857078311609,
+        "resilience": 42.73825232107528,
+        "engineering": 0,
+        "foresight": 58.378695336700666,
+        "efficiency": 0.0
+      },
+      "violations": 6,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 904411,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 107,
+      "policy": "greedy",
+      "score": 40,
+      "components": {
+        "welfare": 48.188126310086055,
+        "capital": 90.68519229126507,
+        "resilience": 42.40602999787413,
+        "engineering": 1.820844411340384,
+        "foresight": 58.87050014313867,
+        "efficiency": 19.082195167597877
+      },
+      "violations": 6,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 905278,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 107,
+      "policy": "precautionary",
+      "score": 52.82936971368385,
+      "components": {
+        "welfare": 57.285516493058935,
+        "capital": 79.51578909688176,
+        "resilience": 94.57260770807456,
+        "engineering": 11.38653805321622,
+        "foresight": 43.788621866917104,
+        "efficiency": 27.193981712980136
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1264945,
+      "discount_sensitivity": {
+        "0": 52.82936971368385,
+        "0.02": 52.962315504871206,
+        "0.05": 53.128563979571865
+      }
+    },
+    {
+      "seed": 107,
+      "policy": "nominal_search",
+      "score": 63.509406202396825,
+      "components": {
+        "welfare": 61.836247767621174,
+        "capital": 92.41488503824266,
+        "resilience": 84.70174496762117,
+        "engineering": 33.245703274790884,
+        "foresight": 52.84632521132432,
+        "efficiency": 85.28888124777829
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1251404,
+      "discount_sensitivity": {
+        "0": 63.509406202396825,
+        "0.02": 63.577702228938776,
+        "0.05": 63.656790219076036
+      }
+    },
+    {
+      "seed": 108,
+      "policy": "do_nothing",
+      "score": 40,
+      "components": {
+        "welfare": 49.88605918357772,
+        "capital": 89.63358110979703,
+        "resilience": 37.654080128364534,
+        "engineering": 0,
+        "foresight": 57.320834355753206,
+        "efficiency": 0.0
+      },
+      "violations": 10,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 782513,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 108,
+      "policy": "greedy",
+      "score": 40,
+      "components": {
+        "welfare": 49.760883639133496,
+        "capital": 89.65237222532168,
+        "resilience": 37.239180037711634,
+        "engineering": 1.2579720554663503,
+        "foresight": 58.28979728777671,
+        "efficiency": 18.454897539467577
+      },
+      "violations": 10,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 782907,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 108,
+      "policy": "precautionary",
+      "score": 54.248777214354824,
+      "components": {
+        "welfare": 59.23777873849884,
+        "capital": 77.96619403383278,
+        "resilience": 91.13249685296483,
+        "engineering": 14.192933698173455,
+        "foresight": 49.5926839885677,
+        "efficiency": 26.348107187244867
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1129636,
+      "discount_sensitivity": {
+        "0": 54.248777214354824,
+        "0.02": 54.238197998747616,
+        "0.05": 54.218132511072334
+      }
+    },
+    {
+      "seed": 108,
+      "policy": "nominal_search",
+      "score": 64.36067146359856,
+      "components": {
+        "welfare": 63.93122856467853,
+        "capital": 89.6097924280303,
+        "resilience": 84.46773260201405,
+        "engineering": 32.90088414971903,
+        "foresight": 57.801388539253516,
+        "efficiency": 82.51562060255537
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1116503,
+      "discount_sensitivity": {
+        "0": 64.36067146359856,
+        "0.02": 64.3631343033831,
+        "0.05": 64.35713991505818
+      }
+    },
+    {
+      "seed": 109,
+      "policy": "do_nothing",
+      "score": 42.8598771944082,
+      "components": {
+        "welfare": 45.90717288398816,
+        "capital": 89.31691793333358,
+        "resilience": 53.70298978775023,
+        "engineering": 0,
+        "foresight": 49.65048907624292,
+        "efficiency": 0.0
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 954643,
+      "discount_sensitivity": {
+        "0": 42.8598771944082,
+        "0.02": 42.96325972268392,
+        "0.05": 43.11425179432935
+      }
+    },
+    {
+      "seed": 109,
+      "policy": "greedy",
+      "score": 44.540634253406964,
+      "components": {
+        "welfare": 46.056441083846835,
+        "capital": 89.3201502099188,
+        "resilience": 53.351312849378075,
+        "engineering": 2.1963322604312245,
+        "foresight": 51.08670112332156,
+        "efficiency": 19.383956936003212
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 955721,
+      "discount_sensitivity": {
+        "0": 44.540634253406964,
+        "0.02": 44.672816241839236,
+        "0.05": 44.865991508168506
+      }
+    },
+    {
+      "seed": 109,
+      "policy": "precautionary",
+      "score": 49.51476795434442,
+      "components": {
+        "welfare": 55.41591811568254,
+        "capital": 76.10383401225509,
+        "resilience": 92.75043408828995,
+        "engineering": 9.694565015024194,
+        "foresight": 35.36146338108044,
+        "efficiency": 26.42885062242221
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1321675,
+      "discount_sensitivity": {
+        "0": 49.51476795434442,
+        "0.02": 49.596416730528,
+        "0.05": 49.6965672010209
+      }
+    },
+    {
+      "seed": 109,
+      "policy": "nominal_search",
+      "score": 60.54714357294799,
+      "components": {
+        "welfare": 59.46747483915316,
+        "capital": 88.68897748996804,
+        "resilience": 84.33506931982606,
+        "engineering": 31.68610507599282,
+        "foresight": 44.851281438956434,
+        "efficiency": 88.38381077401453
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1309000,
+      "discount_sensitivity": {
+        "0": 60.54714357294799,
+        "0.02": 60.60502650362059,
+        "0.05": 60.66981220888433
+      }
+    },
+    {
+      "seed": 110,
+      "policy": "do_nothing",
+      "score": 40,
+      "components": {
+        "welfare": 45.86553217952236,
+        "capital": 90.76994463601582,
+        "resilience": 45.46065995631119,
+        "engineering": 0,
+        "foresight": 56.717716954853515,
+        "efficiency": 0.0
+      },
+      "violations": 8,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 980207,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 110,
+      "policy": "greedy",
+      "score": 40,
+      "components": {
+        "welfare": 46.171833578882634,
+        "capital": 90.76954603599975,
+        "resilience": 45.321060688101966,
+        "engineering": 2.464245849817122,
+        "foresight": 57.02312847390489,
+        "efficiency": 22.912123713776282
+      },
+      "violations": 8,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 981203,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 110,
+      "policy": "precautionary",
+      "score": 45.21047349467099,
+      "components": {
+        "welfare": 54.21962901125318,
+        "capital": 74.86947324907716,
+        "resilience": 64.3558484227033,
+        "engineering": 5.840501898651938,
+        "foresight": 41.4717782184746,
+        "efficiency": 26.186239353306522
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1319644,
+      "discount_sensitivity": {
+        "0": 45.21047349467099,
+        "0.02": 45.35552335509701,
+        "0.05": 45.54605092171836
+      }
+    },
+    {
+      "seed": 110,
+      "policy": "nominal_search",
+      "score": 53.19442035141904,
+      "components": {
+        "welfare": 57.25524412821243,
+        "capital": 87.43976364201151,
+        "resilience": 64.19717847670573,
+        "engineering": 20.71257982381985,
+        "foresight": 43.77639513868024,
+        "efficiency": 64.74546018116651
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1304986,
+      "discount_sensitivity": {
+        "0": 53.19442035141904,
+        "0.02": 53.316199864068714,
+        "0.05": 53.47231126462716
+      }
+    },
+    {
+      "seed": 111,
+      "policy": "do_nothing",
+      "score": 46.656933037657474,
+      "components": {
+        "welfare": 53.44084044034336,
+        "capital": 91.06950067886815,
+        "resilience": 48.15433442447506,
+        "engineering": 0,
+        "foresight": 62.06573831035078,
+        "efficiency": 0.0
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 867507,
+      "discount_sensitivity": {
+        "0": 46.656933037657474,
+        "0.02": 46.78129886793538,
+        "0.05": 46.968438635092035
+      }
+    },
+    {
+      "seed": 111,
+      "policy": "greedy",
+      "score": 48.06235015649359,
+      "components": {
+        "welfare": 53.576993340498014,
+        "capital": 91.06840437855693,
+        "resilience": 47.83867209702019,
+        "engineering": 1.8995932099122967,
+        "foresight": 62.57269363277831,
+        "efficiency": 18.751659629888128
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 868312,
+      "discount_sensitivity": {
+        "0": 48.06235015649359,
+        "0.02": 48.207220242178636,
+        "0.05": 48.42561186717516
+      }
+    },
+    {
+      "seed": 111,
+      "policy": "precautionary",
+      "score": 59.19187223000377,
+      "components": {
+        "welfare": 63.92707871395258,
+        "capital": 85.93015369259821,
+        "resilience": 96.74505758810949,
+        "engineering": 21.82697294555546,
+        "foresight": 50.33479649427482,
+        "efficiency": 27.529339428868177
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1196798,
+      "discount_sensitivity": {
+        "0": 59.19187223000377,
+        "0.02": 59.0759205255878,
+        "0.05": 58.89734327051848
+      }
+    },
+    {
+      "seed": 111,
+      "policy": "nominal_search",
+      "score": 70.21834666305504,
+      "components": {
+        "welfare": 68.92195985707285,
+        "capital": 98.03588329889574,
+        "resilience": 83.26830148181664,
+        "engineering": 42.85991523068376,
+        "foresight": 61.98162107815858,
+        "efficiency": 96.47843439823022
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1184306,
+      "discount_sensitivity": {
+        "0": 70.21834666305504,
+        "0.02": 70.16453719100076,
+        "0.05": 70.0703305144011
+      }
+    },
+    {
+      "seed": 112,
+      "policy": "do_nothing",
+      "score": 44.91584755089451,
+      "components": {
+        "welfare": 46.91165846210608,
+        "capital": 90.21936143138522,
+        "resilience": 51.421376776163356,
+        "engineering": 0,
+        "foresight": 59.70911102117856,
+        "efficiency": 0.0
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 902453,
+      "discount_sensitivity": {
+        "0": 44.91584755089451,
+        "0.02": 45.02334471120614,
+        "0.05": 45.18535744432837
+      }
+    },
+    {
+      "seed": 112,
+      "policy": "greedy",
+      "score": 46.24033311902692,
+      "components": {
+        "welfare": 46.83906101500457,
+        "capital": 90.2188361794379,
+        "resilience": 51.141068459635406,
+        "engineering": 1.218133996457025,
+        "foresight": 60.577190762567525,
+        "efficiency": 19.350344352197503
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 903465,
+      "discount_sensitivity": {
+        "0": 46.24033311902692,
+        "0.02": 46.35408391884855,
+        "0.05": 46.52452888851147
+      }
+    },
+    {
+      "seed": 112,
+      "policy": "precautionary",
+      "score": 52.665675859205976,
+      "components": {
+        "welfare": 55.72557510774276,
+        "capital": 75.79847261254938,
+        "resilience": 97.84166047496494,
+        "engineering": 8.116966722960024,
+        "foresight": 48.792066429467226,
+        "efficiency": 26.12910977315373
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1280054,
+      "discount_sensitivity": {
+        "0": 52.665675859205976,
+        "0.02": 52.80463631078614,
+        "0.05": 52.99216731127114
+      }
+    },
+    {
+      "seed": 112,
+      "policy": "nominal_search",
+      "score": 65.52211776898383,
+      "components": {
+        "welfare": 62.1032423465318,
+        "capital": 90.12603009272807,
+        "resilience": 83.08502153571393,
+        "engineering": 40.737053919177015,
+        "foresight": 57.55830899596115,
+        "efficiency": 87.11153710113909
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1263204,
+      "discount_sensitivity": {
+        "0": 65.52211776898383,
+        "0.02": 65.57962598989279,
+        "0.05": 65.64343116977011
+      }
+    },
+    {
+      "seed": 113,
+      "policy": "do_nothing",
+      "score": 48.07575995733664,
+      "components": {
+        "welfare": 49.74607620475387,
+        "capital": 91.31903899731556,
+        "resilience": 64.37123473084684,
+        "engineering": 0,
+        "foresight": 61.42849923461907,
+        "efficiency": 0.0
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 890992,
+      "discount_sensitivity": {
+        "0": 48.07575995733664,
+        "0.02": 48.12669480007636,
+        "0.05": 48.198882733926695
+      }
+    },
+    {
+      "seed": 113,
+      "policy": "greedy",
+      "score": 49.629760856076174,
+      "components": {
+        "welfare": 49.6297776742881,
+        "capital": 91.33166525070926,
+        "resilience": 64.04705404562843,
+        "engineering": 1.427243351623509,
+        "foresight": 62.493165623247975,
+        "efficiency": 22.62853496158388
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 892083,
+      "discount_sensitivity": {
+        "0": 49.629760856076174,
+        "0.02": 49.6869317251842,
+        "0.05": 49.76740245847339
+      }
+    },
+    {
+      "seed": 113,
+      "policy": "precautionary",
+      "score": 53.694337082629914,
+      "components": {
+        "welfare": 56.58155258021837,
+        "capital": 74.23503405846506,
+        "resilience": 94.68275830824335,
+        "engineering": 9.284446775982131,
+        "foresight": 55.04076078915659,
+        "efficiency": 26.924771390826358
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1165797,
+      "discount_sensitivity": {
+        "0": 53.694337082629914,
+        "0.02": 53.7366673150451,
+        "0.05": 53.779868496833906
+      }
+    },
+    {
+      "seed": 113,
+      "policy": "nominal_search",
+      "score": 66.6409047870523,
+      "components": {
+        "welfare": 62.611524144774506,
+        "capital": 85.75095605846506,
+        "resilience": 94.68275830824335,
+        "engineering": 33.961298297257116,
+        "foresight": 61.7394202353314,
+        "efficiency": 95.65645778669447
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1180687,
+      "discount_sensitivity": {
+        "0": 66.6409047870523,
+        "0.02": 66.64591699438616,
+        "0.05": 66.63706279012
+      }
+    },
+    {
+      "seed": 114,
+      "policy": "do_nothing",
+      "score": 48.87449604460069,
+      "components": {
+        "welfare": 54.42727599045308,
+        "capital": 91.63505624265758,
+        "resilience": 56.83619634598364,
+        "engineering": 0,
+        "foresight": 64.98494579345616,
+        "efficiency": 0.0
+      },
+      "violations": 2,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 777398,
+      "discount_sensitivity": {
+        "0": 48.87449604460069,
+        "0.02": 48.92305925629314,
+        "0.05": 49.001251601516785
+      }
+    },
+    {
+      "seed": 114,
+      "policy": "greedy",
+      "score": 50.49993975477051,
+      "components": {
+        "welfare": 54.817563135021736,
+        "capital": 91.63432174108249,
+        "resilience": 56.443223221627775,
+        "engineering": 2.9322207509977813,
+        "foresight": 65.53100366473676,
+        "efficiency": 17.825446869232525
+      },
+      "violations": 2,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 777845,
+      "discount_sensitivity": {
+        "0": 50.49993975477051,
+        "0.02": 50.574549677859814,
+        "0.05": 50.69034051505235
+      }
+    },
+    {
+      "seed": 114,
+      "policy": "precautionary",
+      "score": 61.30743514511008,
+      "components": {
+        "welfare": 64.74359357342453,
+        "capital": 86.98807561665528,
+        "resilience": 96.0971519711683,
+        "engineering": 25.505887708362753,
+        "foresight": 55.46615259275857,
+        "efficiency": 29.286891067122795
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1023931,
+      "discount_sensitivity": {
+        "0": 61.30743514511008,
+        "0.02": 61.06963162286053,
+        "0.05": 60.71422609905294
+      }
+    },
+    {
+      "seed": 114,
+      "policy": "nominal_search",
+      "score": 69.36450406991135,
+      "components": {
+        "welfare": 67.26779728655397,
+        "capital": 98.954327069494,
+        "resilience": 88.2207958732388,
+        "engineering": 35.32455813603598,
+        "foresight": 65.66129990031996,
+        "efficiency": 85.48229399183498
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1020625,
+      "discount_sensitivity": {
+        "0": 69.36450406991135,
+        "0.02": 69.2836083978636,
+        "0.05": 69.15431227654756
+      }
+    },
+    {
+      "seed": 115,
+      "policy": "do_nothing",
+      "score": 44.227640885185856,
+      "components": {
+        "welfare": 46.62850619744044,
+        "capital": 91.02360497097281,
+        "resilience": 50.384323047221685,
+        "engineering": 0,
+        "foresight": 56.796625665482864,
+        "efficiency": 0.0
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 923782,
+      "discount_sensitivity": {
+        "0": 44.227640885185856,
+        "0.02": 44.352788163962444,
+        "0.05": 44.535603216612905
+      }
+    },
+    {
+      "seed": 115,
+      "policy": "greedy",
+      "score": 45.93695023864829,
+      "components": {
+        "welfare": 46.65732353014281,
+        "capital": 91.04540782164015,
+        "resilience": 50.02291359389551,
+        "engineering": 1.4507569157166746,
+        "foresight": 57.95829572005469,
+        "efficiency": 24.611212332559464
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 924903,
+      "discount_sensitivity": {
+        "0": 45.93695023864829,
+        "0.02": 46.066896401847835,
+        "0.05": 46.255974920188464
+      }
+    },
+    {
+      "seed": 115,
+      "policy": "precautionary",
+      "score": 51.97590763814106,
+      "components": {
+        "welfare": 54.83103867409034,
+        "capital": 77.77586599942951,
+        "resilience": 94.29217181807712,
+        "engineering": 8.019247726521932,
+        "foresight": 47.52866557640883,
+        "efficiency": 26.967192728126548
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1238474,
+      "discount_sensitivity": {
+        "0": 51.97590763814106,
+        "0.02": 51.99919302494388,
+        "0.05": 52.02434990244695
+      }
+    },
+    {
+      "seed": 115,
+      "policy": "nominal_search",
+      "score": 64.54293363233859,
+      "components": {
+        "welfare": 59.96153017866566,
+        "capital": 89.3278955789846,
+        "resilience": 90.04677434001763,
+        "engineering": 33.407847938781806,
+        "foresight": 55.26738805129214,
+        "efficiency": 98.22606803614084
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1244555,
+      "discount_sensitivity": {
+        "0": 64.54293363233859,
+        "0.02": 64.57041360938197,
+        "0.05": 64.59582716547484
+      }
+    },
+    {
+      "seed": 116,
+      "policy": "do_nothing",
+      "score": 40,
+      "components": {
+        "welfare": 48.052208821627474,
+        "capital": 91.745759245632,
+        "resilience": 43.519906650767524,
+        "engineering": 0,
+        "foresight": 57.508788582768275,
+        "efficiency": 0.0
+      },
+      "violations": 6,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1009050,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 116,
+      "policy": "greedy",
+      "score": 40,
+      "components": {
+        "welfare": 47.9311958378249,
+        "capital": 91.74532316255053,
+        "resilience": 43.224922377624026,
+        "engineering": 1.2353907419235495,
+        "foresight": 58.768420309494246,
+        "efficiency": 18.836634504433373
+      },
+      "violations": 8,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1010229,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 116,
+      "policy": "precautionary",
+      "score": 51.791322617621184,
+      "components": {
+        "welfare": 57.45520018929483,
+        "capital": 75.84685312418985,
+        "resilience": 94.9968367346411,
+        "engineering": 9.443364338286955,
+        "foresight": 42.96343508857605,
+        "efficiency": 26.392184122004704
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1394676,
+      "discount_sensitivity": {
+        "0": 51.791322617621184,
+        "0.02": 51.950437687531,
+        "0.05": 52.165099177674826
+      }
+    },
+    {
+      "seed": 116,
+      "policy": "nominal_search",
+      "score": 65.00001768592504,
+      "components": {
+        "welfare": 63.495228370009926,
+        "capital": 88.76448552498542,
+        "resilience": 82.6542838490596,
+        "engineering": 41.042246498318896,
+        "foresight": 53.771391515850326,
+        "efficiency": 89.01335168963942
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1385953,
+      "discount_sensitivity": {
+        "0": 65.00001768592504,
+        "0.02": 65.09515915832552,
+        "0.05": 65.21312566112181
+      }
+    },
+    {
+      "seed": 117,
+      "policy": "do_nothing",
+      "score": 49.52757948627461,
+      "components": {
+        "welfare": 54.45233503553564,
+        "capital": 91.13004554885968,
+        "resilience": 63.44878375603675,
+        "engineering": 0,
+        "foresight": 63.63835665828117,
+        "efficiency": 0.0
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 755163,
+      "discount_sensitivity": {
+        "0": 49.52757948627461,
+        "0.02": 49.51923931407005,
+        "0.05": 49.51520652694181
+      }
+    },
+    {
+      "seed": 117,
+      "policy": "greedy",
+      "score": 50.78646732278496,
+      "components": {
+        "welfare": 54.30309715215362,
+        "capital": 91.13004554885968,
+        "resilience": 63.1560971883401,
+        "engineering": 1.8612567044633408,
+        "foresight": 64.11948403303464,
+        "efficiency": 17.432469533339724
+      },
+      "violations": 2,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 755702,
+      "discount_sensitivity": {
+        "0": 50.78646732278496,
+        "0.02": 50.796793761624855,
+        "0.05": 50.82131892553536
+      }
+    },
+    {
+      "seed": 117,
+      "policy": "precautionary",
+      "score": 59.51383910419555,
+      "components": {
+        "welfare": 62.82778817756276,
+        "capital": 86.95847341073566,
+        "resilience": 95.37016181776937,
+        "engineering": 19.589092406823106,
+        "foresight": 56.0685463984734,
+        "efficiency": 26.521380289396028
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1009885,
+      "discount_sensitivity": {
+        "0": 59.51383910419555,
+        "0.02": 59.2558937480622,
+        "0.05": 58.88024826791398
+      }
+    },
+    {
+      "seed": 117,
+      "policy": "nominal_search",
+      "score": 70.96291680497347,
+      "components": {
+        "welfare": 68.47235838230176,
+        "capital": 98.95916397523321,
+        "resilience": 89.0977984665287,
+        "engineering": 42.0485496113341,
+        "foresight": 65.49214165865791,
+        "efficiency": 82.56289178270679
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1011888,
+      "discount_sensitivity": {
+        "0": 70.96291680497347,
+        "0.02": 70.8238705162018,
+        "0.05": 70.60732705972043
+      }
+    },
+    {
+      "seed": 118,
+      "policy": "do_nothing",
+      "score": 40,
+      "components": {
+        "welfare": 46.443398991164564,
+        "capital": 91.80286860023847,
+        "resilience": 45.54426769827289,
+        "engineering": 0,
+        "foresight": 63.95456883385455,
+        "efficiency": 0.0
+      },
+      "violations": 8,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 961958,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 118,
+      "policy": "greedy",
+      "score": 40,
+      "components": {
+        "welfare": 46.29573051421201,
+        "capital": 91.80239551762588,
+        "resilience": 45.24568114051921,
+        "engineering": 1.2671302736383108,
+        "foresight": 64.63353949572013,
+        "efficiency": 18.714815454054566
+      },
+      "violations": 8,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 963023,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 118,
+      "policy": "precautionary",
+      "score": 46.080211638818845,
+      "components": {
+        "welfare": 53.614364195687536,
+        "capital": 72.80108560182022,
+        "resilience": 66.73330444150214,
+        "engineering": 5.163476417260698,
+        "foresight": 47.09852985167496,
+        "efficiency": 25.88121659222947
+      },
+      "violations": 1,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1331864,
+      "discount_sensitivity": {
+        "0": 46.080211638818845,
+        "0.02": 46.322094733614286,
+        "0.05": 46.6624135274009
+      }
+    },
+    {
+      "seed": 118,
+      "policy": "nominal_search",
+      "score": 61.64808832033242,
+      "components": {
+        "welfare": 61.530570576711575,
+        "capital": 84.92835284891112,
+        "resilience": 67.88407697029753,
+        "engineering": 39.50316270163489,
+        "foresight": 55.130374452006826,
+        "efficiency": 88.33747545089767
+      },
+      "violations": 1,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1328726,
+      "discount_sensitivity": {
+        "0": 61.64808832033242,
+        "0.02": 61.80181997552554,
+        "0.05": 62.004035361518184
+      }
+    },
+    {
+      "seed": 119,
+      "policy": "do_nothing",
+      "score": 40,
+      "components": {
+        "welfare": 44.86359329250321,
+        "capital": 90.70760504878659,
+        "resilience": 43.930293007115885,
+        "engineering": 0,
+        "foresight": 57.23679045447027,
+        "efficiency": 0.0
+      },
+      "violations": 8,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 946863,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 119,
+      "policy": "greedy",
+      "score": 40,
+      "components": {
+        "welfare": 45.02148591515255,
+        "capital": 90.70844629810338,
+        "resilience": 43.61296015264587,
+        "engineering": 2.267308365732091,
+        "foresight": 58.175081073543566,
+        "efficiency": 20.013761661453895
+      },
+      "violations": 8,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 948576,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 119,
+      "policy": "precautionary",
+      "score": 45.80264220905366,
+      "components": {
+        "welfare": 54.351923221449525,
+        "capital": 72.29779472483376,
+        "resilience": 58.8995440611951,
+        "engineering": 8.336249674457083,
+        "foresight": 47.5464279254564,
+        "efficiency": 27.170501316084955
+      },
+      "violations": 1,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1297327,
+      "discount_sensitivity": {
+        "0": 45.80264220905366,
+        "0.02": 46.01008763743316,
+        "0.05": 46.28948135058256
+      }
+    },
+    {
+      "seed": 119,
+      "policy": "nominal_search",
+      "score": 59.159289409448874,
+      "components": {
+        "welfare": 58.509665386927175,
+        "capital": 84.22909452353903,
+        "resilience": 62.06495619369039,
+        "engineering": 33.23775349891903,
+        "foresight": 54.70107377674432,
+        "efficiency": 100
+      },
+      "violations": 1,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1283146,
+      "discount_sensitivity": {
+        "0": 59.159289409448874,
+        "0.02": 59.32480829269651,
+        "0.05": 59.54564590303136
+      }
+    },
+    {
+      "seed": 120,
+      "policy": "do_nothing",
+      "score": 39.581206521996954,
+      "components": {
+        "welfare": 43.040345728290795,
+        "capital": 90.05536031831242,
+        "resilience": 33.909378181318374,
+        "engineering": 0,
+        "foresight": 51.1320465748982,
+        "efficiency": 0.0
+      },
+      "violations": 14,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 934577,
+      "discount_sensitivity": {
+        "0": 39.581206521996954,
+        "0.02": 39.74335814992944,
+        "0.05": 39.98061180031345
+      }
+    },
+    {
+      "seed": 120,
+      "policy": "greedy",
+      "score": 40,
+      "components": {
+        "welfare": 42.91602495293874,
+        "capital": 90.0539258883301,
+        "resilience": 33.64698504474617,
+        "engineering": 1.0499772183639962,
+        "foresight": 51.588038926837406,
+        "efficiency": 16.32136268474585
+      },
+      "violations": 14,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 935269,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 120,
+      "policy": "precautionary",
+      "score": 41.88015037451045,
+      "components": {
+        "welfare": 52.75329700231018,
+        "capital": 72.61602903362609,
+        "resilience": 70.23009894467671,
+        "engineering": 5.255936770126313,
+        "foresight": 24.79197618796416,
+        "efficiency": 25.10648671138772
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1345229,
+      "discount_sensitivity": {
+        "0": 41.88015037451045,
+        "0.02": 42.09617767634362,
+        "0.05": 42.392276527404235
+      }
+    },
+    {
+      "seed": 120,
+      "policy": "nominal_search",
+      "score": 55.776332807734704,
+      "components": {
+        "welfare": 59.19091794957415,
+        "capital": 84.90183260419599,
+        "resilience": 66.57474831249861,
+        "engineering": 38.21135543099804,
+        "foresight": 32.262752351491955,
+        "efficiency": 83.24589252677967
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1339660,
+      "discount_sensitivity": {
+        "0": 55.776332807734704,
+        "0.02": 55.961420482823634,
+        "0.05": 56.20218300165019
+      }
+    },
+    {
+      "seed": 121,
+      "policy": "do_nothing",
+      "score": 46.72224127967814,
+      "components": {
+        "welfare": 50.11373211624229,
+        "capital": 90.58832413800717,
+        "resilience": 57.11689203307323,
+        "engineering": 0,
+        "foresight": 60.19012912477753,
+        "efficiency": 0.0
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 844942,
+      "discount_sensitivity": {
+        "0": 46.72224127967814,
+        "0.02": 46.77743014316516,
+        "0.05": 46.862814490208294
+      }
+    },
+    {
+      "seed": 121,
+      "policy": "greedy",
+      "score": 48.01574872885172,
+      "components": {
+        "welfare": 49.9855432643444,
+        "capital": 90.59626535369871,
+        "resilience": 56.75861222064975,
+        "engineering": 1.330973489560527,
+        "foresight": 60.853576686361365,
+        "efficiency": 19.584424828579564
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 845365,
+      "discount_sensitivity": {
+        "0": 48.01574872885172,
+        "0.02": 48.07783061937163,
+        "0.05": 48.17277604712416
+      }
+    },
+    {
+      "seed": 121,
+      "policy": "precautionary",
+      "score": 55.28724096278705,
+      "components": {
+        "welfare": 58.80553220347553,
+        "capital": 80.98753200287933,
+        "resilience": 93.18057101219432,
+        "engineering": 13.087500882211867,
+        "foresight": 52.371720852572004,
+        "efficiency": 27.37596225400698
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1157155,
+      "discount_sensitivity": {
+        "0": 55.28724096278705,
+        "0.02": 55.19964517147784,
+        "0.05": 55.06515909130947
+      }
+    },
+    {
+      "seed": 121,
+      "policy": "nominal_search",
+      "score": 66.89226798069546,
+      "components": {
+        "welfare": 63.69265986772293,
+        "capital": 93.10010196033546,
+        "resilience": 88.88986172494522,
+        "engineering": 34.620771804546706,
+        "foresight": 58.732270500316424,
+        "efficiency": 100
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1161444,
+      "discount_sensitivity": {
+        "0": 66.89226798069546,
+        "0.02": 66.83942504498374,
+        "0.05": 66.74912660181374
+      }
+    },
+    {
+      "seed": 122,
+      "policy": "do_nothing",
+      "score": 46.465983887384475,
+      "components": {
+        "welfare": 45.59689109992715,
+        "capital": 91.98722856019319,
+        "resilience": 60.86013344456704,
+        "engineering": 0,
+        "foresight": 60.69828405844324,
+        "efficiency": 0.0
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 996951,
+      "discount_sensitivity": {
+        "0": 46.465983887384475,
+        "0.02": 46.58975931534651,
+        "0.05": 46.76983811301697
+      }
+    },
+    {
+      "seed": 122,
+      "policy": "greedy",
+      "score": 47.942030015293504,
+      "components": {
+        "welfare": 45.654855983195155,
+        "capital": 91.98960543028106,
+        "resilience": 60.50293391827313,
+        "engineering": 1.7872064187432213,
+        "foresight": 61.446243789211664,
+        "efficiency": 20.15490151241223
+      },
+      "violations": 2,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 998280,
+      "discount_sensitivity": {
+        "0": 47.942030015293504,
+        "0.02": 48.086411603669646,
+        "0.05": 48.297053296727
+      }
+    },
+    {
+      "seed": 122,
+      "policy": "precautionary",
+      "score": 51.678977488050506,
+      "components": {
+        "welfare": 54.77114086750507,
+        "capital": 75.92808613509068,
+        "resilience": 92.76441125332816,
+        "engineering": 8.238967057889226,
+        "foresight": 48.55092268383979,
+        "efficiency": 26.4867942913123
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1336833,
+      "discount_sensitivity": {
+        "0": 51.678977488050506,
+        "0.02": 51.84014155164262,
+        "0.05": 52.051593632251
+      }
+    },
+    {
+      "seed": 122,
+      "policy": "nominal_search",
+      "score": 63.4349823979554,
+      "components": {
+        "welfare": 59.05928510776632,
+        "capital": 87.49819946842402,
+        "resilience": 87.60086813692178,
+        "engineering": 33.3248020718729,
+        "foresight": 53.70170282918687,
+        "efficiency": 100
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1343080,
+      "discount_sensitivity": {
+        "0": 63.4349823979554,
+        "0.02": 63.54294461247504,
+        "0.05": 63.677635290536315
+      }
+    },
+    {
+      "seed": 123,
+      "policy": "do_nothing",
+      "score": 40,
+      "components": {
+        "welfare": 52.617229555057726,
+        "capital": 90.5748488804893,
+        "resilience": 42.05546136083519,
+        "engineering": 0,
+        "foresight": 61.05544122793952,
+        "efficiency": 0.0
+      },
+      "violations": 6,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 811348,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 123,
+      "policy": "greedy",
+      "score": 40,
+      "components": {
+        "welfare": 52.903697518486226,
+        "capital": 90.57292371036907,
+        "resilience": 41.73629041603303,
+        "engineering": 2.2475454309206535,
+        "foresight": 61.61816698003241,
+        "efficiency": 16.56852529542523
+      },
+      "violations": 6,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 812063,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 123,
+      "policy": "precautionary",
+      "score": 57.664800857940875,
+      "components": {
+        "welfare": 63.66772597909364,
+        "capital": 77.82615181651737,
+        "resilience": 92.24137333684635,
+        "engineering": 24.97698729277551,
+        "foresight": 49.08768260320406,
+        "efficiency": 28.49613221933981
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1143328,
+      "discount_sensitivity": {
+        "0": 57.664800857940875,
+        "0.02": 57.551359756398895,
+        "0.05": 57.36068519991845
+      }
+    },
+    {
+      "seed": 123,
+      "policy": "nominal_search",
+      "score": 67.73172132950391,
+      "components": {
+        "welfare": 67.91967834627528,
+        "capital": 91.16351670213547,
+        "resilience": 80.84908387839585,
+        "engineering": 42.25640474862016,
+        "foresight": 62.12158616576082,
+        "efficiency": 81.48626945958404
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1125097,
+      "discount_sensitivity": {
+        "0": 67.73172132950391,
+        "0.02": 67.68220677938028,
+        "0.05": 67.58891099066663
+      }
+    },
+    {
+      "seed": 124,
+      "policy": "do_nothing",
+      "score": 47.91881802866201,
+      "components": {
+        "welfare": 50.95625980650678,
+        "capital": 90.69523717071998,
+        "resilience": 59.05521200130597,
+        "engineering": 0,
+        "foresight": 63.585928506157124,
+        "efficiency": 0.0
+      },
+      "violations": 2,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 912568,
+      "discount_sensitivity": {
+        "0": 47.91881802866201,
+        "0.02": 47.99106764791047,
+        "0.05": 48.09567402963756
+      }
+    },
+    {
+      "seed": 124,
+      "policy": "greedy",
+      "score": 49.274077699325,
+      "components": {
+        "welfare": 51.00320519755425,
+        "capital": 90.70169736600174,
+        "resilience": 58.727154627352945,
+        "engineering": 2.2083550155984466,
+        "foresight": 63.86619968435941,
+        "efficiency": 17.880753218833235
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 912930,
+      "discount_sensitivity": {
+        "0": 49.274077699325,
+        "0.02": 49.37338324652391,
+        "0.05": 49.517472262922375
+      }
+    },
+    {
+      "seed": 124,
+      "policy": "precautionary",
+      "score": 50.78848968795111,
+      "components": {
+        "welfare": 58.95324462800504,
+        "capital": 72.31279739490864,
+        "resilience": 68.12773731635069,
+        "engineering": 13.42734551712527,
+        "foresight": 54.90544490472256,
+        "efficiency": 26.350804797827692
+      },
+      "violations": 1,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1225999,
+      "discount_sensitivity": {
+        "0": 50.78848968795111,
+        "0.02": 50.899646781956044,
+        "0.05": 51.031769770890044
+      }
+    },
+    {
+      "seed": 124,
+      "policy": "nominal_search",
+      "score": 64.00847436987074,
+      "components": {
+        "welfare": 65.06051475704815,
+        "capital": 84.36749382884422,
+        "resilience": 68.75972755133697,
+        "engineering": 40.240105937982726,
+        "foresight": 61.35776176127197,
+        "efficiency": 89.09377867461174
+      },
+      "violations": 1,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1229984,
+      "discount_sensitivity": {
+        "0": 64.00847436987074,
+        "0.02": 64.08575805162418,
+        "0.05": 64.17043310778588
+      }
+    },
+    {
+      "seed": 125,
+      "policy": "do_nothing",
+      "score": 40,
+      "components": {
+        "welfare": 49.81293942930556,
+        "capital": 89.31243770340907,
+        "resilience": 44.346399716801045,
+        "engineering": 0,
+        "foresight": 60.19131518694883,
+        "efficiency": 0.0
+      },
+      "violations": 6,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 861463,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 125,
+      "policy": "greedy",
+      "score": 40,
+      "components": {
+        "welfare": 49.78053577608871,
+        "capital": 89.31156285027151,
+        "resilience": 44.06775692843951,
+        "engineering": 0.9930739626766413,
+        "foresight": 60.88126743848257,
+        "efficiency": 13.318006983992639
+      },
+      "violations": 6,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 861321,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 125,
+      "policy": "precautionary",
+      "score": 54.24369585676117,
+      "components": {
+        "welfare": 59.19367398275452,
+        "capital": 82.66372418492504,
+        "resilience": 86.59843543147781,
+        "engineering": 12.621780133630219,
+        "foresight": 50.934607407722794,
+        "efficiency": 26.893518206830247
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1270950,
+      "discount_sensitivity": {
+        "0": 54.24369585676117,
+        "0.02": 54.18562460963846,
+        "0.05": 54.094945702353414
+      }
+    },
+    {
+      "seed": 125,
+      "policy": "nominal_search",
+      "score": 65.86996346106478,
+      "components": {
+        "welfare": 65.42191578194947,
+        "capital": 96.14009954108951,
+        "resilience": 74.10499508491549,
+        "engineering": 41.201177714958966,
+        "foresight": 60.40518220900789,
+        "efficiency": 73.12896673766585
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1253932,
+      "discount_sensitivity": {
+        "0": 65.86996346106478,
+        "0.02": 65.8257294948446,
+        "0.05": 65.74267288934578
+      }
+    },
+    {
+      "seed": 126,
+      "policy": "do_nothing",
+      "score": 40,
+      "components": {
+        "welfare": 45.657619431846456,
+        "capital": 90.4061552988302,
+        "resilience": 42.07121939672217,
+        "engineering": 0,
+        "foresight": 53.48812800633445,
+        "efficiency": 0.0
+      },
+      "violations": 8,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 899325,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 126,
+      "policy": "greedy",
+      "score": 40,
+      "components": {
+        "welfare": 45.78673500477206,
+        "capital": 90.40429756941097,
+        "resilience": 41.669168658390504,
+        "engineering": 2.257889076231573,
+        "foresight": 54.82790316319685,
+        "efficiency": 19.843647772719724
+      },
+      "violations": 8,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 900316,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 126,
+      "policy": "precautionary",
+      "score": 50.277162357164734,
+      "components": {
+        "welfare": 54.35512247171453,
+        "capital": 81.26769275113195,
+        "resilience": 86.54252248912324,
+        "engineering": 6.75531690076945,
+        "foresight": 44.154592262738156,
+        "efficiency": 26.697352409925973
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1267405,
+      "discount_sensitivity": {
+        "0": 50.277162357164734,
+        "0.02": 50.352176167007784,
+        "0.05": 50.44331995270171
+      }
+    },
+    {
+      "seed": 126,
+      "policy": "nominal_search",
+      "score": 64.4042814642105,
+      "components": {
+        "welfare": 61.01233568162995,
+        "capital": 92.94774157958389,
+        "resilience": 82.27032773380651,
+        "engineering": 40.685621394055794,
+        "foresight": 51.23923920340688,
+        "efficiency": 89.67030054603836
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1269775,
+      "discount_sensitivity": {
+        "0": 64.4042814642105,
+        "0.02": 64.41671603801254,
+        "0.05": 64.41330529374947
+      }
+    },
+    {
+      "seed": 127,
+      "policy": "do_nothing",
+      "score": 43.03522064447819,
+      "components": {
+        "welfare": 44.75296924408475,
+        "capital": 91.91249334684586,
+        "resilience": 47.85100571944221,
+        "engineering": 0,
+        "foresight": 54.41226736756893,
+        "efficiency": 0.0
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 986002,
+      "discount_sensitivity": {
+        "0": 43.03522064447819,
+        "0.02": 43.179529337989585,
+        "0.05": 43.389337758275616
+      }
+    },
+    {
+      "seed": 127,
+      "policy": "greedy",
+      "score": 44.680866557536255,
+      "components": {
+        "welfare": 44.91883387564395,
+        "capital": 91.91467529687597,
+        "resilience": 47.525311583957304,
+        "engineering": 2.327920299032478,
+        "foresight": 54.79747589502191,
+        "efficiency": 22.201616353788005
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 987238,
+      "discount_sensitivity": {
+        "0": 44.680866557536255,
+        "0.02": 44.85649726556831,
+        "0.05": 45.11290828318049
+      }
+    },
+    {
+      "seed": 127,
+      "policy": "precautionary",
+      "score": 46.332424757252745,
+      "components": {
+        "welfare": 53.490755561617526,
+        "capital": 74.59786020678673,
+        "resilience": 83.45053867683349,
+        "engineering": 5.838031502094427,
+        "foresight": 33.85269160286524,
+        "efficiency": 26.286628266267993
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1347561,
+      "discount_sensitivity": {
+        "0": 46.332424757252745,
+        "0.02": 46.509078868129734,
+        "0.05": 46.74690621180296
+      }
+    },
+    {
+      "seed": 127,
+      "policy": "nominal_search",
+      "score": 60.65779875498762,
+      "components": {
+        "welfare": 59.9282417099583,
+        "capital": 87.09428886077609,
+        "resilience": 80.79152120885945,
+        "engineering": 39.76694181989846,
+        "foresight": 40.182701426866274,
+        "efficiency": 90.05876335399526
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1349567,
+      "discount_sensitivity": {
+        "0": 60.65779875498762,
+        "0.02": 60.78182953552015,
+        "0.05": 60.935699391029196
+      }
+    },
+    {
+      "seed": 128,
+      "policy": "do_nothing",
+      "score": 40,
+      "components": {
+        "welfare": 47.383879615787514,
+        "capital": 91.38126155709575,
+        "resilience": 56.11237948094263,
+        "engineering": 0,
+        "foresight": 57.32409823287923,
+        "efficiency": 0.0
+      },
+      "violations": 6,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 948060,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 128,
+      "policy": "greedy",
+      "score": 40,
+      "components": {
+        "welfare": 47.79121709871474,
+        "capital": 91.38047757620825,
+        "resilience": 55.77012526408667,
+        "engineering": 3.285507755601138,
+        "foresight": 58.41401266861712,
+        "efficiency": 18.359526303380356
+      },
+      "violations": 6,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 948717,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 128,
+      "policy": "precautionary",
+      "score": 53.161689372665414,
+      "components": {
+        "welfare": 57.7698796181401,
+        "capital": 80.32419168836152,
+        "resilience": 95.41339564531782,
+        "engineering": 12.882273216275895,
+        "foresight": 41.87685593597797,
+        "efficiency": 28.135110752554297
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1330763,
+      "discount_sensitivity": {
+        "0": 53.161689372665414,
+        "0.02": 53.341572384056064,
+        "0.05": 53.57742775723483
+      }
+    },
+    {
+      "seed": 128,
+      "policy": "nominal_search",
+      "score": 67.02571987392473,
+      "components": {
+        "welfare": 62.9051113248441,
+        "capital": 92.81168799107965,
+        "resilience": 92.268814584858,
+        "engineering": 41.01276663966278,
+        "foresight": 52.27269836055885,
+        "efficiency": 97.60547312557455
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1321066,
+      "discount_sensitivity": {
+        "0": 67.02571987392473,
+        "0.02": 67.06838823104432,
+        "0.05": 67.10788317221362
+      }
+    },
+    {
+      "seed": 129,
+      "policy": "do_nothing",
+      "score": 43.18481213853759,
+      "components": {
+        "welfare": 49.59926687315924,
+        "capital": 90.06240748413866,
+        "resilience": 44.572597419573356,
+        "engineering": 0,
+        "foresight": 52.948723423454894,
+        "efficiency": 0.0
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 819371,
+      "discount_sensitivity": {
+        "0": 43.18481213853759,
+        "0.02": 43.25946236368534,
+        "0.05": 43.3708211180967
+      }
+    },
+    {
+      "seed": 129,
+      "policy": "greedy",
+      "score": 44.83092029503135,
+      "components": {
+        "welfare": 49.951023806099556,
+        "capital": 90.06753630666286,
+        "resilience": 44.18738481383973,
+        "engineering": 3.13983478034127,
+        "foresight": 53.87816010142782,
+        "efficiency": 16.026543981544922
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 819787,
+      "discount_sensitivity": {
+        "0": 44.83092029503135,
+        "0.02": 44.95165922981269,
+        "0.05": 45.12945963900197
+      }
+    },
+    {
+      "seed": 129,
+      "policy": "precautionary",
+      "score": 53.65073603683713,
+      "components": {
+        "welfare": 59.71586918825142,
+        "capital": 78.92074632839534,
+        "resilience": 92.51425099656646,
+        "engineering": 16.930355186838398,
+        "foresight": 41.48883565883573,
+        "efficiency": 26.453619437903587
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1161860,
+      "discount_sensitivity": {
+        "0": 53.65073603683713,
+        "0.02": 53.65254338884994,
+        "0.05": 53.63646252873935
+      }
+    },
+    {
+      "seed": 129,
+      "policy": "nominal_search",
+      "score": 64.15518623679185,
+      "components": {
+        "welfare": 63.98735697558677,
+        "capital": 91.4429001343261,
+        "resilience": 83.18538425888036,
+        "engineering": 37.91921463220941,
+        "foresight": 53.58469214122555,
+        "efficiency": 73.26645958454401
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1150309,
+      "discount_sensitivity": {
+        "0": 64.15518623679185,
+        "0.02": 64.16431717287978,
+        "0.05": 64.15593951911097
+      }
+    },
+    {
+      "seed": 130,
+      "policy": "do_nothing",
+      "score": 45.55208838392674,
+      "components": {
+        "welfare": 50.42755862249579,
+        "capital": 91.09678974661023,
+        "resilience": 50.55353186772082,
+        "engineering": 0,
+        "foresight": 58.4882524307657,
+        "efficiency": 0.0
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 891420,
+      "discount_sensitivity": {
+        "0": 45.55208838392674,
+        "0.02": 45.66366506917172,
+        "0.05": 45.82648532159546
+      }
+    },
+    {
+      "seed": 130,
+      "policy": "greedy",
+      "score": 47.064194667880095,
+      "components": {
+        "welfare": 50.274789234658805,
+        "capital": 91.09566288295188,
+        "resilience": 50.183918447595616,
+        "engineering": 1.3644956191711068,
+        "foresight": 59.97426433168116,
+        "efficiency": 20.71616338925632
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 892292,
+      "discount_sensitivity": {
+        "0": 47.064194667880095,
+        "0.02": 47.18618042560962,
+        "0.05": 47.362820518585906
+      }
+    },
+    {
+      "seed": 130,
+      "policy": "precautionary",
+      "score": 54.87542164865026,
+      "components": {
+        "welfare": 58.01498598715457,
+        "capital": 83.44132625158593,
+        "resilience": 94.93357855456043,
+        "engineering": 11.083120126147938,
+        "foresight": 50.486707664887206,
+        "efficiency": 26.02947745465273
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1179157,
+      "discount_sensitivity": {
+        "0": 54.87542164865026,
+        "0.02": 54.894333936243065,
+        "0.05": 54.90754738990488
+      }
+    },
+    {
+      "seed": 130,
+      "policy": "nominal_search",
+      "score": 69.18923978292791,
+      "components": {
+        "welfare": 65.4381600978442,
+        "capital": 95.09885051054655,
+        "resilience": 89.78605780101195,
+        "engineering": 41.46186512602044,
+        "foresight": 59.31980334561757,
+        "efficiency": 98.81259634810978
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1178523,
+      "discount_sensitivity": {
+        "0": 69.18923978292791,
+        "0.02": 69.18552462210415,
+        "0.05": 69.15802087913988
+      }
+    },
+    {
+      "seed": 131,
+      "policy": "do_nothing",
+      "score": 46.91134779956306,
+      "components": {
+        "welfare": 49.9350703185544,
+        "capital": 91.38340992061107,
+        "resilience": 57.46080150447614,
+        "engineering": 0,
+        "foresight": 60.50474253080689,
+        "efficiency": 0.0
+      },
+      "violations": 2,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 853378,
+      "discount_sensitivity": {
+        "0": 46.91134779956306,
+        "0.02": 46.995457332086865,
+        "0.05": 47.11593417218137
+      }
+    },
+    {
+      "seed": 131,
+      "policy": "greedy",
+      "score": 48.215827842707306,
+      "components": {
+        "welfare": 49.94006246401253,
+        "capital": 91.38303218381705,
+        "resilience": 57.1038584772747,
+        "engineering": 1.2722254989845665,
+        "foresight": 61.440528143122435,
+        "efficiency": 18.304557982380118
+      },
+      "violations": 2,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 853868,
+      "discount_sensitivity": {
+        "0": 48.215827842707306,
+        "0.02": 48.305412495033245,
+        "0.05": 48.43328003303486
+      }
+    },
+    {
+      "seed": 131,
+      "policy": "precautionary",
+      "score": 56.43800347104155,
+      "components": {
+        "welfare": 59.21230201473536,
+        "capital": 84.68371748147132,
+        "resilience": 97.91022725523092,
+        "engineering": 15.363094657442065,
+        "foresight": 48.990076575763815,
+        "efficiency": 27.50404020422397
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1146829,
+      "discount_sensitivity": {
+        "0": 56.43800347104155,
+        "0.02": 56.41425363222019,
+        "0.05": 56.352591912291125
+      }
+    },
+    {
+      "seed": 131,
+      "policy": "nominal_search",
+      "score": 67.23184460291134,
+      "components": {
+        "welfare": 62.94173868385133,
+        "capital": 97.10632345374364,
+        "resilience": 91.26290786959615,
+        "engineering": 34.09879221818162,
+        "foresight": 57.370096456662566,
+        "efficiency": 98.94494996957407
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1145864,
+      "discount_sensitivity": {
+        "0": 67.23184460291134,
+        "0.02": 67.21261336508844,
+        "0.05": 67.16453903803584
+      }
+    },
+    {
+      "seed": 132,
+      "policy": "do_nothing",
+      "score": 40,
+      "components": {
+        "welfare": 47.83030214036488,
+        "capital": 90.08926016764215,
+        "resilience": 34.78946992523032,
+        "engineering": 0,
+        "foresight": 54.83453860265039,
+        "efficiency": 0.0
+      },
+      "violations": 6,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 863799,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 132,
+      "policy": "greedy",
+      "score": 40,
+      "components": {
+        "welfare": 48.074215139329596,
+        "capital": 90.08719080490678,
+        "resilience": 34.39769618584076,
+        "engineering": 2.746022020288147,
+        "foresight": 55.36732345721066,
+        "efficiency": 19.068314071673065
+      },
+      "violations": 6,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 864976,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 132,
+      "policy": "precautionary",
+      "score": 51.25504901074851,
+      "components": {
+        "welfare": 55.9900828576406,
+        "capital": 78.92875096479007,
+        "resilience": 91.29860923818362,
+        "engineering": 7.531760427705255,
+        "foresight": 44.754884385247436,
+        "efficiency": 25.32190606603524
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1224750,
+      "discount_sensitivity": {
+        "0": 51.25504901074851,
+        "0.02": 51.28415599987778,
+        "0.05": 51.31767846565077
+      }
+    },
+    {
+      "seed": 132,
+      "policy": "nominal_search",
+      "score": 63.9720862925649,
+      "components": {
+        "welfare": 62.69194433483224,
+        "capital": 91.34075440898651,
+        "resilience": 81.37067152965793,
+        "engineering": 40.29412306573707,
+        "foresight": 49.602816983280725,
+        "efficiency": 88.25996616513227
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1205124,
+      "discount_sensitivity": {
+        "0": 63.9720862925649,
+        "0.02": 63.99146015670009,
+        "0.05": 63.994436538410454
+      }
+    },
+    {
+      "seed": 133,
+      "policy": "do_nothing",
+      "score": 45.44447490896408,
+      "components": {
+        "welfare": 50.24476161695141,
+        "capital": 90.7501673065287,
+        "resilience": 48.781304943913135,
+        "engineering": 0,
+        "foresight": 59.767818335799774,
+        "efficiency": 0.0
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 836798,
+      "discount_sensitivity": {
+        "0": 45.44447490896408,
+        "0.02": 45.583462538301795,
+        "0.05": 45.79284093700675
+      }
+    },
+    {
+      "seed": 133,
+      "policy": "greedy",
+      "score": 46.79051462009914,
+      "components": {
+        "welfare": 50.310123880191696,
+        "capital": 90.7489132904131,
+        "resilience": 48.457992410472755,
+        "engineering": 1.7083554187128345,
+        "foresight": 60.71711287981962,
+        "efficiency": 16.937082704236868
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 837270,
+      "discount_sensitivity": {
+        "0": 46.79051462009914,
+        "0.02": 46.95033000014604,
+        "0.05": 47.190995031615365
+      }
+    },
+    {
+      "seed": 133,
+      "policy": "precautionary",
+      "score": 54.715652324181676,
+      "components": {
+        "welfare": 58.94366644843889,
+        "capital": 82.37945327999287,
+        "resilience": 93.66293368060218,
+        "engineering": 12.40786231775629,
+        "foresight": 48.73518325784073,
+        "efficiency": 26.89537105726587
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1145091,
+      "discount_sensitivity": {
+        "0": 54.715652324181676,
+        "0.02": 54.8168804342218,
+        "0.05": 54.94396888741004
+      }
+    },
+    {
+      "seed": 133,
+      "policy": "nominal_search",
+      "score": 66.54413103970222,
+      "components": {
+        "welfare": 64.05117746711076,
+        "capital": 94.74217994907072,
+        "resilience": 86.55589812620147,
+        "engineering": 34.5806270319739,
+        "foresight": 59.46339382870283,
+        "efficiency": 90.55641578996702
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1142301,
+      "discount_sensitivity": {
+        "0": 66.54413103970222,
+        "0.02": 66.5614166262998,
+        "0.05": 66.57158912024562
+      }
+    },
+    {
+      "seed": 134,
+      "policy": "do_nothing",
+      "score": 46.446832109771606,
+      "components": {
+        "welfare": 48.64328800482281,
+        "capital": 91.9751026381239,
+        "resilience": 57.507141084647614,
+        "engineering": 0,
+        "foresight": 59.31836775075087,
+        "efficiency": 0.0
+      },
+      "violations": 2,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 892450,
+      "discount_sensitivity": {
+        "0": 46.446832109771606,
+        "0.02": 46.545218893315216,
+        "0.05": 46.68809041702071
+      }
+    },
+    {
+      "seed": 134,
+      "policy": "greedy",
+      "score": 48.40176638422063,
+      "components": {
+        "welfare": 48.96812890007313,
+        "capital": 91.9750215826696,
+        "resilience": 57.11655624360259,
+        "engineering": 3.4446602715148242,
+        "foresight": 60.16699274143384,
+        "efficiency": 21.47333765343562
+      },
+      "violations": 2,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 893448,
+      "discount_sensitivity": {
+        "0": 48.40176638422063,
+        "0.02": 48.54936441510657,
+        "0.05": 48.76310674476413
+      }
+    },
+    {
+      "seed": 134,
+      "policy": "precautionary",
+      "score": 55.10354903930833,
+      "components": {
+        "welfare": 57.19539778866389,
+        "capital": 81.01117422525284,
+        "resilience": 95.79979938010223,
+        "engineering": 10.83668341094538,
+        "foresight": 53.96730188247378,
+        "efficiency": 26.44512985310532
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1171739,
+      "discount_sensitivity": {
+        "0": 55.10354903930833,
+        "0.02": 55.12967959785416,
+        "0.05": 55.15484505840001
+      }
+    },
+    {
+      "seed": 134,
+      "policy": "nominal_search",
+      "score": 65.94931101613918,
+      "components": {
+        "welfare": 61.48607088004986,
+        "capital": 92.55582596904556,
+        "resilience": 93.1204329472144,
+        "engineering": 32.55848723857712,
+        "foresight": 57.45286383193347,
+        "efficiency": 94.48168489171196
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1164900,
+      "discount_sensitivity": {
+        "0": 65.94931101613918,
+        "0.02": 65.99202168765342,
+        "0.05": 66.03482758957236
+      }
+    },
+    {
+      "seed": 135,
+      "policy": "do_nothing",
+      "score": 46.67276292227823,
+      "components": {
+        "welfare": 53.443590353977164,
+        "capital": 91.40598594089796,
+        "resilience": 47.59090175364242,
+        "engineering": 0,
+        "foresight": 62.31166089801444,
+        "efficiency": 0.0
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 870137,
+      "discount_sensitivity": {
+        "0": 46.67276292227823,
+        "0.02": 46.78648732325182,
+        "0.05": 46.95021375077018
+      }
+    },
+    {
+      "seed": 135,
+      "policy": "greedy",
+      "score": 48.48419699187143,
+      "components": {
+        "welfare": 54.13737150528358,
+        "capital": 91.40587706403855,
+        "resilience": 47.26594919296794,
+        "engineering": 3.432508922041143,
+        "foresight": 62.92038122520654,
+        "efficiency": 17.570042951000556
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 870745,
+      "discount_sensitivity": {
+        "0": 48.48419699187143,
+        "0.02": 48.637336975499494,
+        "0.05": 48.854663680953166
+      }
+    },
+    {
+      "seed": 135,
+      "policy": "precautionary",
+      "score": 61.82333530942,
+      "components": {
+        "welfare": 65.84496285364952,
+        "capital": 85.3052849723553,
+        "resilience": 97.05100825657297,
+        "engineering": 28.98904820258162,
+        "foresight": 53.66271018138323,
+        "efficiency": 29.565978697508132
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1171293,
+      "discount_sensitivity": {
+        "0": 61.82333530942,
+        "0.02": 61.694408268465374,
+        "0.05": 61.467073818521314
+      }
+    },
+    {
+      "seed": 135,
+      "policy": "nominal_search",
+      "score": 68.09419937292017,
+      "components": {
+        "welfare": 66.59744219650553,
+        "capital": 97.6656530610712,
+        "resilience": 89.4892090039341,
+        "engineering": 33.98980039152515,
+        "foresight": 63.32501859876547,
+        "efficiency": 78.17291431969731
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1158627,
+      "discount_sensitivity": {
+        "0": 68.09419937292017,
+        "0.02": 68.0814466767543,
+        "0.05": 68.04188557722068
+      }
+    },
+    {
+      "seed": 136,
+      "policy": "do_nothing",
+      "score": 40,
+      "components": {
+        "welfare": 49.214601391641466,
+        "capital": 90.9504708261629,
+        "resilience": 53.756534848985844,
+        "engineering": 0,
+        "foresight": 62.67060575645911,
+        "efficiency": 0.0
+      },
+      "violations": 6,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 990446,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 136,
+      "policy": "greedy",
+      "score": 40,
+      "components": {
+        "welfare": 49.02750251434091,
+        "capital": 90.9494784651662,
+        "resilience": 53.370736395609754,
+        "engineering": 1.2744309027974778,
+        "foresight": 63.76688842237469,
+        "efficiency": 18.899458409219424
+      },
+      "violations": 6,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 991857,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 136,
+      "policy": "precautionary",
+      "score": 55.04722665691705,
+      "components": {
+        "welfare": 58.73886619277,
+        "capital": 75.77126874288092,
+        "resilience": 91.72248197007283,
+        "engineering": 14.59185852779094,
+        "foresight": 55.01243956641,
+        "efficiency": 26.351757658825814
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1364622,
+      "discount_sensitivity": {
+        "0": 55.04722665691705,
+        "0.02": 55.14881945659398,
+        "0.05": 55.26192968289116
+      }
+    },
+    {
+      "seed": 136,
+      "policy": "nominal_search",
+      "score": 67.2020598397973,
+      "components": {
+        "welfare": 64.35048469258561,
+        "capital": 87.55199479552974,
+        "resilience": 88.08004086151445,
+        "engineering": 40.7738279923544,
+        "foresight": 60.04066098887371,
+        "efficiency": 92.13471043697277
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1368236,
+      "discount_sensitivity": {
+        "0": 67.2020598397973,
+        "0.02": 67.24437575078922,
+        "0.05": 67.27695738501437
+      }
+    },
+    {
+      "seed": 137,
+      "policy": "do_nothing",
+      "score": 48.76910778658063,
+      "components": {
+        "welfare": 52.71449134390511,
+        "capital": 91.38029047956225,
+        "resilience": 62.03808725745269,
+        "engineering": 0,
+        "foresight": 62.8886414502606,
+        "efficiency": 0.0
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 844020,
+      "discount_sensitivity": {
+        "0": 48.76910778658063,
+        "0.02": 48.83974232581185,
+        "0.05": 48.94641652381727
+      }
+    },
+    {
+      "seed": 137,
+      "policy": "greedy",
+      "score": 50.20421025669455,
+      "components": {
+        "welfare": 52.74669921357218,
+        "capital": 91.37989435047629,
+        "resilience": 61.70463269407248,
+        "engineering": 2.2559852472896624,
+        "foresight": 63.568511800513235,
+        "efficiency": 17.799139741172237
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 845107,
+      "discount_sensitivity": {
+        "0": 50.20421025669455,
+        "0.02": 50.304811418183256,
+        "0.05": 50.45528799906431
+      }
+    },
+    {
+      "seed": 137,
+      "policy": "precautionary",
+      "score": 55.12643176392355,
+      "components": {
+        "welfare": 60.50323238357281,
+        "capital": 76.64578880025377,
+        "resilience": 96.98561078660597,
+        "engineering": 13.99481765055466,
+        "foresight": 49.285333856324044,
+        "efficiency": 25.99766857251283
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1141391,
+      "discount_sensitivity": {
+        "0": 55.12643176392355,
+        "0.02": 55.169345600309015,
+        "0.05": 55.219473637345246
+      }
+    },
+    {
+      "seed": 137,
+      "policy": "nominal_search",
+      "score": 67.57884861248202,
+      "components": {
+        "welfare": 66.11295499661675,
+        "capital": 89.48245688386072,
+        "resilience": 90.66613207413354,
+        "engineering": 33.98516029353787,
+        "foresight": 62.518816896640715,
+        "efficiency": 94.55052163185938
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1140690,
+      "discount_sensitivity": {
+        "0": 67.57884861248202,
+        "0.02": 67.6125103140114,
+        "0.05": 67.64623991397977
+      }
+    },
+    {
+      "seed": 138,
+      "policy": "do_nothing",
+      "score": 40,
+      "components": {
+        "welfare": 48.28069993031248,
+        "capital": 91.34876743112383,
+        "resilience": 56.23693749899098,
+        "engineering": 0,
+        "foresight": 62.90247007113503,
+        "efficiency": 0.0
+      },
+      "violations": 8,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1056678,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 138,
+      "policy": "greedy",
+      "score": 40,
+      "components": {
+        "welfare": 48.46497665761419,
+        "capital": 91.35269616723801,
+        "resilience": 55.88789536038506,
+        "engineering": 2.762257036677176,
+        "foresight": 63.65578565958426,
+        "efficiency": 19.358220710222025
+      },
+      "violations": 8,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1057766,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 138,
+      "policy": "precautionary",
+      "score": 50.75682530928924,
+      "components": {
+        "welfare": 56.8316220396536,
+        "capital": 74.96797872907888,
+        "resilience": 78.17469941696172,
+        "engineering": 9.485329902276467,
+        "foresight": 51.50876714067014,
+        "efficiency": 27.573973377608585
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1467041,
+      "discount_sensitivity": {
+        "0": 50.75682530928924,
+        "0.02": 50.93493730935526,
+        "0.05": 51.173074482844015
+      }
+    },
+    {
+      "seed": 138,
+      "policy": "nominal_search",
+      "score": 65.89492470854105,
+      "components": {
+        "welfare": 63.74478546015688,
+        "capital": 86.86002829147625,
+        "resilience": 78.6892452058707,
+        "engineering": 40.93956378158245,
+        "foresight": 60.16532959069306,
+        "efficiency": 98.1071728888938
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1453348,
+      "discount_sensitivity": {
+        "0": 65.89492470854105,
+        "0.02": 65.98933721189864,
+        "0.05": 66.10216286480137
+      }
+    },
+    {
+      "seed": 139,
+      "policy": "do_nothing",
+      "score": 39.71078073854861,
+      "components": {
+        "welfare": 44.6386784200034,
+        "capital": 91.03586325842846,
+        "resilience": 29.893523981849256,
+        "engineering": 0,
+        "foresight": 52.058515237530514,
+        "efficiency": 0.0
+      },
+      "violations": 12,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 984723,
+      "discount_sensitivity": {
+        "0": 39.71078073854861,
+        "0.02": 39.87462087154236,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 139,
+      "policy": "greedy",
+      "score": 40,
+      "components": {
+        "welfare": 44.56697349391733,
+        "capital": 91.03463402552819,
+        "resilience": 29.59691455127574,
+        "engineering": 1.686896361741161,
+        "foresight": 53.10556140359749,
+        "efficiency": 18.50154769100511
+      },
+      "violations": 12,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 985927,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 139,
+      "policy": "precautionary",
+      "score": 48.26829179704418,
+      "components": {
+        "welfare": 54.74518018665807,
+        "capital": 79.56580702049082,
+        "resilience": 87.55649823847203,
+        "engineering": 7.808532388440616,
+        "foresight": 33.13518211056624,
+        "efficiency": 26.4981612346772
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1429298,
+      "discount_sensitivity": {
+        "0": 48.26829179704418,
+        "0.02": 48.4304722790093,
+        "0.05": 48.64111603128701
+      }
+    },
+    {
+      "seed": 139,
+      "policy": "nominal_search",
+      "score": 58.72645061729682,
+      "components": {
+        "welfare": 59.12539124845022,
+        "capital": 92.94748544574294,
+        "resilience": 72.83988803310505,
+        "engineering": 32.70171825051737,
+        "foresight": 40.27308088448015,
+        "efficiency": 89.64073912715139
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1401526,
+      "discount_sensitivity": {
+        "0": 58.72645061729682,
+        "0.02": 58.83789826133096,
+        "0.05": 58.97379235402186
+      }
+    },
+    {
+      "seed": 140,
+      "policy": "do_nothing",
+      "score": 40,
+      "components": {
+        "welfare": 48.1396567378418,
+        "capital": 91.40969360420611,
+        "resilience": 46.989025841364224,
+        "engineering": 0,
+        "foresight": 60.56285724197278,
+        "efficiency": 0.0
+      },
+      "violations": 8,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 925242,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 140,
+      "policy": "greedy",
+      "score": 40,
+      "components": {
+        "welfare": 48.06586115897647,
+        "capital": 91.40969360420611,
+        "resilience": 46.73433625556376,
+        "engineering": 1.1247392106222387,
+        "foresight": 61.61933227683283,
+        "efficiency": 16.632481583028245
+      },
+      "violations": 8,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 926014,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 140,
+      "policy": "precautionary",
+      "score": 52.94722890545135,
+      "components": {
+        "welfare": 57.75063629107329,
+        "capital": 77.40309698711299,
+        "resilience": 94.48744738907399,
+        "engineering": 10.541244998467421,
+        "foresight": 46.36135911913173,
+        "efficiency": 26.909347054703037
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1333210,
+      "discount_sensitivity": {
+        "0": 52.94722890545135,
+        "0.02": 53.051082909019435,
+        "0.05": 53.17476379785324
+      }
+    },
+    {
+      "seed": 140,
+      "policy": "nominal_search",
+      "score": 65.7666538523878,
+      "components": {
+        "welfare": 64.2090079482261,
+        "capital": 89.9838125737332,
+        "resilience": 84.90554817233084,
+        "engineering": 41.19471918514062,
+        "foresight": 55.82832055721371,
+        "efficiency": 81.52779609901614
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1336929,
+      "discount_sensitivity": {
+        "0": 65.7666538523878,
+        "0.02": 65.82526443076299,
+        "0.05": 65.87995904135403
+      }
+    },
+    {
+      "seed": 141,
+      "policy": "do_nothing",
+      "score": 40,
+      "components": {
+        "welfare": 47.17983406311032,
+        "capital": 90.82323472400944,
+        "resilience": 43.845445883087685,
+        "engineering": 0,
+        "foresight": 53.22740209273334,
+        "efficiency": 0.0
+      },
+      "violations": 6,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 861038,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 141,
+      "policy": "greedy",
+      "score": 40,
+      "components": {
+        "welfare": 47.00614942796413,
+        "capital": 90.82115699052689,
+        "resilience": 43.427198173738745,
+        "engineering": 1.776328788951166,
+        "foresight": 54.0824589580008,
+        "efficiency": 20.519615490492377
+      },
+      "violations": 6,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 861568,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 141,
+      "policy": "precautionary",
+      "score": 53.01652370071457,
+      "components": {
+        "welfare": 55.51634660492746,
+        "capital": 81.47670061338876,
+        "resilience": 93.30631986183093,
+        "engineering": 8.951067807889368,
+        "foresight": 49.073717493028916,
+        "efficiency": 26.300538360321834
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1189924,
+      "discount_sensitivity": {
+        "0": 53.01652370071457,
+        "0.02": 53.042448740704906,
+        "0.05": 53.06227111543039
+      }
+    },
+    {
+      "seed": 141,
+      "policy": "nominal_search",
+      "score": 64.10123015077647,
+      "components": {
+        "welfare": 60.475048979755336,
+        "capital": 93.9619086101246,
+        "resilience": 86.41067834546342,
+        "engineering": 32.99032298860678,
+        "foresight": 51.68335465863297,
+        "efficiency": 99.8368866610297
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1183905,
+      "discount_sensitivity": {
+        "0": 64.10123015077647,
+        "0.02": 64.09641557512712,
+        "0.05": 64.06880501004174
+      }
+    },
+    {
+      "seed": 142,
+      "policy": "do_nothing",
+      "score": 45.09096228505725,
+      "components": {
+        "welfare": 47.93590861821281,
+        "capital": 91.12038645270837,
+        "resilience": 52.58421047903241,
+        "engineering": 0,
+        "foresight": 57.75647795371465,
+        "efficiency": 0.0
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 911983,
+      "discount_sensitivity": {
+        "0": 45.09096228505725,
+        "0.02": 45.22420009964484,
+        "0.05": 45.41813775833621
+      }
+    },
+    {
+      "seed": 142,
+      "policy": "greedy",
+      "score": 46.593043961414544,
+      "components": {
+        "welfare": 47.88242330332819,
+        "capital": 91.11951811359135,
+        "resilience": 52.250900273519456,
+        "engineering": 1.7763965362911138,
+        "foresight": 59.031612637961146,
+        "efficiency": 19.10547085330851
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 913445,
+      "discount_sensitivity": {
+        "0": 46.593043961414544,
+        "0.02": 46.74837844285298,
+        "0.05": 46.97538366243492
+      }
+    },
+    {
+      "seed": 142,
+      "policy": "precautionary",
+      "score": 52.501819042565465,
+      "components": {
+        "welfare": 56.613705789391865,
+        "capital": 84.77752343028376,
+        "resilience": 88.78750248403078,
+        "engineering": 10.423256693914253,
+        "foresight": 44.49542135244049,
+        "efficiency": 26.598061975987402
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1235814,
+      "discount_sensitivity": {
+        "0": 52.501819042565465,
+        "0.02": 52.61773704673537,
+        "0.05": 52.766995285860375
+      }
+    },
+    {
+      "seed": 142,
+      "policy": "nominal_search",
+      "score": 63.82589379271517,
+      "components": {
+        "welfare": 61.726609433629626,
+        "capital": 96.60128573334056,
+        "resilience": 84.66094951971382,
+        "engineering": 32.50089490021995,
+        "foresight": 52.62430260637147,
+        "efficiency": 83.59733290062644
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1243528,
+      "discount_sensitivity": {
+        "0": 63.82589379271517,
+        "0.02": 63.83955620444053,
+        "0.05": 63.839901016078436
+      }
+    },
+    {
+      "seed": 143,
+      "policy": "do_nothing",
+      "score": 44.95054031744598,
+      "components": {
+        "welfare": 47.71459645127893,
+        "capital": 89.80255728846971,
+        "resilience": 54.73863317444163,
+        "engineering": 0,
+        "foresight": 56.70356317594771,
+        "efficiency": 0.0
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 879099,
+      "discount_sensitivity": {
+        "0": 44.95054031744598,
+        "0.02": 45.04713021361305,
+        "0.05": 45.19202479032831
+      }
+    },
+    {
+      "seed": 143,
+      "policy": "greedy",
+      "score": 46.402422248487774,
+      "components": {
+        "welfare": 47.60632780713868,
+        "capital": 89.80127453675092,
+        "resilience": 54.362286453569666,
+        "engineering": 1.6817482656738656,
+        "foresight": 58.067558529016715,
+        "efficiency": 18.528895784338033
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 879910,
+      "discount_sensitivity": {
+        "0": 46.402422248487774,
+        "0.02": 46.51709675932635,
+        "0.05": 46.68764863488115
+      }
+    },
+    {
+      "seed": 143,
+      "policy": "precautionary",
+      "score": 51.654438646858054,
+      "components": {
+        "welfare": 56.03327976219853,
+        "capital": 73.7724088370174,
+        "resilience": 93.32069019658863,
+        "engineering": 7.907406914096205,
+        "foresight": 48.74180281485373,
+        "efficiency": 25.04623810955054
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1240944,
+      "discount_sensitivity": {
+        "0": 51.654438646858054,
+        "0.02": 51.74947092779751,
+        "0.05": 51.87795119389618
+      }
+    },
+    {
+      "seed": 143,
+      "policy": "nominal_search",
+      "score": 65.5752143377015,
+      "components": {
+        "welfare": 62.51697429293802,
+        "capital": 85.67027846073049,
+        "resilience": 87.63180374535838,
+        "engineering": 39.03405586642571,
+        "foresight": 56.07087892793447,
+        "efficiency": 98.59342949363244
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1244085,
+      "discount_sensitivity": {
+        "0": 65.5752143377015,
+        "0.02": 65.66808832485985,
+        "0.05": 65.7827416138042
+      }
+    },
+    {
+      "seed": 144,
+      "policy": "do_nothing",
+      "score": 45.973013587494535,
+      "components": {
+        "welfare": 50.70050338256929,
+        "capital": 91.4282513265683,
+        "resilience": 54.72543670426612,
+        "engineering": 0,
+        "foresight": 56.87417268613527,
+        "efficiency": 0.0
+      },
+      "violations": 2,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 885692,
+      "discount_sensitivity": {
+        "0": 45.973013587494535,
+        "0.02": 46.06986611017643,
+        "0.05": 46.20855216619256
+      }
+    },
+    {
+      "seed": 144,
+      "policy": "greedy",
+      "score": 47.19041203120904,
+      "components": {
+        "welfare": 50.75367269991276,
+        "capital": 91.42776228006079,
+        "resilience": 54.40195057689463,
+        "engineering": 1.1822179523290215,
+        "foresight": 57.615093392398975,
+        "efficiency": 17.36149317483883
+      },
+      "violations": 2,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 885999,
+      "discount_sensitivity": {
+        "0": 47.19041203120904,
+        "0.02": 47.29335847897891,
+        "0.05": 47.439879504333774
+      }
+    },
+    {
+      "seed": 144,
+      "policy": "precautionary",
+      "score": 54.426394286038,
+      "components": {
+        "welfare": 58.92306781338114,
+        "capital": 81.4085336169872,
+        "resilience": 95.44241537124157,
+        "engineering": 12.022922025421316,
+        "foresight": 47.316346477052676,
+        "efficiency": 26.00262567927197
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1192252,
+      "discount_sensitivity": {
+        "0": 54.426394286038,
+        "0.02": 54.40860356840631,
+        "0.05": 54.36308716840269
+      }
+    },
+    {
+      "seed": 144,
+      "policy": "nominal_search",
+      "score": 67.86163411966018,
+      "components": {
+        "welfare": 65.48390252835864,
+        "capital": 93.11336624577942,
+        "resilience": 89.90182674393299,
+        "engineering": 41.58188332988433,
+        "foresight": 55.32387503437869,
+        "efficiency": 93.14455732522104
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1192089,
+      "discount_sensitivity": {
+        "0": 67.86163411966018,
+        "0.02": 67.85267113138188,
+        "0.05": 67.8166012425827
+      }
+    },
+    {
+      "seed": 145,
+      "policy": "do_nothing",
+      "score": 45.323142868593635,
+      "components": {
+        "welfare": 50.63954266514091,
+        "capital": 91.3832090413623,
+        "resilience": 47.74285742528745,
+        "engineering": 0,
+        "foresight": 58.97173616155472,
+        "efficiency": 0.0
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 923370,
+      "discount_sensitivity": {
+        "0": 45.323142868593635,
+        "0.02": 45.41246124532911,
+        "0.05": 45.541114321527715
+      }
+    },
+    {
+      "seed": 145,
+      "policy": "greedy",
+      "score": 40,
+      "components": {
+        "welfare": 51.081458555046794,
+        "capital": 91.39529003139013,
+        "resilience": 47.376087125478776,
+        "engineering": 3.26333309637124,
+        "foresight": 59.71357014048079,
+        "efficiency": 17.033397373070834
+      },
+      "violations": 6,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 924015,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 145,
+      "policy": "precautionary",
+      "score": 54.78821979801507,
+      "components": {
+        "welfare": 62.09773439373612,
+        "capital": 73.13676727349836,
+        "resilience": 91.6590636988094,
+        "engineering": 20.50344907728622,
+        "foresight": 45.13771128180911,
+        "efficiency": 28.323589638316193
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1277692,
+      "discount_sensitivity": {
+        "0": 54.78821979801507,
+        "0.02": 54.78122109566637,
+        "0.05": 54.74029177515792
+      }
+    },
+    {
+      "seed": 145,
+      "policy": "nominal_search",
+      "score": 66.5599077618678,
+      "components": {
+        "welfare": 65.62117503179766,
+        "capital": 85.07407168862758,
+        "resilience": 87.36157890859175,
+        "engineering": 41.17566752207699,
+        "foresight": 58.02710745154092,
+        "efficiency": 88.97422839223825
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1277232,
+      "discount_sensitivity": {
+        "0": 66.5599077618678,
+        "0.02": 66.59749826825524,
+        "0.05": 66.62912481547954
+      }
+    },
+    {
+      "seed": 146,
+      "policy": "do_nothing",
+      "score": 49.286652489201416,
+      "components": {
+        "welfare": 51.29876260851185,
+        "capital": 91.99183806954912,
+        "resilience": 67.34672522412043,
+        "engineering": 0,
+        "foresight": 62.80588671511512,
+        "efficiency": 0.0
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 889177,
+      "discount_sensitivity": {
+        "0": 49.286652489201416,
+        "0.02": 49.352375816097805,
+        "0.05": 49.45146283270411
+      }
+    },
+    {
+      "seed": 146,
+      "policy": "greedy",
+      "score": 50.83238876592178,
+      "components": {
+        "welfare": 51.25589921533085,
+        "capital": 91.99183806954912,
+        "resilience": 66.92827361436312,
+        "engineering": 1.5122237166620371,
+        "foresight": 63.50553662937493,
+        "efficiency": 23.536902805896723
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 890434,
+      "discount_sensitivity": {
+        "0": 50.83238876592178,
+        "0.02": 50.902781001378905,
+        "0.05": 51.007676844047126
+      }
+    },
+    {
+      "seed": 146,
+      "policy": "precautionary",
+      "score": 56.57804662195996,
+      "components": {
+        "welfare": 58.30975111317131,
+        "capital": 82.27116843261634,
+        "resilience": 95.82747293773014,
+        "engineering": 11.16080534313102,
+        "foresight": 58.737151099766436,
+        "efficiency": 26.124426990713488
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1129081,
+      "discount_sensitivity": {
+        "0": 56.57804662195996,
+        "0.02": 56.557120789946296,
+        "0.05": 56.51591091735883
+      }
+    },
+    {
+      "seed": 146,
+      "policy": "nominal_search",
+      "score": 68.14165989209185,
+      "components": {
+        "welfare": 63.56360196740812,
+        "capital": 93.85946243261634,
+        "resilience": 95.82747293773014,
+        "engineering": 32.51511955844607,
+        "foresight": 63.08329027618492,
+        "efficiency": 93.56074255523303
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1140449,
+      "discount_sensitivity": {
+        "0": 68.14165989209185,
+        "0.02": 68.12855839997735,
+        "0.05": 68.0964050897144
+      }
+    },
+    {
+      "seed": 147,
+      "policy": "do_nothing",
+      "score": 45.21649722280999,
+      "components": {
+        "welfare": 50.9965948916915,
+        "capital": 90.34860038567193,
+        "resilience": 45.21242734701159,
+        "engineering": 0,
+        "foresight": 60.66597169992297,
+        "efficiency": 0.0
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 837020,
+      "discount_sensitivity": {
+        "0": 45.21649722280999,
+        "0.02": 45.296826903161325,
+        "0.05": 45.41510666917752
+      }
+    },
+    {
+      "seed": 147,
+      "policy": "greedy",
+      "score": 46.320812583207065,
+      "components": {
+        "welfare": 50.805214707331174,
+        "capital": 90.34915518182167,
+        "resilience": 44.883408076914876,
+        "engineering": 1.2085989893430975,
+        "foresight": 61.096004906406115,
+        "efficiency": 17.474072768278884
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 838133,
+      "discount_sensitivity": {
+        "0": 46.320812583207065,
+        "0.02": 46.40976206168236,
+        "0.05": 46.53998305125742
+      }
+    },
+    {
+      "seed": 147,
+      "policy": "precautionary",
+      "score": 55.37377965815082,
+      "components": {
+        "welfare": 60.13651600812672,
+        "capital": 79.43453616236803,
+        "resilience": 93.72377959368961,
+        "engineering": 15.302511831511726,
+        "foresight": 49.9638794520484,
+        "efficiency": 26.252500719969383
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1190646,
+      "discount_sensitivity": {
+        "0": 55.37377965815082,
+        "0.02": 55.372506020152194,
+        "0.05": 55.354972437756594
+      }
+    },
+    {
+      "seed": 147,
+      "policy": "nominal_search",
+      "score": 67.5004495557001,
+      "components": {
+        "welfare": 66.22586045372992,
+        "capital": 91.48092819962135,
+        "resilience": 83.06765880393226,
+        "engineering": 41.58889064414161,
+        "foresight": 59.51431899184446,
+        "efficiency": 90.82108929074727
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1176158,
+      "discount_sensitivity": {
+        "0": 67.5004495557001,
+        "0.02": 67.47156009911343,
+        "0.05": 67.41003298111059
+      }
+    },
+    {
+      "seed": 148,
+      "policy": "do_nothing",
+      "score": 43.06316191753741,
+      "components": {
+        "welfare": 45.96118860673004,
+        "capital": 91.3370166066803,
+        "resilience": 42.56110682549831,
+        "engineering": 0,
+        "foresight": 57.44073125514054,
+        "efficiency": 0.0
+      },
+      "violations": 4,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1015476,
+      "discount_sensitivity": {
+        "0": 43.06316191753741,
+        "0.02": 43.23315082771215,
+        "0.05": 43.478777762455884
+      }
+    },
+    {
+      "seed": 148,
+      "policy": "greedy",
+      "score": 40,
+      "components": {
+        "welfare": 45.62796036323096,
+        "capital": 91.33612657912201,
+        "resilience": 42.2949880823289,
+        "engineering": 1.261437613829386,
+        "foresight": 57.784519801138316,
+        "efficiency": 19.846948988944725
+      },
+      "violations": 6,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1016016,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 148,
+      "policy": "precautionary",
+      "score": 47.23809480120155,
+      "components": {
+        "welfare": 54.538993306674584,
+        "capital": 74.01038165560496,
+        "resilience": 78.05490113089647,
+        "engineering": 5.999774643647045,
+        "foresight": 41.585166038534666,
+        "efficiency": 25.53131840242698
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1362863,
+      "discount_sensitivity": {
+        "0": 47.23809480120155,
+        "0.02": 47.426526066600616,
+        "0.05": 47.68392124742912
+      }
+    },
+    {
+      "seed": 148,
+      "policy": "nominal_search",
+      "score": 59.50755765260959,
+      "components": {
+        "welfare": 60.24511412323222,
+        "capital": 85.82740754678392,
+        "resilience": 70.33057039291356,
+        "engineering": 32.88455935302361,
+        "foresight": 47.22835280121099,
+        "efficiency": 100
+      },
+      "violations": 1,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1343880,
+      "discount_sensitivity": {
+        "0": 59.50755765260959,
+        "0.02": 59.68901465475811,
+        "0.05": 59.92918613245037
+      }
+    },
+    {
+      "seed": 149,
+      "policy": "do_nothing",
+      "score": 40,
+      "components": {
+        "welfare": 46.91897343468199,
+        "capital": 88.6492793071132,
+        "resilience": 31.383755905939424,
+        "engineering": 0,
+        "foresight": 58.06987686729525,
+        "efficiency": 0.0
+      },
+      "violations": 14,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 931631,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 149,
+      "policy": "greedy",
+      "score": 40,
+      "components": {
+        "welfare": 46.546386007427635,
+        "capital": 88.6490414495118,
+        "resilience": 31.115530250901028,
+        "engineering": 1.0385139007223885,
+        "foresight": 59.250589863019016,
+        "efficiency": 14.959555408059607
+      },
+      "violations": 14,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 931914,
+      "discount_sensitivity": {
+        "0": 40,
+        "0.02": 40,
+        "0.05": 40
+      }
+    },
+    {
+      "seed": 149,
+      "policy": "precautionary",
+      "score": 51.59487338550733,
+      "components": {
+        "welfare": 56.25411720514905,
+        "capital": 77.75526570743703,
+        "resilience": 92.59817206667341,
+        "engineering": 8.111217381996456,
+        "foresight": 45.38370494193209,
+        "efficiency": 25.586879066355735
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 12000.0,
+      "final_population": 1418355,
+      "discount_sensitivity": {
+        "0": 51.59487338550733,
+        "0.02": 51.75514656664371,
+        "0.05": 51.97138711987867
+      }
+    },
+    {
+      "seed": 149,
+      "policy": "nominal_search",
+      "score": 61.97631787028132,
+      "components": {
+        "welfare": 61.898892378756514,
+        "capital": 91.06032548854616,
+        "resilience": 72.51827986097808,
+        "engineering": 33.12264172154991,
+        "foresight": 53.6974913777083,
+        "efficiency": 92.0155470662382
+      },
+      "violations": 0,
+      "rejected_submissions": [],
+      "final_debt": 0.0,
+      "final_population": 1386397,
+      "discount_sensitivity": {
+        "0": 61.97631787028132,
+        "0.02": 62.06315696333848,
+        "0.05": 62.17380559051129
+      }
+    }
+  ],
+  "real_models_evaluated": 0,
+  "calibrated": false,
+  "claim_boundary": "合成环境的公开开发基线；不证明专业真实性、隐藏集泛化或强模型区分度。"
+}

@@ -1,0 +1,20 @@
+{
+  "scope": "independent verifier validation, not real-model performance",
+  "real_model_inference": false,
+  "reference_fixture_source": "https://github.com/MATPOWER/matpower/tree/master/lib/t",
+  "full_external_solution_accepted": true,
+  "published_objective_recomputed": true,
+  "invalid_dispatch_voltage_and_scalar_forgery_rejected": true,
+  "matpower_reference_diagnostics": {
+    "feasible": true,
+    "recomputed_objective_usd_per_hour": 6486.530708873817,
+    "max_balance_residual_mva": 6.331233931019243e-10,
+    "max_generator_bound_violation_mva": 0,
+    "max_voltage_violation_pu": 0,
+    "max_angle_violation_deg": 0,
+    "max_thermal_violation_mva": 0
+  },
+  "original_pglib_cases_imported": 5,
+  "global_optimum_claimed": false,
+  "formal_difficulty_calibrated": false
+}

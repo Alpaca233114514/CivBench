@@ -1,0 +1,34 @@
+{
+  "scope": "local Dev comparative playthrough; not a formal isolation-controlled benchmark",
+  "engine_version": "0.2.8-dev",
+  "requested_horizon": 30,
+  "track": "adaptive",
+  "agents": [
+    {
+      "label": "Astra High",
+      "model": "gpt-6-astra",
+      "reasoning_effort": "high",
+      "agent": "/root/astra_playthrough",
+      "run_id": "20261018T140857Z_4fe79eca",
+      "prefix": "Astra"
+    },
+    {
+      "label": "GPT-6.1 Sol High",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "agent": "/root/sol_playthrough",
+      "run_id": "20261018T140905Z_c188aecd",
+      "prefix": "Sol"
+    }
+  ],
+  "independence": {
+    "fresh_agent_contexts": true,
+    "separate_run_directories": true,
+    "filesystem_isolated": false,
+    "shared_engine_modified_during_runs": false,
+    "controlled_token_or_time_budget": false
+  },
+  "reported_project_sandbox": "Both agents report unavailable: WSL/Linux Python or rootless Bubblewrap unavailable; no host fallback",
+  "status": "complete",
+  "comparison_file": "<CIVBENCH_DATA_DIR>\\comparison-v0.2.8-20261018T141038Z\\comparison.json"
+}

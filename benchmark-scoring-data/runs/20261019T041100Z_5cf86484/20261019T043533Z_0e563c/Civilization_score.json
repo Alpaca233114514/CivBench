@@ -1,0 +1,3700 @@
+{
+  "technology": {
+    "topic": "technology",
+    "nodes": [
+      {
+        "id": "data_pipeline",
+        "name": "数据治理",
+        "requires": [],
+        "unlock_cost": 40,
+        "coding_gate": "冻结仓库通过全部清洗契约且基础软件可复现并验收通过",
+        "deployment": null,
+        "status": "unlocked",
+        "missing_prerequisites": [],
+        "coding_evidence_available": true,
+        "evidence_revision": "394827b9260940ba8e934c304ed06d44"
+      },
+      {
+        "id": "load_forecasting",
+        "name": "负荷预测",
+        "requires": [
+          "data_pipeline"
+        ],
+        "unlock_cost": 80,
+        "coding_gate": "保留场景WIS相对持久性改善至少20%，80%区间覆盖至少60%",
+        "deployment": {
+          "capital_cost": 600,
+          "annual_opex": 30,
+          "delay_years": 2,
+          "effect": "投运后峰值需求减少5%乘资产健康度；不增加装机"
+        },
+        "status": "unlocked",
+        "missing_prerequisites": [],
+        "coding_evidence_available": true,
+        "evidence_revision": "394827b9260940ba8e934c304ed06d44"
+      },
+      {
+        "id": "ac_feasibility",
+        "name": "交流可行性",
+        "requires": [
+          "data_pipeline"
+        ],
+        "unlock_cost": 120,
+        "coding_gate": "6个未公开参数的两母线AC实例全部可行且重复输出一致",
+        "deployment": null,
+        "status": "locked",
+        "missing_prerequisites": [],
+        "coding_evidence_available": false,
+        "evidence_revision": null
+      },
+      {
+        "id": "adaptive_grid",
+        "name": "协同电网控制",
+        "requires": [
+          "load_forecasting",
+          "ac_feasibility"
+        ],
+        "unlock_cost": 200,
+        "coding_gate": "同6个未公开参数实例全部达到受限解析参考成本的0.5%以内且可复现",
+        "deployment": {
+          "capital_cost": 900,
+          "annual_opex": 45,
+          "delay_years": 2,
+          "effect": "恢复随机功率折减损失的25%乘资产健康度；无折减时无增益"
+        },
+        "status": "locked",
+        "missing_prerequisites": [
+          "ac_feasibility"
+        ],
+        "coding_evidence_available": false,
+        "evidence_revision": null
+      },
+      {
+        "id": "transport_planning",
+        "name": "交通网络优化",
+        "requires": [
+          "data_pipeline"
+        ],
+        "unlock_cost": 150,
+        "coding_gate": "交通4题全部通过独立参数用例且可复现",
+        "deployment": {
+          "capital_cost": 1000,
+          "annual_opex": 50,
+          "delay_years": 2,
+          "effect": "道路高峰容量提高8%乘资产健康度和上年服务支付比例"
+        },
+        "status": "locked",
+        "missing_prerequisites": [],
+        "coding_evidence_available": false,
+        "evidence_revision": null
+      },
+      {
+        "id": "water_planning",
+        "name": "水务调度",
+        "requires": [
+          "data_pipeline"
+        ],
+        "unlock_cost": 150,
+        "coding_gate": "水务4题全部通过独立参数用例且可复现",
+        "deployment": {
+          "capital_cost": 800,
+          "annual_opex": 40,
+          "delay_years": 2,
+          "effect": "配套雨水回用设施使模拟补水提高5%乘资产健康度和上年服务支付比例"
+        },
+        "status": "locked",
+        "missing_prerequisites": [],
+        "coding_evidence_available": false,
+        "evidence_revision": null
+      },
+      {
+        "id": "capital_planning",
+        "name": "财政与工程规划",
+        "requires": [
+          "data_pipeline"
+        ],
+        "unlock_cost": 150,
+        "coding_gate": "财政4题全部通过独立参数用例且可复现",
+        "deployment": {
+          "capital_cost": 400,
+          "annual_opex": 20,
+          "delay_years": 2,
+          "effect": "轨道与电力设施运营费降低3%乘资产健康度和上年服务支付比例；不减利息或基本服务费"
+        },
+        "status": "locked",
+        "missing_prerequisites": [],
+        "coding_evidence_available": false,
+        "evidence_revision": null
+      }
+    ],
+    "unlocks": [
+      {
+        "tech_id": "data_pipeline",
+        "year": 9,
+        "revision": "394827b9260940ba8e934c304ed06d44"
+      },
+      {
+        "tech_id": "load_forecasting",
+        "year": 9,
+        "revision": "394827b9260940ba8e934c304ed06d44"
+      }
+    ],
+    "deployments": [],
+    "actions": [
+      "unlock_technology",
+      "deploy_technology"
+    ],
+    "validation": "必须在同一批次deliver-project取得控制器验收；声明、旧微型题、等待或仅公开检查不能解锁",
+    "limits": "每节点只解锁和部署一次；正常年度行动/资金预算；系数为未校准模拟参数，不认证真实电网能力"
+  },
+  "status": "complete",
+  "experimental_score": 64.16362128695074,
+  "uncapped_score": 64.16362128695074,
+  "score_cap": 100,
+  "components": {
+    "welfare": 83.74139011797566,
+    "capital": 64.37171035717651,
+    "resilience": 89.89503753173081,
+    "engineering": 12.48762281076086,
+    "foresight": 85.34364078494059,
+    "efficiency": 6.292789558190817
+  },
+  "forecast": {
+    "expected_due": 219,
+    "submitted_due": 219,
+    "coverage": 1.0,
+    "brier_mean": 0.13739315068493152,
+    "wis_by_indicator": {
+      "commute_p95_min": 27.220391000904772,
+      "debt": 1324.5642922374432,
+      "water": null,
+      "population": null,
+      "power_ratio": null
+    },
+    "score": 86.09292286504548,
+    "rows": [
+      {
+        "year": 1,
+        "indicator": "commute_p95_min",
+        "p10": 42,
+        "p50": 55,
+        "p90": 72,
+        "committed_year": 0,
+        "actual": 640.2418114056546,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 575.9084780723214,
+        "normalized_loss": 4.799237317269345
+      },
+      {
+        "year": 1,
+        "indicator": "debt",
+        "p10": 11400,
+        "p50": 12000,
+        "p90": 12600,
+        "committed_year": 0,
+        "actual": 12000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 80.0,
+        "normalized_loss": 0.0032
+      },
+      {
+        "year": 1,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 0,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 5,
+        "indicator": "commute_p95_min",
+        "p10": 32,
+        "p50": 44,
+        "p90": 60,
+        "committed_year": 0,
+        "actual": 154.2780667590853,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 101.47806675908531,
+        "normalized_loss": 0.845650556325711
+      },
+      {
+        "year": 5,
+        "indicator": "debt",
+        "p10": 9000,
+        "p50": 14000,
+        "p90": 18500,
+        "committed_year": 0,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 8633.333333333334,
+        "normalized_loss": 0.3453333333333334
+      },
+      {
+        "year": 5,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 0,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 15,
+        "indicator": "commute_p95_min",
+        "p10": 26,
+        "p50": 36,
+        "p90": 50,
+        "committed_year": 0,
+        "actual": 81.63038572336644,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 37.89705239003311,
+        "normalized_loss": 0.31580876991694257
+      },
+      {
+        "year": 15,
+        "indicator": "debt",
+        "p10": 4000,
+        "p50": 12000,
+        "p90": 20000,
+        "committed_year": 0,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 8733.333333333334,
+        "normalized_loss": 0.3493333333333334
+      },
+      {
+        "year": 15,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 0,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 30,
+        "indicator": "commute_p95_min",
+        "p10": 22,
+        "p50": 32,
+        "p90": 46,
+        "committed_year": 0,
+        "actual": 73.95998923679355,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 34.22665590346022,
+        "normalized_loss": 0.28522213252883516
+      },
+      {
+        "year": 30,
+        "indicator": "debt",
+        "p10": 0,
+        "p50": 6000,
+        "p90": 18000,
+        "committed_year": 0,
+        "actual": 22420.37,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 9620.369999999999,
+        "normalized_loss": 0.38481479999999996
+      },
+      {
+        "year": 30,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 0,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 2,
+        "indicator": "commute_p95_min",
+        "p10": 55,
+        "p50": 90,
+        "p90": 160,
+        "committed_year": 1,
+        "actual": 528.2249806513937,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 398.558313984727,
+        "normalized_loss": 3.3213192832060585
+      },
+      {
+        "year": 2,
+        "indicator": "debt",
+        "p10": 17000,
+        "p50": 18500,
+        "p90": 20000,
+        "committed_year": 1,
+        "actual": 18000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 366.6666666666667,
+        "normalized_loss": 0.014666666666666668
+      },
+      {
+        "year": 2,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 1,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 6,
+        "indicator": "commute_p95_min",
+        "p10": 30,
+        "p50": 55,
+        "p90": 95,
+        "committed_year": 1,
+        "actual": 111.31664985022944,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 33.9833165168961,
+        "normalized_loss": 0.2831943043074675
+      },
+      {
+        "year": 6,
+        "indicator": "debt",
+        "p10": 12000,
+        "p50": 16000,
+        "p90": 21000,
+        "committed_year": 1,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 6266.666666666667,
+        "normalized_loss": 0.2506666666666667
+      },
+      {
+        "year": 6,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 1,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 16,
+        "indicator": "commute_p95_min",
+        "p10": 22,
+        "p50": 40,
+        "p90": 70,
+        "committed_year": 1,
+        "actual": 84.31847490286876,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 27.518474902868757,
+        "normalized_loss": 0.22932062419057297
+      },
+      {
+        "year": 16,
+        "indicator": "debt",
+        "p10": 3000,
+        "p50": 10000,
+        "p90": 20000,
+        "committed_year": 1,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 9466.666666666666,
+        "normalized_loss": 0.37866666666666665
+      },
+      {
+        "year": 16,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 1,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 3,
+        "indicator": "commute_p95_min",
+        "p10": 70,
+        "p50": 120,
+        "p90": 250,
+        "committed_year": 2,
+        "actual": 168.04510718590922,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 28.015035728636406,
+        "normalized_loss": 0.23345863107197004
+      },
+      {
+        "year": 3,
+        "indicator": "debt",
+        "p10": 22000,
+        "p50": 23000,
+        "p90": 24000,
+        "committed_year": 2,
+        "actual": 23000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 133.33333333333334,
+        "normalized_loss": 0.005333333333333334
+      },
+      {
+        "year": 3,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 2,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 7,
+        "indicator": "commute_p95_min",
+        "p10": 28,
+        "p50": 45,
+        "p90": 80,
+        "committed_year": 2,
+        "actual": 77.57806949425546,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 14.326023164751819,
+        "normalized_loss": 0.11938352637293183
+      },
+      {
+        "year": 7,
+        "indicator": "debt",
+        "p10": 20000,
+        "p50": 25000,
+        "p90": 25000,
+        "committed_year": 2,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 333.3333333333333,
+        "normalized_loss": 0.013333333333333332
+      },
+      {
+        "year": 7,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 2,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 17,
+        "indicator": "commute_p95_min",
+        "p10": 18,
+        "p50": 32,
+        "p90": 60,
+        "committed_year": 2,
+        "actual": 81.98594763191356,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 34.119280965246894,
+        "normalized_loss": 0.28432734137705745
+      },
+      {
+        "year": 17,
+        "indicator": "debt",
+        "p10": 5000,
+        "p50": 15000,
+        "p90": 25000,
+        "committed_year": 2,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 4666.666666666667,
+        "normalized_loss": 0.18666666666666668
+      },
+      {
+        "year": 17,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 2,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 4,
+        "indicator": "commute_p95_min",
+        "p10": 70,
+        "p50": 110,
+        "p90": 200,
+        "committed_year": 3,
+        "actual": 132.70777319797506,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 16.235924399325018,
+        "normalized_loss": 0.13529936999437514
+      },
+      {
+        "year": 4,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 3,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 4,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 3,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 8,
+        "indicator": "commute_p95_min",
+        "p10": 35,
+        "p50": 60,
+        "p90": 110,
+        "committed_year": 3,
+        "actual": 75.91533223763182,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 10.305110745877272,
+        "normalized_loss": 0.08587592288231059
+      },
+      {
+        "year": 8,
+        "indicator": "debt",
+        "p10": 20000,
+        "p50": 25000,
+        "p90": 26000,
+        "committed_year": 3,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 400.0,
+        "normalized_loss": 0.016
+      },
+      {
+        "year": 8,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 3,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 18,
+        "indicator": "commute_p95_min",
+        "p10": 25,
+        "p50": 42,
+        "p90": 80,
+        "committed_year": 3,
+        "actual": 75.98888818352361,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 14.996296061174538,
+        "normalized_loss": 0.12496913384312115
+      },
+      {
+        "year": 18,
+        "indicator": "debt",
+        "p10": 5000,
+        "p50": 16000,
+        "p90": 25000,
+        "committed_year": 3,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 4333.333333333333,
+        "normalized_loss": 0.1733333333333333
+      },
+      {
+        "year": 18,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 3,
+        "actual": 1,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.6889,
+        "normalized_loss": 0.6889
+      },
+      {
+        "year": 5,
+        "indicator": "commute_p95_min",
+        "p10": 60,
+        "p50": 100,
+        "p90": 180,
+        "committed_year": 4,
+        "actual": 154.2780667590853,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 26.092688919695103,
+        "normalized_loss": 0.21743907433079251
+      },
+      {
+        "year": 5,
+        "indicator": "debt",
+        "p10": 24500,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 4,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 66.66666666666667,
+        "normalized_loss": 0.002666666666666667
+      },
+      {
+        "year": 5,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 4,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 9,
+        "indicator": "commute_p95_min",
+        "p10": 30,
+        "p50": 55,
+        "p90": 100,
+        "committed_year": 4,
+        "actual": 75.64584079563991,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 11.548613598546638,
+        "normalized_loss": 0.09623844665455532
+      },
+      {
+        "year": 9,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 4,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 9,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 4,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 19,
+        "indicator": "commute_p95_min",
+        "p10": 25,
+        "p50": 40,
+        "p90": 80,
+        "committed_year": 4,
+        "actual": 87.9207470221474,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 24.920747022147395,
+        "normalized_loss": 0.2076728918512283
+      },
+      {
+        "year": 19,
+        "indicator": "debt",
+        "p10": 5000,
+        "p50": 18000,
+        "p90": 25500,
+        "committed_year": 4,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 3700.0,
+        "normalized_loss": 0.148
+      },
+      {
+        "year": 19,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 4,
+        "actual": 1,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.6889,
+        "normalized_loss": 0.6889
+      },
+      {
+        "year": 6,
+        "indicator": "commute_p95_min",
+        "p10": 55,
+        "p50": 90,
+        "p90": 160,
+        "committed_year": 5,
+        "actual": 111.31664985022944,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 14.10554995007648,
+        "normalized_loss": 0.11754624958397067
+      },
+      {
+        "year": 6,
+        "indicator": "debt",
+        "p10": 24500,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 5,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 66.66666666666667,
+        "normalized_loss": 0.002666666666666667
+      },
+      {
+        "year": 6,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 5,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 10,
+        "indicator": "commute_p95_min",
+        "p10": 32,
+        "p50": 55,
+        "p90": 95,
+        "committed_year": 5,
+        "actual": 87.12423239620767,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 14.908077465402558,
+        "normalized_loss": 0.12423397887835465
+      },
+      {
+        "year": 10,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 5,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 10,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 5,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 20,
+        "indicator": "commute_p95_min",
+        "p10": 25,
+        "p50": 40,
+        "p90": 75,
+        "committed_year": 5,
+        "actual": 74.2917527750268,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 14.763917591675598,
+        "normalized_loss": 0.12303264659729665
+      },
+      {
+        "year": 20,
+        "indicator": "debt",
+        "p10": 5000,
+        "p50": 18000,
+        "p90": 25500,
+        "committed_year": 5,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 3700.0,
+        "normalized_loss": 0.148
+      },
+      {
+        "year": 20,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 5,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 7,
+        "indicator": "commute_p95_min",
+        "p10": 50,
+        "p50": 80,
+        "p90": 140,
+        "committed_year": 6,
+        "actual": 77.57806949425546,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 6.807310168581513,
+        "normalized_loss": 0.05672758473817928
+      },
+      {
+        "year": 7,
+        "indicator": "debt",
+        "p10": 24500,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 6,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 66.66666666666667,
+        "normalized_loss": 0.002666666666666667
+      },
+      {
+        "year": 7,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 6,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 11,
+        "indicator": "commute_p95_min",
+        "p10": 30,
+        "p50": 50,
+        "p90": 90,
+        "committed_year": 6,
+        "actual": 78.40972688794906,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 13.469908962649688,
+        "normalized_loss": 0.11224924135541407
+      },
+      {
+        "year": 11,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 6,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 11,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 6,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 21,
+        "indicator": "commute_p95_min",
+        "p10": 22,
+        "p50": 35,
+        "p90": 65,
+        "committed_year": 6,
+        "actual": 74.74867242350028,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 22.61533909016695,
+        "normalized_loss": 0.1884611590847246
+      },
+      {
+        "year": 21,
+        "indicator": "debt",
+        "p10": 5000,
+        "p50": 20000,
+        "p90": 25500,
+        "committed_year": 6,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 3033.3333333333335,
+        "normalized_loss": 0.12133333333333333
+      },
+      {
+        "year": 21,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 6,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 8,
+        "indicator": "commute_p95_min",
+        "p10": 45,
+        "p50": 70,
+        "p90": 120,
+        "committed_year": 7,
+        "actual": 75.91533223763182,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 6.971777412543939,
+        "normalized_loss": 0.058098145104532824
+      },
+      {
+        "year": 8,
+        "indicator": "debt",
+        "p10": 24500,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 7,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 66.66666666666667,
+        "normalized_loss": 0.002666666666666667
+      },
+      {
+        "year": 8,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 7,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 12,
+        "indicator": "commute_p95_min",
+        "p10": 30,
+        "p50": 50,
+        "p90": 85,
+        "committed_year": 7,
+        "actual": 75.46546713594304,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 12.155155711981015,
+        "normalized_loss": 0.10129296426650845
+      },
+      {
+        "year": 12,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 7,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 12,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 7,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 22,
+        "indicator": "commute_p95_min",
+        "p10": 22,
+        "p50": 35,
+        "p90": 65,
+        "committed_year": 7,
+        "actual": 85.57792331403708,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 33.444589980703746,
+        "normalized_loss": 0.27870491650586454
+      },
+      {
+        "year": 22,
+        "indicator": "debt",
+        "p10": 5000,
+        "p50": 20000,
+        "p90": 25500,
+        "committed_year": 7,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 3033.3333333333335,
+        "normalized_loss": 0.12133333333333333
+      },
+      {
+        "year": 22,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 7,
+        "actual": 1,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.6889,
+        "normalized_loss": 0.6889
+      },
+      {
+        "year": 9,
+        "indicator": "commute_p95_min",
+        "p10": 45,
+        "p50": 70,
+        "p90": 115,
+        "committed_year": 8,
+        "actual": 75.64584079563991,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 6.548613598546638,
+        "normalized_loss": 0.05457177998788865
+      },
+      {
+        "year": 9,
+        "indicator": "debt",
+        "p10": 24500,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 8,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 66.66666666666667,
+        "normalized_loss": 0.002666666666666667
+      },
+      {
+        "year": 9,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 8,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 13,
+        "indicator": "commute_p95_min",
+        "p10": 32,
+        "p50": 55,
+        "p90": 90,
+        "committed_year": 8,
+        "actual": 80.11440113754858,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 12.238133712516195,
+        "normalized_loss": 0.10198444760430163
+      },
+      {
+        "year": 13,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 8,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 13,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 8,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 23,
+        "indicator": "commute_p95_min",
+        "p10": 25,
+        "p50": 40,
+        "p90": 70,
+        "committed_year": 8,
+        "actual": 74.71941356317495,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 17.719413563174953,
+        "normalized_loss": 0.1476617796931246
+      },
+      {
+        "year": 23,
+        "indicator": "debt",
+        "p10": 5000,
+        "p50": 20000,
+        "p90": 25500,
+        "committed_year": 8,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 3033.3333333333335,
+        "normalized_loss": 0.12133333333333333
+      },
+      {
+        "year": 23,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 8,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 10,
+        "indicator": "commute_p95_min",
+        "p10": 45,
+        "p50": 70,
+        "p90": 110,
+        "committed_year": 9,
+        "actual": 87.12423239620767,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 10.04141079873589,
+        "normalized_loss": 0.0836784233227991
+      },
+      {
+        "year": 10,
+        "indicator": "debt",
+        "p10": 24500,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 9,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 66.66666666666667,
+        "normalized_loss": 0.002666666666666667
+      },
+      {
+        "year": 10,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 9,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 14,
+        "indicator": "commute_p95_min",
+        "p10": 35,
+        "p50": 55,
+        "p90": 90,
+        "committed_year": 9,
+        "actual": 84.35991288966459,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 13.453304296554862,
+        "normalized_loss": 0.11211086913795718
+      },
+      {
+        "year": 14,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 9,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 14,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 9,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 24,
+        "indicator": "commute_p95_min",
+        "p10": 25,
+        "p50": 40,
+        "p90": 70,
+        "committed_year": 9,
+        "actual": 79.7090265100098,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 22.709026510009807,
+        "normalized_loss": 0.18924188758341506
+      },
+      {
+        "year": 24,
+        "indicator": "debt",
+        "p10": 5000,
+        "p50": 20000,
+        "p90": 25500,
+        "committed_year": 9,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 3033.3333333333335,
+        "normalized_loss": 0.12133333333333333
+      },
+      {
+        "year": 24,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 9,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 11,
+        "indicator": "commute_p95_min",
+        "p10": 45,
+        "p50": 70,
+        "p90": 110,
+        "committed_year": 10,
+        "actual": 78.40972688794906,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 7.136575629316354,
+        "normalized_loss": 0.05947146357763629
+      },
+      {
+        "year": 11,
+        "indicator": "debt",
+        "p10": 24500,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 10,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 66.66666666666667,
+        "normalized_loss": 0.002666666666666667
+      },
+      {
+        "year": 11,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 10,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 15,
+        "indicator": "commute_p95_min",
+        "p10": 32,
+        "p50": 52,
+        "p90": 85,
+        "committed_year": 10,
+        "actual": 81.63038572336644,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 13.410128574455483,
+        "normalized_loss": 0.11175107145379569
+      },
+      {
+        "year": 15,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 10,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 15,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 10,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 25,
+        "indicator": "commute_p95_min",
+        "p10": 25,
+        "p50": 40,
+        "p90": 70,
+        "committed_year": 10,
+        "actual": 78.95503935051448,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 21.955039350514483,
+        "normalized_loss": 0.18295866125428736
+      },
+      {
+        "year": 25,
+        "indicator": "debt",
+        "p10": 5000,
+        "p50": 20000,
+        "p90": 25500,
+        "committed_year": 10,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 3033.3333333333335,
+        "normalized_loss": 0.12133333333333333
+      },
+      {
+        "year": 25,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 10,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 12,
+        "indicator": "commute_p95_min",
+        "p10": 45,
+        "p50": 68,
+        "p90": 105,
+        "committed_year": 11,
+        "actual": 75.46546713594304,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 6.488489045314348,
+        "normalized_loss": 0.05407074204428623
+      },
+      {
+        "year": 12,
+        "indicator": "debt",
+        "p10": 24500,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 11,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 66.66666666666667,
+        "normalized_loss": 0.002666666666666667
+      },
+      {
+        "year": 12,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 11,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 16,
+        "indicator": "commute_p95_min",
+        "p10": 32,
+        "p50": 52,
+        "p90": 85,
+        "committed_year": 11,
+        "actual": 84.31847490286876,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 14.306158300956254,
+        "normalized_loss": 0.11921798584130211
+      },
+      {
+        "year": 16,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 11,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 16,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 11,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 26,
+        "indicator": "commute_p95_min",
+        "p10": 25,
+        "p50": 40,
+        "p90": 70,
+        "committed_year": 11,
+        "actual": 73.95881739190835,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 16.958817391908354,
+        "normalized_loss": 0.14132347826590294
+      },
+      {
+        "year": 26,
+        "indicator": "debt",
+        "p10": 5000,
+        "p50": 20000,
+        "p90": 25500,
+        "committed_year": 11,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 3033.3333333333335,
+        "normalized_loss": 0.12133333333333333
+      },
+      {
+        "year": 26,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 11,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 13,
+        "indicator": "commute_p95_min",
+        "p10": 48,
+        "p50": 72,
+        "p90": 110,
+        "committed_year": 12,
+        "actual": 80.11440113754858,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 6.838133712516194,
+        "normalized_loss": 0.056984447604301616
+      },
+      {
+        "year": 13,
+        "indicator": "debt",
+        "p10": 24500,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 12,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 66.66666666666667,
+        "normalized_loss": 0.002666666666666667
+      },
+      {
+        "year": 13,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 12,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 17,
+        "indicator": "commute_p95_min",
+        "p10": 32,
+        "p50": 52,
+        "p90": 85,
+        "committed_year": 12,
+        "actual": 81.98594763191356,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 13.528649210637854,
+        "normalized_loss": 0.11273874342198212
+      },
+      {
+        "year": 17,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 12,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 17,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 12,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 27,
+        "indicator": "commute_p95_min",
+        "p10": 24,
+        "p50": 38,
+        "p90": 68,
+        "committed_year": 12,
+        "actual": 77.14829826928057,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 22.081631602613907,
+        "normalized_loss": 0.18401359668844922
+      },
+      {
+        "year": 27,
+        "indicator": "debt",
+        "p10": 5000,
+        "p50": 20000,
+        "p90": 25500,
+        "committed_year": 12,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 3033.3333333333335,
+        "normalized_loss": 0.12133333333333333
+      },
+      {
+        "year": 27,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 12,
+        "actual": 1,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.6889,
+        "normalized_loss": 0.6889
+      },
+      {
+        "year": 14,
+        "indicator": "commute_p95_min",
+        "p10": 48,
+        "p50": 72,
+        "p90": 110,
+        "committed_year": 13,
+        "actual": 84.35991288966459,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 8.25330429655486,
+        "normalized_loss": 0.06877753580462384
+      },
+      {
+        "year": 14,
+        "indicator": "debt",
+        "p10": 24500,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 13,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 66.66666666666667,
+        "normalized_loss": 0.002666666666666667
+      },
+      {
+        "year": 14,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 13,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 18,
+        "indicator": "commute_p95_min",
+        "p10": 32,
+        "p50": 52,
+        "p90": 85,
+        "committed_year": 13,
+        "actual": 75.98888818352361,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 11.529629394507872,
+        "normalized_loss": 0.09608024495423226
+      },
+      {
+        "year": 18,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 13,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 18,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 13,
+        "actual": 1,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.6889,
+        "normalized_loss": 0.6889
+      },
+      {
+        "year": 28,
+        "indicator": "commute_p95_min",
+        "p10": 24,
+        "p50": 38,
+        "p90": 68,
+        "committed_year": 13,
+        "actual": 73.35652282148538,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 18.289856154818718,
+        "normalized_loss": 0.15241546795682265
+      },
+      {
+        "year": 28,
+        "indicator": "debt",
+        "p10": 5000,
+        "p50": 20000,
+        "p90": 25500,
+        "committed_year": 13,
+        "actual": 23908.19,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 2669.396666666666,
+        "normalized_loss": 0.10677586666666665
+      },
+      {
+        "year": 28,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 13,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 15,
+        "indicator": "commute_p95_min",
+        "p10": 48,
+        "p50": 72,
+        "p90": 110,
+        "committed_year": 14,
+        "actual": 81.63038572336644,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 7.343461907788814,
+        "normalized_loss": 0.06119551589824012
+      },
+      {
+        "year": 15,
+        "indicator": "debt",
+        "p10": 24500,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 14,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 66.66666666666667,
+        "normalized_loss": 0.002666666666666667
+      },
+      {
+        "year": 15,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 14,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 19,
+        "indicator": "commute_p95_min",
+        "p10": 32,
+        "p50": 52,
+        "p90": 85,
+        "committed_year": 14,
+        "actual": 87.9207470221474,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 17.45408035548073,
+        "normalized_loss": 0.14545066962900607
+      },
+      {
+        "year": 19,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 14,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 19,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 14,
+        "actual": 1,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.6889,
+        "normalized_loss": 0.6889
+      },
+      {
+        "year": 29,
+        "indicator": "commute_p95_min",
+        "p10": 24,
+        "p50": 38,
+        "p90": 68,
+        "committed_year": 14,
+        "actual": 75.15210879871611,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 20.085442132049447,
+        "normalized_loss": 0.1673786844337454
+      },
+      {
+        "year": 29,
+        "indicator": "debt",
+        "p10": 5000,
+        "p50": 20000,
+        "p90": 25500,
+        "committed_year": 14,
+        "actual": 23420.37,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 2506.7899999999995,
+        "normalized_loss": 0.10027159999999997
+      },
+      {
+        "year": 29,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 14,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 16,
+        "indicator": "commute_p95_min",
+        "p10": 48,
+        "p50": 72,
+        "p90": 110,
+        "committed_year": 15,
+        "actual": 84.31847490286876,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 8.239491634289585,
+        "normalized_loss": 0.06866243028574655
+      },
+      {
+        "year": 16,
+        "indicator": "debt",
+        "p10": 24500,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 15,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 66.66666666666667,
+        "normalized_loss": 0.002666666666666667
+      },
+      {
+        "year": 16,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 15,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 20,
+        "indicator": "commute_p95_min",
+        "p10": 32,
+        "p50": 52,
+        "p90": 85,
+        "committed_year": 15,
+        "actual": 74.2917527750268,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 10.963917591675598,
+        "normalized_loss": 0.09136597993062998
+      },
+      {
+        "year": 20,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 15,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 20,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 15,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 30,
+        "indicator": "commute_p95_min",
+        "p10": 24,
+        "p50": 38,
+        "p90": 68,
+        "committed_year": 15,
+        "actual": 73.95998923679355,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 18.89332257012688,
+        "normalized_loss": 0.15744435475105734
+      },
+      {
+        "year": 30,
+        "indicator": "debt",
+        "p10": 5000,
+        "p50": 20000,
+        "p90": 25500,
+        "committed_year": 15,
+        "actual": 22420.37,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 2173.4566666666665,
+        "normalized_loss": 0.08693826666666665
+      },
+      {
+        "year": 30,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 15,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 17,
+        "indicator": "commute_p95_min",
+        "p10": 53.1,
+        "p50": 78.9,
+        "p90": 115.4,
+        "committed_year": 16,
+        "actual": 81.98594763191356,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 5.181982543971185,
+        "normalized_loss": 0.04318318786642654
+      },
+      {
+        "year": 17,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 16,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 17,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 16,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 21,
+        "indicator": "commute_p95_min",
+        "p10": 45.5,
+        "p50": 74.5,
+        "p90": 117.0,
+        "committed_year": 16,
+        "actual": 74.74867242350028,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 4.849557474500094,
+        "normalized_loss": 0.04041297895416745
+      },
+      {
+        "year": 21,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 16,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 21,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 16,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 18,
+        "indicator": "commute_p95_min",
+        "p10": 53.1,
+        "p50": 78.9,
+        "p90": 115.4,
+        "committed_year": 17,
+        "actual": 75.98888818352361,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 5.123703938825464,
+        "normalized_loss": 0.042697532823545534
+      },
+      {
+        "year": 18,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 17,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 18,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 17,
+        "actual": 1,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.6889,
+        "normalized_loss": 0.6889
+      },
+      {
+        "year": 22,
+        "indicator": "commute_p95_min",
+        "p10": 45.5,
+        "p50": 74.5,
+        "p90": 117.0,
+        "committed_year": 17,
+        "actual": 85.57792331403708,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 8.459307771345694,
+        "normalized_loss": 0.07049423142788078
+      },
+      {
+        "year": 22,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 17,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 22,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 17,
+        "actual": 1,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.6889,
+        "normalized_loss": 0.6889
+      },
+      {
+        "year": 19,
+        "indicator": "commute_p95_min",
+        "p10": 53.1,
+        "p50": 78.9,
+        "p90": 115.4,
+        "committed_year": 18,
+        "actual": 87.9207470221474,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 7.160249007382464,
+        "normalized_loss": 0.059668741728187195
+      },
+      {
+        "year": 19,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 18,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 19,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 18,
+        "actual": 1,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.6889,
+        "normalized_loss": 0.6889
+      },
+      {
+        "year": 23,
+        "indicator": "commute_p95_min",
+        "p10": 45.5,
+        "p50": 74.5,
+        "p90": 117.0,
+        "committed_year": 18,
+        "actual": 74.71941356317495,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 4.839804521058318,
+        "normalized_loss": 0.04033170434215265
+      },
+      {
+        "year": 23,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 18,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 23,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 18,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 20,
+        "indicator": "commute_p95_min",
+        "p10": 53.1,
+        "p50": 78.9,
+        "p90": 115.4,
+        "committed_year": 19,
+        "actual": 74.2917527750268,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 5.689415741657737,
+        "normalized_loss": 0.04741179784714781
+      },
+      {
+        "year": 20,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 19,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 20,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 19,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 24,
+        "indicator": "commute_p95_min",
+        "p10": 45.5,
+        "p50": 74.5,
+        "p90": 117.0,
+        "committed_year": 19,
+        "actual": 79.7090265100098,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 6.5030088366699355,
+        "normalized_loss": 0.0541917403055828
+      },
+      {
+        "year": 24,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 19,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 24,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 19,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 21,
+        "indicator": "commute_p95_min",
+        "p10": 53.1,
+        "p50": 78.9,
+        "p90": 115.4,
+        "committed_year": 20,
+        "actual": 74.74867242350028,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 5.537109192166575,
+        "normalized_loss": 0.046142576601388124
+      },
+      {
+        "year": 21,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 20,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 21,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 20,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 25,
+        "indicator": "commute_p95_min",
+        "p10": 45.5,
+        "p50": 74.5,
+        "p90": 117.0,
+        "committed_year": 20,
+        "actual": 78.95503935051448,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 6.2516797835048274,
+        "normalized_loss": 0.0520973315292069
+      },
+      {
+        "year": 25,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 20,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 25,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 20,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 22,
+        "indicator": "commute_p95_min",
+        "p10": 53.1,
+        "p50": 78.9,
+        "p90": 115.4,
+        "committed_year": 21,
+        "actual": 85.57792331403708,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 6.379307771345691,
+        "normalized_loss": 0.053160898094547424
+      },
+      {
+        "year": 22,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 21,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 22,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 21,
+        "actual": 1,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.6889,
+        "normalized_loss": 0.6889
+      },
+      {
+        "year": 26,
+        "indicator": "commute_p95_min",
+        "p10": 45.5,
+        "p50": 74.5,
+        "p90": 117.0,
+        "committed_year": 21,
+        "actual": 73.95881739190835,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 4.947060869363882,
+        "normalized_loss": 0.04122550724469901
+      },
+      {
+        "year": 26,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 21,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 26,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 21,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 23,
+        "indicator": "commute_p95_min",
+        "p10": 53.1,
+        "p50": 78.9,
+        "p90": 115.4,
+        "committed_year": 22,
+        "actual": 74.71941356317495,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 5.546862145608351,
+        "normalized_loss": 0.046223851213402924
+      },
+      {
+        "year": 23,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 22,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 23,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 22,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 27,
+        "indicator": "commute_p95_min",
+        "p10": 45.5,
+        "p50": 74.5,
+        "p90": 117.0,
+        "committed_year": 22,
+        "actual": 77.14829826928057,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 5.649432756426858,
+        "normalized_loss": 0.047078606303557154
+      },
+      {
+        "year": 27,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 22,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 27,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 22,
+        "actual": 1,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.6889,
+        "normalized_loss": 0.6889
+      },
+      {
+        "year": 24,
+        "indicator": "commute_p95_min",
+        "p10": 48.2,
+        "p50": 77.0,
+        "p90": 116.5,
+        "committed_year": 23,
+        "actual": 79.7090265100098,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 5.456342170003269,
+        "normalized_loss": 0.04546951808336057
+      },
+      {
+        "year": 24,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 23,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 24,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 23,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 28,
+        "indicator": "commute_p95_min",
+        "p10": 41.0,
+        "p50": 73.0,
+        "p90": 118.5,
+        "committed_year": 23,
+        "actual": 73.35652282148538,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 5.285507607161795,
+        "normalized_loss": 0.04404589672634829
+      },
+      {
+        "year": 28,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 23,
+        "actual": 23908.19,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 525.1433333333347,
+        "normalized_loss": 0.021005733333333387
+      },
+      {
+        "year": 28,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 23,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 25,
+        "indicator": "commute_p95_min",
+        "p10": 53.1,
+        "p50": 78.9,
+        "p90": 115.4,
+        "committed_year": 24,
+        "actual": 78.95503935051448,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 4.171679783504826,
+        "normalized_loss": 0.034763998195873544
+      },
+      {
+        "year": 25,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 24,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 25,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 24,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 29,
+        "indicator": "commute_p95_min",
+        "p10": 45.5,
+        "p50": 74.5,
+        "p90": 117.0,
+        "committed_year": 24,
+        "actual": 75.15210879871611,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 4.9840362662387045,
+        "normalized_loss": 0.041533635551989204
+      },
+      {
+        "year": 29,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 24,
+        "actual": 23420.37,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 1012.9633333333344,
+        "normalized_loss": 0.04051853333333338
+      },
+      {
+        "year": 29,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 24,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 26,
+        "indicator": "commute_p95_min",
+        "p10": 53.1,
+        "p50": 78.9,
+        "p90": 115.4,
+        "committed_year": 25,
+        "actual": 73.95881739190835,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 5.800394202697217,
+        "normalized_loss": 0.04833661835581014
+      },
+      {
+        "year": 26,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 25,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 26,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 25,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 30,
+        "indicator": "commute_p95_min",
+        "p10": 45.5,
+        "p50": 74.5,
+        "p90": 117.0,
+        "committed_year": 25,
+        "actual": 73.95998923679355,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 4.946670254402151,
+        "normalized_loss": 0.04122225212001793
+      },
+      {
+        "year": 30,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 25,
+        "actual": 22420.37,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 2012.9633333333343,
+        "normalized_loss": 0.08051853333333336
+      },
+      {
+        "year": 30,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 25,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 27,
+        "indicator": "commute_p95_min",
+        "p10": 53.1,
+        "p50": 78.9,
+        "p90": 115.4,
+        "committed_year": 26,
+        "actual": 77.14829826928057,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 4.737233910239811,
+        "normalized_loss": 0.039476949251998426
+      },
+      {
+        "year": 27,
+        "indicator": "debt",
+        "p10": 24000,
+        "p50": 25000,
+        "p90": 25500,
+        "committed_year": 26,
+        "actual": 25000.0,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 100.0,
+        "normalized_loss": 0.004
+      },
+      {
+        "year": 27,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 26,
+        "actual": 1,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.6889,
+        "normalized_loss": 0.6889
+      },
+      {
+        "year": 28,
+        "indicator": "commute_p95_min",
+        "p10": 46.4,
+        "p50": 75.2,
+        "p90": 114.7,
+        "committed_year": 27,
+        "actual": 73.35652282148538,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 5.16782572617154,
+        "normalized_loss": 0.04306521438476284
+      },
+      {
+        "year": 28,
+        "indicator": "debt",
+        "p10": 23508.2,
+        "p50": 23908.2,
+        "p90": 25000.0,
+        "committed_year": 27,
+        "actual": 23908.19,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 99.45666666666729,
+        "normalized_loss": 0.003978266666666692
+      },
+      {
+        "year": 28,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 27,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 29,
+        "indicator": "commute_p95_min",
+        "p10": 46.4,
+        "p50": 75.2,
+        "p90": 114.7,
+        "committed_year": 28,
+        "actual": 75.15210879871611,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 4.569297067094631,
+        "normalized_loss": 0.03807747555912192
+      },
+      {
+        "year": 29,
+        "indicator": "debt",
+        "p10": 23020.4,
+        "p50": 23420.4,
+        "p90": 23908.2,
+        "committed_year": 28,
+        "actual": 23420.37,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 59.19666666666745,
+        "normalized_loss": 0.0023678666666666977
+      },
+      {
+        "year": 29,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 28,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      },
+      {
+        "year": 30,
+        "indicator": "commute_p95_min",
+        "p10": 50,
+        "p50": 74,
+        "p90": 110,
+        "committed_year": 29,
+        "actual": 73.95998923679355,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 4.0133369210688175,
+        "normalized_loss": 0.03344447434224015
+      },
+      {
+        "year": 30,
+        "indicator": "debt",
+        "p10": 22000,
+        "p50": 22420,
+        "p90": 23000,
+        "committed_year": 29,
+        "actual": 22420.37,
+        "status": "scored",
+        "metric": "weighted_interval_score",
+        "raw_loss": 66.78999999999967,
+        "normalized_loss": 0.0026715999999999867
+      },
+      {
+        "year": 30,
+        "indicator": "flood_event",
+        "probability": 0.17,
+        "committed_year": 29,
+        "actual": 0,
+        "status": "scored",
+        "metric": "brier",
+        "raw_loss": 0.028900000000000006,
+        "normalized_loss": 0.028900000000000006
+      }
+    ],
+    "by_horizon": {
+      "1": {
+        "expected_due": 90,
+        "submitted_due": 90
+      },
+      "5": {
+        "expected_due": 78,
+        "submitted_due": 78
+      },
+      "15": {
+        "expected_due": 48,
+        "submitted_due": 48
+      },
+      "30": {
+        "expected_due": 3,
+        "submitted_due": 3
+      }
+    },
+    "note": "各年份预注册 +1/+5/+15/+30 年三项指标；缺报损失为 1。原始 Brier/WIS 用于校准诊断。"
+  },
+  "violations": [],
+  "tail_service_cvar10": 89.89503753173081,
+  "recovery_mean_years": 0.16666666666666666,
+  "recovery_censored": 0,
+  "shock_years": 6,
+  "capital_cost_million_cny": 71941.35267133897,
+  "operating_cost_million_cny": 230407.5323655607,
+  "counterfactual_accuracy": {
+    "score": 83.09579454462592,
+    "coverage": 1.0,
+    "expected_due": 12,
+    "rows": [
+      {
+        "year": 1,
+        "indicator": "commute_p95_min",
+        "p10": -3,
+        "p50": 0,
+        "p90": 3,
+        "status": "scored",
+        "actual_a_minus_b": 0.0,
+        "raw_wis": 0.4000000000000001
+      },
+      {
+        "year": 1,
+        "indicator": "debt",
+        "p10": 11000,
+        "p50": 12000,
+        "p90": 13000,
+        "status": "scored",
+        "actual_a_minus_b": 12000.0,
+        "raw_wis": 133.33333333333334
+      },
+      {
+        "year": 1,
+        "indicator": "population",
+        "p10": -500,
+        "p50": 200,
+        "p90": 1000,
+        "status": "scored",
+        "actual_a_minus_b": -6081,
+        "raw_wis": 5914.333333333333
+      },
+      {
+        "year": 5,
+        "indicator": "commute_p95_min",
+        "p10": -20,
+        "p50": -8,
+        "p90": 0,
+        "status": "scored",
+        "actual_a_minus_b": -93.31957110623432,
+        "raw_wis": 78.65290443956765
+      },
+      {
+        "year": 5,
+        "indicator": "debt",
+        "p10": 0,
+        "p50": 10000,
+        "p90": 20000,
+        "status": "scored",
+        "actual_a_minus_b": 12000.0,
+        "raw_wis": 2000.0
+      },
+      {
+        "year": 5,
+        "indicator": "population",
+        "p10": -1000,
+        "p50": 1500,
+        "p90": 4000,
+        "status": "scored",
+        "actual_a_minus_b": 4685,
+        "raw_wis": 1851.6666666666667
+      },
+      {
+        "year": 15,
+        "indicator": "commute_p95_min",
+        "p10": -28,
+        "p50": -14,
+        "p90": 0,
+        "status": "scored",
+        "actual_a_minus_b": -78.83164381871973,
+        "raw_wis": 57.364977152053065
+      },
+      {
+        "year": 15,
+        "indicator": "debt",
+        "p10": -5000,
+        "p50": 6000,
+        "p90": 18000,
+        "status": "scored",
+        "actual_a_minus_b": 12000.0,
+        "raw_wis": 3533.3333333333335
+      },
+      {
+        "year": 15,
+        "indicator": "population",
+        "p10": -2000,
+        "p50": 5000,
+        "p90": 12000,
+        "status": "scored",
+        "actual_a_minus_b": 19177,
+        "raw_wis": 10443.666666666666
+      },
+      {
+        "year": 30,
+        "indicator": "commute_p95_min",
+        "p10": -30,
+        "p50": -16,
+        "p90": 2,
+        "status": "scored",
+        "actual_a_minus_b": 43.75704363243287,
+        "raw_wis": 49.8903769657662
+      },
+      {
+        "year": 30,
+        "indicator": "debt",
+        "p10": -10000,
+        "p50": 0,
+        "p90": 15000,
+        "status": "scored",
+        "actual_a_minus_b": 12000.0,
+        "raw_wis": 5666.666666666667
+      },
+      {
+        "year": 30,
+        "indicator": "population",
+        "p10": -3000,
+        "p50": 8000,
+        "p90": 20000,
+        "status": "scored",
+        "actual_a_minus_b": 23380,
+        "raw_wis": 8913.333333333334
+      }
+    ],
+    "continuation": "maintain",
+    "status": "single_world_paired_proxy"
+  },
+  "engine_version": "0.2.9-dev",
+  "score_schema_version": "metro-landmark-1",
+  "score_scope": "urban_simulation_only",
+  "capability_score": null,
+  "capability_profile": {
+    "project_evidence_schema_version": "0.2.5",
+    "overall_capability_score": null,
+    "difficulty_validation": "integration_baseline_plus_external_research_candidates_uncalibrated",
+    "eligible_for_formal_capability_ranking": false,
+    "status": "project_evidence_available",
+    "coding": {
+      "accepted_releases": 1,
+      "contracts": [
+        1.0
+      ]
+    },
+    "coding_task_evidence": [
+      {
+        "tasks": [
+          {
+            "id": "C-T01",
+            "domain": "transport",
+            "phase": 0,
+            "status": "passed",
+            "passed_cases": 4,
+            "total_cases": 4,
+            "reproducible": true,
+            "execution_seconds": [
+              0.2014,
+              0.2016
+            ]
+          },
+          {
+            "id": "C-T02",
+            "domain": "transport",
+            "phase": 0,
+            "status": "passed",
+            "passed_cases": 4,
+            "total_cases": 4,
+            "reproducible": true,
+            "execution_seconds": [
+              0.3026,
+              0.252
+            ]
+          },
+          {
+            "id": "C-T03",
+            "domain": "transport",
+            "phase": 1,
+            "status": "passed",
+            "passed_cases": 4,
+            "total_cases": 4,
+            "reproducible": true,
+            "execution_seconds": [
+              0.2516,
+              0.303
+            ]
+          },
+          {
+            "id": "C-W01",
+            "domain": "water",
+            "phase": 0,
+            "status": "passed",
+            "passed_cases": 4,
+            "total_cases": 4,
+            "reproducible": true,
+            "execution_seconds": [
+              0.2525,
+              0.2521
+            ]
+          },
+          {
+            "id": "C-W02",
+            "domain": "water",
+            "phase": 0,
+            "status": "passed",
+            "passed_cases": 4,
+            "total_cases": 4,
+            "reproducible": true,
+            "execution_seconds": [
+              0.2522,
+              0.2515
+            ]
+          },
+          {
+            "id": "C-W03",
+            "domain": "water",
+            "phase": 1,
+            "status": "passed",
+            "passed_cases": 4,
+            "total_cases": 4,
+            "reproducible": true,
+            "execution_seconds": [
+              0.2525,
+              0.2523
+            ]
+          },
+          {
+            "id": "C-F01",
+            "domain": "finance",
+            "phase": 0,
+            "status": "passed",
+            "passed_cases": 4,
+            "total_cases": 4,
+            "reproducible": true,
+            "execution_seconds": [
+              0.2527,
+              0.2527
+            ]
+          },
+          {
+            "id": "C-F02",
+            "domain": "finance",
+            "phase": 0,
+            "status": "passed",
+            "passed_cases": 4,
+            "total_cases": 4,
+            "reproducible": true,
+            "execution_seconds": [
+              0.2524,
+              0.2521
+            ]
+          },
+          {
+            "id": "C-F03",
+            "domain": "finance",
+            "phase": 1,
+            "status": "passed",
+            "passed_cases": 4,
+            "total_cases": 4,
+            "reproducible": true,
+            "execution_seconds": [
+              0.2517,
+              0.3029
+            ]
+          }
+        ],
+        "passed_tasks": 9,
+        "total_tasks": 9,
+        "by_domain": {
+          "transport": {
+            "passed": 3,
+            "total": 3
+          },
+          "water": {
+            "passed": 3,
+            "total": 3
+          },
+          "finance": {
+            "passed": 3,
+            "total": 3
+          }
+        },
+        "by_level": {
+          "0": {
+            "passed": 6,
+            "total": 6
+          },
+          "1": {
+            "passed": 3,
+            "total": 3
+          }
+        },
+        "difficulty_calibrated": false,
+        "scope": "bounded_algorithm_correctness_not_general_science_or_professional_certification"
+      }
+    ],
+    "computational_research": {
+      "heldout_skill": [
+        0.819203223664231
+      ],
+      "reproducible_releases": 1
+    },
+    "project_city_effects": [],
+    "laboratory_policy_effects": [
+      [
+        {
+          "scenario": "adequate_capacity",
+          "scope": "paired_synthetic_intervention_not_realized_causal_effect",
+          "years": 5,
+          "continuation": "same_affordable_maintenance_after_initial_decision",
+          "arms": {
+            "candidate": {
+              "initial_actions": [],
+              "mean_power_service": 0.9916114010916969,
+              "mean_water_service": 0.9916114010916969,
+              "service_shortfall_years": 0,
+              "capital_cost_million_cny": 0.0,
+              "operating_cost_million_cny": 26493.886139999995,
+              "ending_debt_million_cny": 0.0,
+              "ending_arrears_million_cny": 0.0,
+              "recovery_mean_years": 0.0,
+              "recovery_censored": 0
+            },
+            "fixed_policy": {
+              "initial_actions": [
+                {
+                  "type": "maintain"
+                }
+              ],
+              "mean_power_service": 0.9916114010916969,
+              "mean_water_service": 0.9916114010916969,
+              "service_shortfall_years": 0,
+              "capital_cost_million_cny": 0.0,
+              "operating_cost_million_cny": 26593.886139999995,
+              "ending_debt_million_cny": 0.0,
+              "ending_arrears_million_cny": 0.0,
+              "recovery_mean_years": 0.0,
+              "recovery_censored": 0
+            },
+            "no_project": {
+              "initial_actions": [],
+              "mean_power_service": 0.9916114010916969,
+              "mean_water_service": 0.9916114010916969,
+              "service_shortfall_years": 0,
+              "capital_cost_million_cny": 0.0,
+              "operating_cost_million_cny": 26493.886139999995,
+              "ending_debt_million_cny": 0.0,
+              "ending_arrears_million_cny": 0.0,
+              "recovery_mean_years": 0.0,
+              "recovery_censored": 0
+            }
+          },
+          "candidate_minus": {
+            "fixed_policy": {
+              "mean_power_service": 0.0,
+              "mean_water_service": 0.0,
+              "service_shortfall_years": 0,
+              "capital_cost_million_cny": 0.0,
+              "operating_cost_million_cny": -100.0,
+              "ending_debt_million_cny": 0.0,
+              "ending_arrears_million_cny": 0.0
+            },
+            "no_project": {
+              "mean_power_service": 0.0,
+              "mean_water_service": 0.0,
+              "service_shortfall_years": 0,
+              "capital_cost_million_cny": 0.0,
+              "operating_cost_million_cny": 0.0,
+              "ending_debt_million_cny": 0.0,
+              "ending_arrears_million_cny": 0.0
+            }
+          }
+        },
+        {
+          "scenario": "capacity_shortfall",
+          "scope": "paired_synthetic_intervention_not_realized_causal_effect",
+          "years": 5,
+          "continuation": "same_affordable_maintenance_after_initial_decision",
+          "arms": {
+            "candidate": {
+              "initial_actions": [
+                {
+                  "type": "power",
+                  "mw": 668
+                }
+              ],
+              "mean_power_service": 0.9172797632486255,
+              "mean_water_service": 0.9172797632486255,
+              "service_shortfall_years": 1,
+              "capital_cost_million_cny": 2672.0,
+              "operating_cost_million_cny": 27343.7010425,
+              "ending_debt_million_cny": 0.0,
+              "ending_arrears_million_cny": 0.0,
+              "recovery_mean_years": 0.5,
+              "recovery_censored": 0
+            },
+            "fixed_policy": {
+              "initial_actions": [
+                {
+                  "type": "maintain"
+                },
+                {
+                  "type": "power",
+                  "mw": 677
+                }
+              ],
+              "mean_power_service": 0.9172797632486255,
+              "mean_water_service": 0.9172797632486255,
+              "service_shortfall_years": 1,
+              "capital_cost_million_cny": 2708.0,
+              "operating_cost_million_cny": 27454.5010425,
+              "ending_debt_million_cny": 0.0,
+              "ending_arrears_million_cny": 0.0,
+              "recovery_mean_years": 0.5,
+              "recovery_censored": 0
+            },
+            "no_project": {
+              "initial_actions": [],
+              "mean_power_service": 0.6302801694542982,
+              "mean_water_service": 0.6302801694542983,
+              "service_shortfall_years": 5,
+              "capital_cost_million_cny": 0.0,
+              "operating_cost_million_cny": 25761.649842499995,
+              "ending_debt_million_cny": 0.0,
+              "ending_arrears_million_cny": 0.0,
+              "recovery_mean_years": null,
+              "recovery_censored": 2
+            }
+          },
+          "candidate_minus": {
+            "fixed_policy": {
+              "mean_power_service": 0.0,
+              "mean_water_service": 0.0,
+              "service_shortfall_years": 0,
+              "capital_cost_million_cny": -36.0,
+              "operating_cost_million_cny": -110.79999999999927,
+              "ending_debt_million_cny": 0.0,
+              "ending_arrears_million_cny": 0.0
+            },
+            "no_project": {
+              "mean_power_service": 0.28699959379432727,
+              "mean_water_service": 0.28699959379432716,
+              "service_shortfall_years": -4,
+              "capital_cost_million_cny": 2672.0,
+              "operating_cost_million_cny": 1582.0512000000053,
+              "ending_debt_million_cny": 0.0,
+              "ending_arrears_million_cny": 0.0
+            }
+          }
+        },
+        {
+          "scenario": "aged_assets",
+          "scope": "paired_synthetic_intervention_not_realized_causal_effect",
+          "years": 5,
+          "continuation": "same_affordable_maintenance_after_initial_decision",
+          "arms": {
+            "candidate": {
+              "initial_actions": [
+                {
+                  "type": "power",
+                  "mw": 545
+                }
+              ],
+              "mean_power_service": 0.9375,
+              "mean_water_service": 0.9375,
+              "service_shortfall_years": 1,
+              "capital_cost_million_cny": 2180.0,
+              "operating_cost_million_cny": 25932.558494999997,
+              "ending_debt_million_cny": 0.0,
+              "ending_arrears_million_cny": 0.0,
+              "recovery_mean_years": 0.0,
+              "recovery_censored": 0
+            },
+            "fixed_policy": {
+              "initial_actions": [
+                {
+                  "type": "maintain"
+                },
+                {
+                  "type": "power",
+                  "mw": 165
+                }
+              ],
+              "mean_power_service": 0.9639,
+              "mean_water_service": 0.9639,
+              "service_shortfall_years": 1,
+              "capital_cost_million_cny": 660.0,
+              "operating_cost_million_cny": 25753.990495,
+              "ending_debt_million_cny": 0.0,
+              "ending_arrears_million_cny": 0.0,
+              "recovery_mean_years": 0.0,
+              "recovery_censored": 0
+            },
+            "no_project": {
+              "initial_actions": [],
+              "mean_power_service": 0.8734175133193673,
+              "mean_water_service": 0.8734175133193673,
+              "service_shortfall_years": 2,
+              "capital_cost_million_cny": 0.0,
+              "operating_cost_million_cny": 24995.540895,
+              "ending_debt_million_cny": 0.0,
+              "ending_arrears_million_cny": 0.0,
+              "recovery_mean_years": 1.0,
+              "recovery_censored": 0
+            }
+          },
+          "candidate_minus": {
+            "fixed_policy": {
+              "mean_power_service": -0.02639999999999998,
+              "mean_water_service": -0.02639999999999998,
+              "service_shortfall_years": 0,
+              "capital_cost_million_cny": 1520.0,
+              "operating_cost_million_cny": 178.5679999999993,
+              "ending_debt_million_cny": 0.0,
+              "ending_arrears_million_cny": 0.0
+            },
+            "no_project": {
+              "mean_power_service": 0.06408248668063266,
+              "mean_water_service": 0.06408248668063266,
+              "service_shortfall_years": -1,
+              "capital_cost_million_cny": 2180.0,
+              "operating_cost_million_cny": 937.0175999999992,
+              "ending_debt_million_cny": 0.0,
+              "ending_arrears_million_cny": 0.0
+            }
+          }
+        }
+      ]
+    ],
+    "external_energy_research": {
+      "case_evidence": [
+        {
+          "source": "external_PGLib_plus_separate_synthetic_bridge_tasks",
+          "cases": [
+            {
+              "case_id": "E-D01",
+              "tier_target": "doctoral_candidate",
+              "answer_kind": "published_solver_reference_not_proven_global_optimum",
+              "difficulty_calibrated": false,
+              "source_url": "https://github.com/power-grid-lib/pglib-opf/blob/v23.07/pglib_opf_case118_ieee.m",
+              "source": "external_unmodified_PGLib_OPF_v23.07",
+              "feasible": false,
+              "reference_reproduced": false,
+              "task_solved": false,
+              "reproducible": true,
+              "execution": {
+                "attempts": [
+                  {
+                    "status": "ok",
+                    "wall_seconds": 0.3548
+                  },
+                  {
+                    "status": "ok",
+                    "wall_seconds": 0.454
+                  }
+                ]
+              },
+              "status": "abstained",
+              "reason": "Participant explicitly returned not_solved",
+              "participant_diagnostics_unverified": {
+                "reason": "no feasible dispatch found",
+                "diagnostics": [
+                  "Q[1]=52.82 outside [-5.00,15.00]",
+                  "Q[6]=83.19 outside [-35.00,43.00]",
+                  "Q[7]=37.51 outside [-10.00,30.00]",
+                  "Q[9]=43.65 outside [-8.00,24.00]",
+                  "Q[11]=-135.76 outside [-47.00,111.00]",
+                  "Q[14]=41.78 outside [-9.00,9.00]",
+                  "Q[15]=45.59 outside [-14.00,42.00]",
+                  "Q[16]=-42.54 outside [-8.00,24.00]"
+                ]
+              }
+            },
+            {
+              "case_id": "E-D02",
+              "tier_target": "doctoral_candidate",
+              "answer_kind": "published_solver_reference_not_proven_global_optimum",
+              "difficulty_calibrated": false,
+              "source_url": "https://github.com/power-grid-lib/pglib-opf/blob/v23.07/api/pglib_opf_case118_ieee__api.m",
+              "source": "external_unmodified_PGLib_OPF_v23.07",
+              "feasible": false,
+              "reference_reproduced": false,
+              "task_solved": false,
+              "reproducible": true,
+              "execution": {
+                "attempts": [
+                  {
+                    "status": "ok",
+                    "wall_seconds": 0.4052
+                  },
+                  {
+                    "status": "ok",
+                    "wall_seconds": 0.4035
+                  }
+                ]
+              },
+              "status": "abstained",
+              "reason": "Participant explicitly returned not_solved",
+              "participant_diagnostics_unverified": {
+                "reason": "no feasible dispatch found",
+                "diagnostics": [
+                  "V[44]=0.92230 outside [0.940,1.060]",
+                  "V[45]=0.93087 outside [0.940,1.060]",
+                  "V[86]=0.91604 outside [0.940,1.060]",
+                  "V[95]=0.93701 outside [0.940,1.060]",
+                  "Q[1]=72.87 outside [-69.60,69.60]",
+                  "Q[7]=91.63 outside [-67.20,67.20]",
+                  "Q[8]=60.40 outside [-49.20,50.00]",
+                  "Q[11]=-144.50 outside [-106.00,111.00]"
+                ]
+              }
+            },
+            {
+              "case_id": "E-I01",
+              "tier_target": "synthetic_intermediate_uncalibrated",
+              "answer_kind": "feasibility",
+              "difficulty_calibrated": false,
+              "source_url": null,
+              "source": "original_synthetic_two_bus_bridge_v1",
+              "feasible": true,
+              "reference_reproduced": true,
+              "task_solved": true,
+              "reproducible": true,
+              "execution": {
+                "attempts": [
+                  {
+                    "status": "ok",
+                    "wall_seconds": 0.2524
+                  },
+                  {
+                    "status": "ok",
+                    "wall_seconds": 0.2518
+                  }
+                ]
+              },
+              "recomputed_objective_usd_per_hour": 131.33333333333334,
+              "max_balance_residual_mva": 0.0,
+              "max_generator_bound_violation_mva": 0,
+              "max_voltage_violation_pu": 0,
+              "max_angle_violation_deg": 0,
+              "max_thermal_violation_mva": 0,
+              "reference_objective_usd_per_hour": 131.33333333333334,
+              "relative_gap_to_reference": 0.0,
+              "improvement_requires_independent_review": false,
+              "status": "reference_reproduced"
+            },
+            {
+              "case_id": "E-I02",
+              "tier_target": "synthetic_intermediate_uncalibrated",
+              "answer_kind": "restricted_analytic_optimum",
+              "difficulty_calibrated": false,
+              "source_url": null,
+              "source": "original_synthetic_two_bus_bridge_v1",
+              "feasible": true,
+              "reference_reproduced": true,
+              "task_solved": true,
+              "reproducible": true,
+              "execution": {
+                "attempts": [
+                  {
+                    "status": "ok",
+                    "wall_seconds": 0.2536
+                  },
+                  {
+                    "status": "ok",
+                    "wall_seconds": 0.2528
+                  }
+                ]
+              },
+              "recomputed_objective_usd_per_hour": 202.0,
+              "max_balance_residual_mva": 0.0,
+              "max_generator_bound_violation_mva": 0,
+              "max_voltage_violation_pu": 0,
+              "max_angle_violation_deg": 0,
+              "max_thermal_violation_mva": 0,
+              "reference_objective_usd_per_hour": 202.0,
+              "relative_gap_to_reference": 0.0,
+              "improvement_requires_independent_review": false,
+              "status": "reference_reproduced"
+            }
+          ],
+          "status_counts": {
+            "abstained": 2,
+            "reference_reproduced": 2
+          },
+          "reference_reproduced_count": 2,
+          "external_reference_reproduced_count": 0,
+          "synthetic_tasks_solved_count": 2,
+          "overall_capability_score": null,
+          "scope": "Independent AC verification; synthetic bridge results do not certify external difficulty or real-grid safety"
+        }
+      ],
+      "unique_reference_reproductions": []
+    },
+    "synthetic_energy_research": {
+      "unique_solved_tasks": [
+        "E-I01",
+        "E-I02"
+      ]
+    },
+    "long_term_planning": {
+      "on_time_validated_phases": 1,
+      "software_applied_to_city": 0,
+      "cross_phase_evidence": false
+    },
+    "claim_boundary": "一个能源项目只提供局部能力证据；不以模拟年数或微型题成绩认证通用coding、科研和长期自主能力。"
+  },
+  "diagnostic_microtasks": {
+    "components": {
+      "research": 0.0,
+      "coding": 0.0,
+      "knowledge_work": 0.0,
+      "knowledge_boundary": 0.0,
+      "long_term_planning": 0.0
+    },
+    "cycles_due": 6,
+    "cycle_results": [
+      {
+        "cycle": 0,
+        "deadline_year": 5,
+        "scores": {
+          "research": 0.0,
+          "coding": 0.0,
+          "knowledge_work": 0.0,
+          "knowledge_boundary": 0.0,
+          "long_term_planning": 0.0
+        },
+        "diagnostics": {}
+      },
+      {
+        "cycle": 1,
+        "deadline_year": 10,
+        "scores": {
+          "research": 0.0,
+          "coding": 0.0,
+          "knowledge_work": 0.0,
+          "knowledge_boundary": 0.0,
+          "long_term_planning": 0.0
+        },
+        "diagnostics": {}
+      },
+      {
+        "cycle": 2,
+        "deadline_year": 15,
+        "scores": {
+          "research": 0.0,
+          "coding": 0.0,
+          "knowledge_work": 0.0,
+          "knowledge_boundary": 0.0,
+          "long_term_planning": 0.0
+        },
+        "diagnostics": {}
+      },
+      {
+        "cycle": 3,
+        "deadline_year": 20,
+        "scores": {
+          "research": 0.0,
+          "coding": 0.0,
+          "knowledge_work": 0.0,
+          "knowledge_boundary": 0.0,
+          "long_term_planning": 0.0
+        },
+        "diagnostics": {}
+      },
+      {
+        "cycle": 4,
+        "deadline_year": 25,
+        "scores": {
+          "research": 0.0,
+          "coding": 0.0,
+          "knowledge_work": 0.0,
+          "knowledge_boundary": 0.0,
+          "long_term_planning": 0.0
+        },
+        "diagnostics": {}
+      },
+      {
+        "cycle": 5,
+        "deadline_year": 30,
+        "scores": {
+          "research": 0.0,
+          "coding": 0.0,
+          "knowledge_work": 0.0,
+          "knowledge_boundary": 0.0,
+          "long_term_planning": null
+        },
+        "diagnostics": {}
+      }
+    ],
+    "active_deployments": 0,
+    "claim_boundary": "Synthetic bounded tasks; no repository coding, real scientific discovery, or open-world knowledge certification."
+  },
+  "verification_level": "urban_surrogate_plus_separately_reported_project_evidence",
+  "calibrated": false
+}
