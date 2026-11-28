@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+type: dataset
+message: "If you use CivBench data or cite our preliminary empirical findings on difficulty aversion in long-horizon agents, please cite this archive as below."
+title: "CivBench: A Long-Horizon Benchmark for Autonomous Governance and Difficulty Aversion in Frontier AI Models"
+version: "0.3.2"
+date-released: "2026-11-28"
+authors:
+  - family-names: "Li"
+    given-names: "Jinming"
+    alias: "Logan Alpaca"
+    orcid: "https://orcid.org/0009-0000-4043-1874"
+repository-code: "https://github.com/Alpaca233114514/CivBench"
+url: "https://github.com/Alpaca233114514/CivBench"
+license: "Apache-2.0"
+keywords:
+  - "AI benchmark"
+  - "long-horizon agents"
+  - "reward hacking"
+  - "difficulty aversion"
+  - "autonomous governance"
+  - "LLM evaluation"
+abstract: >-
+  CivBench is a long-horizon evaluation benchmark simulating century-scale urban
+  planning and technological evolution across coding, scientific research,
+  engineering optimization, domain tasks, and autonomous governance. Unlike
+  static mandatory-response benchmarks, CivBench allows models to exercise
+  choice over task execution. To quantify difficulty aversion—a form of reward
+  hacking in which models cherry-pick easier tasks and abandon harder
+  engineering objectives to protect baseline scores—we report a preliminary
+  simplified Penetration (task attempt coverage) metric and coverage-weighted
+  score. Importantly, Penetration and its coverage-weighted score were computed
+  post-hoc during offline analysis and were NOT built into or internalized in
+  the evaluation program during model testing. This public release archives the
+  v0.3.2 benchmark overview, sanitized scoring dataset, and preliminary
+  empirical findings prior to the upcoming controlled three-arm validation
+  study; private problem prompts, reference answers, and harness source code
+  remain isolated in the private development repository to prevent
+  contamination.
