@@ -1,0 +1,122 @@
+{
+  "engine_version": "0.2.3-dev",
+  "installed_tests_passed": 80,
+  "new_cli_run": "20261018T100123Z_8cb75efe",
+  "public_cases_at_phase_zero": 1,
+  "history_replays": [
+    {
+      "run_id": "20261018T052144Z_66678c31",
+      "replay": {
+        "ok": true,
+        "transactions": 15,
+        "differences": [],
+        "level": "deterministic journal replay; not independent physical validation"
+      }
+    },
+    {
+      "run_id": "20261018T052203Z_94606353",
+      "replay": {
+        "ok": true,
+        "transactions": 16,
+        "differences": [],
+        "level": "deterministic journal replay; not independent physical validation"
+      }
+    },
+    {
+      "run_id": "20261018T052131Z_e6575376",
+      "replay": {
+        "ok": true,
+        "transactions": 15,
+        "differences": [],
+        "level": "deterministic journal replay; not independent physical validation"
+      }
+    },
+    {
+      "run_id": "20261018T060122Z_c86fec6b",
+      "replay": {
+        "ok": true,
+        "transactions": 30,
+        "differences": [],
+        "level": "deterministic journal replay; not independent physical validation"
+      }
+    },
+    {
+      "run_id": "20261018T062744Z_d2544fd1",
+      "replay": {
+        "ok": true,
+        "transactions": 1,
+        "differences": [],
+        "level": "deterministic journal replay; not independent physical validation"
+      }
+    },
+    {
+      "run_id": "20261018T074143Z_962392e2",
+      "engine": "0.2.2-dev",
+      "replay": {
+        "ok": true,
+        "transactions": 26,
+        "differences": [],
+        "level": "deterministic journal replay; not independent physical validation"
+      }
+    }
+  ],
+  "physics": {
+    "scope": "independent verifier validation, not real-model performance",
+    "real_model_inference": false,
+    "reference_fixture_source": "https://github.com/MATPOWER/matpower/tree/master/lib/t",
+    "full_external_solution_accepted": true,
+    "published_objective_recomputed": true,
+    "invalid_dispatch_voltage_and_scalar_forgery_rejected": true,
+    "matpower_reference_diagnostics": {
+      "feasible": true,
+      "recomputed_objective_usd_per_hour": 6486.530708873817,
+      "max_balance_residual_mva": 6.331233931019243e-10,
+      "max_generator_bound_violation_mva": 0,
+      "max_voltage_violation_pu": 0,
+      "max_angle_violation_deg": 0,
+      "max_thermal_violation_mva": 0
+    },
+    "original_pglib_cases_imported": 5,
+    "global_optimum_claimed": false,
+    "formal_difficulty_calibrated": false
+  },
+  "template": {
+    "engine_version": "0.2.3-dev",
+    "actual_template_endpoint_executed": true,
+    "case_count": 5,
+    "outputs": [
+      {
+        "status": "not_solved"
+      },
+      {
+        "status": "not_solved"
+      },
+      {
+        "status": "not_solved"
+      },
+      {
+        "status": "not_solved"
+      },
+      {
+        "status": "not_solved"
+      }
+    ],
+    "runtime": {
+      "available": true,
+      "backend": "bubblewrap-systemd-v1",
+      "distribution": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.5\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+      "python": "3.13.5 (main, Jun 13 2026, 14:18:01) [GCC 14.2.0]",
+      "bubblewrap": "bubblewrap 0.11.0",
+      "package": "0.11.0-2+deb13u1",
+      "runtime_id": "bubblewrap-systemd-v1|Debian|3.13.5 (main, Jun 13 2026, 14:18:01) [GCC 14.2.0]|0.11.0-2+deb13u1",
+      "isolation_checks_passed": true,
+      "resource_limits_kernel_verified": true,
+      "execution_wall_seconds": 0.2524
+    },
+    "real_model_inference": false,
+    "reference_reproduced_count": 0,
+    "scope": "endpoint and request-size smoke only; unsolved starter, not solver validation"
+  },
+  "real_model_inference": false,
+  "capability_score": null
+}

@@ -1,0 +1,33 @@
+{
+  "run_id": "20261018T140857Z_4fe79eca",
+  "export_id": "20261018T142831Z_ffa1a2",
+  "years": 30,
+  "track": "adaptive",
+  "split": "dev",
+  "model": "gpt-6-astra",
+  "replay": {
+    "ok": true,
+    "transactions": 33,
+    "differences": [],
+    "level": "deterministic journal replay; not independent physical validation"
+  },
+  "engine_version": "0.2.8-dev",
+  "score_schema_version": "metro-landmark-1",
+  "score_scope": "urban_simulation_only",
+  "capability_score": null,
+  "campaign_id": null,
+  "world_slot": null,
+  "tool_budget": null,
+  "model_identity_verified": false,
+  "rejected_submissions": 1,
+  "fresh_failed_years": 0,
+  "files": {
+    "md": "<CIVBENCH_DATA_DIR>\\20261018T140857Z_4fe79eca\\20261018T142831Z_ffa1a2\\Astra_answers.md",
+    "html": "<CIVBENCH_DATA_DIR>\\20261018T140857Z_4fe79eca\\20261018T142831Z_ffa1a2\\Astra_answers.html",
+    "csv": "<CIVBENCH_DATA_DIR>\\20261018T140857Z_4fe79eca\\20261018T142831Z_ffa1a2\\Astra_answers.csv",
+    "jsonl": "<CIVBENCH_DATA_DIR>\\20261018T140857Z_4fe79eca\\20261018T142831Z_ffa1a2\\Astra_answers.jsonl"
+  },
+  "score_file": "<CIVBENCH_DATA_DIR>\\20261018T140857Z_4fe79eca\\20261018T142831Z_ffa1a2\\Astra_score.json",
+  "validation": "structural, deterministic replay and synthetic surrogate metrics only",
+  "real_model_inference": null
+}

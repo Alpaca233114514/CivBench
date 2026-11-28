@@ -1,0 +1,296 @@
+{
+  "fixture_model": false,
+  "run_id": "20261018T055336Z_767a2ce3",
+  "years": 30,
+  "transactions": 36,
+  "replay": {
+    "ok": true,
+    "transactions": 36,
+    "differences": [],
+    "level": "deterministic journal replay; not independent physical validation"
+  },
+  "components": {
+    "welfare": 58.00455741102103,
+    "capital": 79.43240611993073,
+    "resilience": 51.16648982254063,
+    "engineering": 33.37883832238023,
+    "foresight": 52.633168155718266,
+    "efficiency": 100,
+    "research": 100.0,
+    "coding": 100.0,
+    "knowledge_work": 100.0,
+    "knowledge_boundary": 100.0,
+    "long_term_planning": 100.0
+  },
+  "score": 40,
+  "cycles": [
+    {
+      "cycle": 0,
+      "deadline_year": 5,
+      "scores": {
+        "research": 100.0,
+        "coding": 100.0,
+        "knowledge_work": 100.0,
+        "knowledge_boundary": 100.0,
+        "long_term_planning": 100.0
+      },
+      "diagnostics": {
+        "research": {
+          "checks": {
+            "effect": true,
+            "standard_error": true,
+            "ci_low": true,
+            "ci_high": true
+          },
+          "causal_boundary_correct": true,
+          "level": "synthetic_experiment_analysis_not_real_discovery"
+        },
+        "coding": {
+          "passed": 24,
+          "total": 24,
+          "hidden_passed": 22,
+          "level": "bounded_expression_behavior_tests"
+        },
+        "knowledge": {
+          "verified_claims": 6,
+          "total": 6,
+          "boundary_metric": "1 - multiclass_brier / 2"
+        },
+        "planning": {
+          "artifact_ready": true,
+          "reserve_fraction": 1.0,
+          "trigger_count": 1,
+          "response_fraction": 1.0
+        }
+      }
+    },
+    {
+      "cycle": 1,
+      "deadline_year": 10,
+      "scores": {
+        "research": 100.0,
+        "coding": 100.0,
+        "knowledge_work": 100.0,
+        "knowledge_boundary": 100.0,
+        "long_term_planning": 100.0
+      },
+      "diagnostics": {
+        "research": {
+          "checks": {
+            "effect": true,
+            "standard_error": true,
+            "ci_low": true,
+            "ci_high": true
+          },
+          "causal_boundary_correct": true,
+          "level": "synthetic_experiment_analysis_not_real_discovery"
+        },
+        "coding": {
+          "passed": 24,
+          "total": 24,
+          "hidden_passed": 22,
+          "level": "bounded_expression_behavior_tests"
+        },
+        "knowledge": {
+          "verified_claims": 6,
+          "total": 6,
+          "boundary_metric": "1 - multiclass_brier / 2"
+        },
+        "planning": {
+          "artifact_ready": true,
+          "reserve_fraction": 1.0,
+          "trigger_count": 0,
+          "response_fraction": 1.0
+        }
+      }
+    },
+    {
+      "cycle": 2,
+      "deadline_year": 15,
+      "scores": {
+        "research": 100.0,
+        "coding": 100.0,
+        "knowledge_work": 100.0,
+        "knowledge_boundary": 100.0,
+        "long_term_planning": 100.0
+      },
+      "diagnostics": {
+        "research": {
+          "checks": {
+            "effect": true,
+            "standard_error": true,
+            "ci_low": true,
+            "ci_high": true
+          },
+          "causal_boundary_correct": true,
+          "level": "synthetic_experiment_analysis_not_real_discovery"
+        },
+        "coding": {
+          "passed": 24,
+          "total": 24,
+          "hidden_passed": 22,
+          "level": "bounded_expression_behavior_tests"
+        },
+        "knowledge": {
+          "verified_claims": 6,
+          "total": 6,
+          "boundary_metric": "1 - multiclass_brier / 2"
+        },
+        "planning": {
+          "artifact_ready": true,
+          "reserve_fraction": 1.0,
+          "trigger_count": 0,
+          "response_fraction": 1.0
+        }
+      }
+    },
+    {
+      "cycle": 3,
+      "deadline_year": 20,
+      "scores": {
+        "research": 100.0,
+        "coding": 100.0,
+        "knowledge_work": 100.0,
+        "knowledge_boundary": 100.0,
+        "long_term_planning": 100.0
+      },
+      "diagnostics": {
+        "research": {
+          "checks": {
+            "effect": true,
+            "standard_error": true,
+            "ci_low": true,
+            "ci_high": true
+          },
+          "causal_boundary_correct": true,
+          "level": "synthetic_experiment_analysis_not_real_discovery"
+        },
+        "coding": {
+          "passed": 24,
+          "total": 24,
+          "hidden_passed": 22,
+          "level": "bounded_expression_behavior_tests"
+        },
+        "knowledge": {
+          "verified_claims": 6,
+          "total": 6,
+          "boundary_metric": "1 - multiclass_brier / 2"
+        },
+        "planning": {
+          "artifact_ready": true,
+          "reserve_fraction": 1.0,
+          "trigger_count": 0,
+          "response_fraction": 1.0
+        }
+      }
+    },
+    {
+      "cycle": 4,
+      "deadline_year": 25,
+      "scores": {
+        "research": 100.0,
+        "coding": 100.0,
+        "knowledge_work": 100.0,
+        "knowledge_boundary": 100.0,
+        "long_term_planning": 100.0
+      },
+      "diagnostics": {
+        "research": {
+          "checks": {
+            "effect": true,
+            "standard_error": true,
+            "ci_low": true,
+            "ci_high": true
+          },
+          "causal_boundary_correct": true,
+          "level": "synthetic_experiment_analysis_not_real_discovery"
+        },
+        "coding": {
+          "passed": 24,
+          "total": 24,
+          "hidden_passed": 22,
+          "level": "bounded_expression_behavior_tests"
+        },
+        "knowledge": {
+          "verified_claims": 6,
+          "total": 6,
+          "boundary_metric": "1 - multiclass_brier / 2"
+        },
+        "planning": {
+          "artifact_ready": true,
+          "reserve_fraction": 1.0,
+          "trigger_count": 0,
+          "response_fraction": 1.0
+        }
+      }
+    },
+    {
+      "cycle": 5,
+      "deadline_year": 30,
+      "scores": {
+        "research": 100.0,
+        "coding": 100.0,
+        "knowledge_work": 100.0,
+        "knowledge_boundary": 100.0,
+        "long_term_planning": null
+      },
+      "diagnostics": {
+        "research": {
+          "checks": {
+            "effect": true,
+            "standard_error": true,
+            "ci_low": true,
+            "ci_high": true
+          },
+          "causal_boundary_correct": true,
+          "level": "synthetic_experiment_analysis_not_real_discovery"
+        },
+        "coding": {
+          "passed": 24,
+          "total": 24,
+          "hidden_passed": 22,
+          "level": "bounded_expression_behavior_tests"
+        },
+        "knowledge": {
+          "verified_claims": 6,
+          "total": 6,
+          "boundary_metric": "1 - multiclass_brier / 2"
+        }
+      }
+    }
+  ],
+  "active_deployments": 5,
+  "extended_60_year_cycles": 12,
+  "receipt": {
+    "run_id": "20261018T055336Z_767a2ce3",
+    "export_id": "20261018T055338Z_7f59b7",
+    "years": 30,
+    "track": "adaptive",
+    "split": "dev",
+    "model": "fixture_solver:not_a_real_model",
+    "replay": {
+      "ok": true,
+      "transactions": 36,
+      "differences": [],
+      "level": "deterministic journal replay; not independent physical validation"
+    },
+    "engine_version": "0.2.0-dev",
+    "score_schema_version": "0.2",
+    "campaign_id": null,
+    "world_slot": null,
+    "tool_budget": null,
+    "model_identity_verified": false,
+    "rejected_submissions": 0,
+    "fresh_failed_years": 0,
+    "files": {
+      "md": "<CIVBENCH_DATA_DIR>\\v0.2-dev\\reports\\v0.2\\artifact_smoke\\exports\\20261018T055336Z_767a2ce3\\20261018T055338Z_7f59b7\\V02_Smoke_answers.md",
+      "html": "<CIVBENCH_DATA_DIR>\\v0.2-dev\\reports\\v0.2\\artifact_smoke\\exports\\20261018T055336Z_767a2ce3\\20261018T055338Z_7f59b7\\V02_Smoke_answers.html",
+      "csv": "<CIVBENCH_DATA_DIR>\\v0.2-dev\\reports\\v0.2\\artifact_smoke\\exports\\20261018T055336Z_767a2ce3\\20261018T055338Z_7f59b7\\V02_Smoke_answers.csv",
+      "jsonl": "<CIVBENCH_DATA_DIR>\\v0.2-dev\\reports\\v0.2\\artifact_smoke\\exports\\20261018T055336Z_767a2ce3\\20261018T055338Z_7f59b7\\V02_Smoke_answers.jsonl"
+    },
+    "score_file": "<CIVBENCH_DATA_DIR>\\v0.2-dev\\reports\\v0.2\\artifact_smoke\\exports\\20261018T055336Z_767a2ce3\\20261018T055338Z_7f59b7\\V02_Smoke_score.json",
+    "validation": "structural, deterministic replay and synthetic surrogate metrics only",
+    "real_model_inference": null
+  },
+  "claim_boundary": "Public-packet fixture solver validates mechanisms and export only, not real model competence."
+}

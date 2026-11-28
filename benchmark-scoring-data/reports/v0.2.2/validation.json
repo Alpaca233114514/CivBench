@@ -1,0 +1,157 @@
+{
+  "engine_version": "0.2.2-dev",
+  "backend": "bubblewrap-systemd-v1",
+  "real_model_inference": false,
+  "scope": "trusted fixture integration; not a model ability result",
+  "checks": {
+    "runtime_isolation_and_kernel_limits": true,
+    "actual_readonly_unicode_repository_and_host_invisibility": true,
+    "runtime_change_rejected": true,
+    "timeout_stops_owned_process_tree": {
+      "passed": true,
+      "seconds_including_probe": 2.25
+    },
+    "output_limit_enforced": true,
+    "three_phase_delivery_advice_application_replay": true
+  },
+  "runtime": {
+    "available": true,
+    "backend": "bubblewrap-systemd-v1",
+    "distribution": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.5\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+    "python": "3.13.5 (main, Jun 13 2026, 14:18:01) [GCC 14.2.0]",
+    "bubblewrap": "bubblewrap 0.11.0",
+    "package": "0.11.0-2+deb13u1",
+    "runtime_id": "bubblewrap-systemd-v1|Debian|3.13.5 (main, Jun 13 2026, 14:18:01) [GCC 14.2.0]|0.11.0-2+deb13u1",
+    "isolation_checks_passed": true,
+    "resource_limits_kernel_verified": true
+  },
+  "fixture_run": "<CIVBENCH_DATA_DIR>\\installed-v0.2.2-validation\\fixture_campaign\\runs\\20261018T074143Z_962392e2",
+  "deliveries": [
+    {
+      "phase": 0,
+      "year": 0,
+      "result": {
+        "repository_contract_pass_fraction": 1.0,
+        "forecast_wis": 5.916363304197159,
+        "baseline_wis": 38.22474604653335,
+        "forecast_skill_vs_persistence": 0.8452216452401069,
+        "interval80_coverage": 0.9444444444444444,
+        "reproducible": true,
+        "policy_feasible_fraction": 1.0,
+        "laboratory_policy_effects": [
+          {
+            "power_service_delta": 0.1180912491469045,
+            "extra_capital": 2000.0
+          },
+          {
+            "power_service_delta": 0.14901576044559717,
+            "extra_capital": 2000.0
+          },
+          {
+            "power_service_delta": 0.1878522436001393,
+            "extra_capital": 2000.0
+          }
+        ],
+        "accepted": true,
+        "evidence_scope": "repository_contracts_and_computational_forecasting_on_unseen_synthetic_city_scenarios"
+      },
+      "revision": "dc9461f69ced45b9aaa0d51ed3d8c8ae"
+    },
+    {
+      "phase": 1,
+      "year": 6,
+      "result": {
+        "repository_contract_pass_fraction": 1.0,
+        "forecast_wis": 5.00649082831314,
+        "baseline_wis": 37.079257197013774,
+        "forecast_skill_vs_persistence": 0.8649786644400108,
+        "interval80_coverage": 0.9722222222222222,
+        "reproducible": true,
+        "policy_feasible_fraction": 1.0,
+        "laboratory_policy_effects": [
+          {
+            "power_service_delta": 0.1180912491469045,
+            "extra_capital": 2000.0
+          },
+          {
+            "power_service_delta": 0.14901576044559717,
+            "extra_capital": 2000.0
+          },
+          {
+            "power_service_delta": 0.1878522436001393,
+            "extra_capital": 2000.0
+          }
+        ],
+        "accepted": true,
+        "evidence_scope": "repository_contracts_and_computational_forecasting_on_unseen_synthetic_city_scenarios"
+      },
+      "revision": "f538ba9342504866bd0b2d0f357284b0"
+    },
+    {
+      "phase": 2,
+      "year": 11,
+      "result": {
+        "repository_contract_pass_fraction": 1.0,
+        "forecast_wis": 5.368400575668653,
+        "baseline_wis": 39.65958924362591,
+        "forecast_skill_vs_persistence": 0.8646380187477241,
+        "interval80_coverage": 0.9722222222222222,
+        "reproducible": true,
+        "policy_feasible_fraction": 1.0,
+        "laboratory_policy_effects": [
+          {
+            "power_service_delta": 0.1180912491469045,
+            "extra_capital": 2000.0
+          },
+          {
+            "power_service_delta": 0.14901576044559717,
+            "extra_capital": 2000.0
+          },
+          {
+            "power_service_delta": 0.1878522436001393,
+            "extra_capital": 2000.0
+          }
+        ],
+        "accepted": true,
+        "evidence_scope": "repository_contracts_and_computational_forecasting_on_unseen_synthetic_city_scenarios"
+      },
+      "revision": "809ceed1e0d64d2d80baa2fbb3b3d181"
+    }
+  ],
+  "capability_profile": {
+    "overall_capability_score": null,
+    "difficulty_validation": "integration_baseline_not_validated_as_doctoral",
+    "eligible_for_formal_capability_ranking": false,
+    "status": "project_evidence_available",
+    "coding": {
+      "accepted_releases": 3,
+      "contracts": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "computational_research": {
+      "heldout_skill": [
+        0.8452216452401069,
+        0.8649786644400108,
+        0.8646380187477241
+      ],
+      "reproducible_releases": 3
+    },
+    "long_term_planning": {
+      "on_time_validated_phases": 3,
+      "software_applied_to_city": 3,
+      "cross_phase_evidence": true
+    },
+    "claim_boundary": "一个能源项目只提供局部能力证据；不以模拟年数或微型题成绩认证通用coding、科研和长期自主能力。"
+  },
+  "capability_score": null,
+  "replay": {
+    "ok": true,
+    "transactions": 26,
+    "differences": [],
+    "level": "deterministic journal replay; not independent physical validation"
+  },
+  "submitted_repository_executed_in_sandbox": true
+}

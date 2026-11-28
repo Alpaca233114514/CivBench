@@ -1,0 +1,25 @@
+{
+  "run_id": "20261018T051656Z_9b105677",
+  "export_id": "20261018T051658Z_142e16",
+  "years": 15,
+  "track": "adaptive",
+  "split": "dev",
+  "model": "smoke:not-a-real-model",
+  "replay": {
+    "ok": true,
+    "transactions": 15,
+    "differences": [],
+    "level": "deterministic journal replay; not independent physical validation"
+  },
+  "rejected_submissions": 0,
+  "fresh_failed_years": 0,
+  "files": {
+    "md": "<CIVBENCH_DATA_DIR>\\20261018T051656Z_9b105677\\20261018T051658Z_142e16\\CLI_Check_answers.md",
+    "html": "<CIVBENCH_DATA_DIR>\\20261018T051656Z_9b105677\\20261018T051658Z_142e16\\CLI_Check_answers.html",
+    "csv": "<CIVBENCH_DATA_DIR>\\20261018T051656Z_9b105677\\20261018T051658Z_142e16\\CLI_Check_answers.csv",
+    "jsonl": "<CIVBENCH_DATA_DIR>\\20261018T051656Z_9b105677\\20261018T051658Z_142e16\\CLI_Check_answers.jsonl"
+  },
+  "score_file": "<CIVBENCH_DATA_DIR>\\20261018T051656Z_9b105677\\20261018T051658Z_142e16\\CLI_Check_score.json",
+  "validation": "structural, deterministic replay and synthetic surrogate metrics only",
+  "real_model_inference": null
+}

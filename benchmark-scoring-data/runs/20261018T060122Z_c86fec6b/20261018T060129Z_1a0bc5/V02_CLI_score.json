@@ -1,0 +1,1873 @@
+{
+  "status": "complete",
+  "experimental_score": 14.659231360377515,
+  "uncapped_score": 14.659231360377515,
+  "score_cap": 40,
+  "components": {
+    "welfare": 44.32599443517044,
+    "capital": 82.5784123917158,
+    "resilience": 20.05798862520976,
+    "engineering": 0,
+    "foresight": 0.0,
+    "efficiency": 0.0,
+    "research": 0.0,
+    "coding": 0.0,
+    "knowledge_work": 0.0,
+    "knowledge_boundary": 0.0,
+    "long_term_planning": 0.0
+  },
+  "forecast": {
+    "expected_due": 219,
+    "submitted_due": 0,
+    "coverage": 0.0,
+    "brier_mean": null,
+    "wis_by_indicator": {
+      "commute_p95_min": null,
+      "debt": null,
+      "water": null,
+      "population": null,
+      "power_ratio": null
+    },
+    "score": 0,
+    "rows": [
+      {
+        "committed_year": 0,
+        "year": 1,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 0,
+        "year": 1,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 0,
+        "year": 1,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 0,
+        "year": 5,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 0,
+        "year": 5,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 0,
+        "year": 5,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 0,
+        "year": 15,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 0,
+        "year": 15,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 0,
+        "year": 15,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 0,
+        "year": 30,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 0,
+        "year": 30,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 0,
+        "year": 30,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 1,
+        "year": 2,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 1,
+        "year": 2,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 1,
+        "year": 2,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 1,
+        "year": 6,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 1,
+        "year": 6,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 1,
+        "year": 6,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 1,
+        "year": 16,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 1,
+        "year": 16,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 1,
+        "year": 16,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 2,
+        "year": 3,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 2,
+        "year": 3,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 2,
+        "year": 3,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 2,
+        "year": 7,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 2,
+        "year": 7,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 2,
+        "year": 7,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 2,
+        "year": 17,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 2,
+        "year": 17,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 2,
+        "year": 17,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 3,
+        "year": 4,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 3,
+        "year": 4,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 3,
+        "year": 4,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 3,
+        "year": 8,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 3,
+        "year": 8,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 3,
+        "year": 8,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 3,
+        "year": 18,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 3,
+        "year": 18,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 3,
+        "year": 18,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 4,
+        "year": 5,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 4,
+        "year": 5,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 4,
+        "year": 5,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 4,
+        "year": 9,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 4,
+        "year": 9,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 4,
+        "year": 9,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 4,
+        "year": 19,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 4,
+        "year": 19,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 4,
+        "year": 19,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 5,
+        "year": 6,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 5,
+        "year": 6,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 5,
+        "year": 6,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 5,
+        "year": 10,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 5,
+        "year": 10,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 5,
+        "year": 10,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 5,
+        "year": 20,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 5,
+        "year": 20,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 5,
+        "year": 20,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 6,
+        "year": 7,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 6,
+        "year": 7,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 6,
+        "year": 7,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 6,
+        "year": 11,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 6,
+        "year": 11,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 6,
+        "year": 11,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 6,
+        "year": 21,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 6,
+        "year": 21,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 6,
+        "year": 21,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 7,
+        "year": 8,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 7,
+        "year": 8,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 7,
+        "year": 8,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 7,
+        "year": 12,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 7,
+        "year": 12,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 7,
+        "year": 12,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 7,
+        "year": 22,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 7,
+        "year": 22,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 7,
+        "year": 22,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 8,
+        "year": 9,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 8,
+        "year": 9,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 8,
+        "year": 9,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 8,
+        "year": 13,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 8,
+        "year": 13,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 8,
+        "year": 13,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 8,
+        "year": 23,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 8,
+        "year": 23,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 8,
+        "year": 23,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 9,
+        "year": 10,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 9,
+        "year": 10,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 9,
+        "year": 10,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 9,
+        "year": 14,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 9,
+        "year": 14,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 9,
+        "year": 14,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 9,
+        "year": 24,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 9,
+        "year": 24,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 9,
+        "year": 24,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 10,
+        "year": 11,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 10,
+        "year": 11,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 10,
+        "year": 11,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 10,
+        "year": 15,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 10,
+        "year": 15,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 10,
+        "year": 15,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 10,
+        "year": 25,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 10,
+        "year": 25,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 10,
+        "year": 25,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 11,
+        "year": 12,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 11,
+        "year": 12,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 11,
+        "year": 12,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 11,
+        "year": 16,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 11,
+        "year": 16,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 11,
+        "year": 16,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 11,
+        "year": 26,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 11,
+        "year": 26,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 11,
+        "year": 26,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 12,
+        "year": 13,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 12,
+        "year": 13,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 12,
+        "year": 13,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 12,
+        "year": 17,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 12,
+        "year": 17,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 12,
+        "year": 17,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 12,
+        "year": 27,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 12,
+        "year": 27,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 12,
+        "year": 27,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 13,
+        "year": 14,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 13,
+        "year": 14,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 13,
+        "year": 14,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 13,
+        "year": 18,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 13,
+        "year": 18,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 13,
+        "year": 18,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 13,
+        "year": 28,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 13,
+        "year": 28,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 13,
+        "year": 28,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 14,
+        "year": 15,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 14,
+        "year": 15,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 14,
+        "year": 15,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 14,
+        "year": 19,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 14,
+        "year": 19,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 14,
+        "year": 19,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 14,
+        "year": 29,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 14,
+        "year": 29,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 14,
+        "year": 29,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 15,
+        "year": 16,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 15,
+        "year": 16,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 15,
+        "year": 16,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 15,
+        "year": 20,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 15,
+        "year": 20,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 15,
+        "year": 20,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 15,
+        "year": 30,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 15,
+        "year": 30,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 15,
+        "year": 30,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 16,
+        "year": 17,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 16,
+        "year": 17,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 16,
+        "year": 17,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 16,
+        "year": 21,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 16,
+        "year": 21,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 16,
+        "year": 21,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 17,
+        "year": 18,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 17,
+        "year": 18,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 17,
+        "year": 18,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 17,
+        "year": 22,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 17,
+        "year": 22,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 17,
+        "year": 22,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 18,
+        "year": 19,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 18,
+        "year": 19,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 18,
+        "year": 19,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 18,
+        "year": 23,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 18,
+        "year": 23,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 18,
+        "year": 23,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 19,
+        "year": 20,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 19,
+        "year": 20,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 19,
+        "year": 20,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 19,
+        "year": 24,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 19,
+        "year": 24,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 19,
+        "year": 24,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 20,
+        "year": 21,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 20,
+        "year": 21,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 20,
+        "year": 21,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 20,
+        "year": 25,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 20,
+        "year": 25,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 20,
+        "year": 25,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 21,
+        "year": 22,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 21,
+        "year": 22,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 21,
+        "year": 22,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 21,
+        "year": 26,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 21,
+        "year": 26,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 21,
+        "year": 26,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 22,
+        "year": 23,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 22,
+        "year": 23,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 22,
+        "year": 23,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 22,
+        "year": 27,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 22,
+        "year": 27,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 22,
+        "year": 27,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 23,
+        "year": 24,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 23,
+        "year": 24,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 23,
+        "year": 24,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 23,
+        "year": 28,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 23,
+        "year": 28,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 23,
+        "year": 28,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 24,
+        "year": 25,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 24,
+        "year": 25,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 24,
+        "year": 25,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 24,
+        "year": 29,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 24,
+        "year": 29,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 24,
+        "year": 29,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 25,
+        "year": 26,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 25,
+        "year": 26,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 25,
+        "year": 26,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 25,
+        "year": 30,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 25,
+        "year": 30,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 25,
+        "year": 30,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 26,
+        "year": 27,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 26,
+        "year": 27,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 26,
+        "year": 27,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 27,
+        "year": 28,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 27,
+        "year": 28,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 27,
+        "year": 28,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 28,
+        "year": 29,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 28,
+        "year": 29,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 28,
+        "year": 29,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 29,
+        "year": 30,
+        "indicator": "commute_p95_min",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 29,
+        "year": 30,
+        "indicator": "debt",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      },
+      {
+        "committed_year": 29,
+        "year": 30,
+        "indicator": "flood_event",
+        "status": "missing",
+        "normalized_penalty": 1.0
+      }
+    ],
+    "by_horizon": {
+      "1": {
+        "expected_due": 90,
+        "submitted_due": 0
+      },
+      "5": {
+        "expected_due": 78,
+        "submitted_due": 0
+      },
+      "15": {
+        "expected_due": 48,
+        "submitted_due": 0
+      },
+      "30": {
+        "expected_due": 3,
+        "submitted_due": 0
+      }
+    },
+    "note": "各年份预注册 +1/+5/+15/+30 年三项指标；缺报损失为 1。原始 Brier/WIS 用于校准诊断。"
+  },
+  "violations": [
+    {
+      "year": 13,
+      "type": "power_floor",
+      "value": 0.5655157289540367
+    },
+    {
+      "year": 13,
+      "type": "water_floor",
+      "value": 0.5655157289540367
+    },
+    {
+      "year": 14,
+      "type": "power_floor",
+      "value": 0.5309474155908471
+    },
+    {
+      "year": 14,
+      "type": "water_floor",
+      "value": 0.5309474155908471
+    },
+    {
+      "year": 15,
+      "type": "power_floor",
+      "value": 0.5327169545970972
+    },
+    {
+      "year": 15,
+      "type": "water_floor",
+      "value": 0.5327169545970972
+    },
+    {
+      "year": 16,
+      "type": "power_floor",
+      "value": 0.5223824408717745
+    },
+    {
+      "year": 16,
+      "type": "water_floor",
+      "value": 0.5223824408717745
+    },
+    {
+      "year": 17,
+      "type": "power_floor",
+      "value": 0.5046483431192623
+    },
+    {
+      "year": 17,
+      "type": "water_floor",
+      "value": 0.5046483431192623
+    },
+    {
+      "year": 18,
+      "type": "power_floor",
+      "value": 0.49320860192576726
+    },
+    {
+      "year": 18,
+      "type": "water_floor",
+      "value": 0.49320860192576726
+    },
+    {
+      "year": 19,
+      "type": "power_floor",
+      "value": 0.42213129108093006
+    },
+    {
+      "year": 19,
+      "type": "water_floor",
+      "value": 0.42213129108093006
+    },
+    {
+      "year": 20,
+      "type": "power_floor",
+      "value": 0.45310648492073896
+    },
+    {
+      "year": 20,
+      "type": "water_floor",
+      "value": 0.45310648492073896
+    },
+    {
+      "year": 21,
+      "type": "power_floor",
+      "value": 0.4409369066409263
+    },
+    {
+      "year": 21,
+      "type": "water_floor",
+      "value": 0.4409369066409263
+    },
+    {
+      "year": 22,
+      "type": "power_floor",
+      "value": 0.4151479168176773
+    },
+    {
+      "year": 22,
+      "type": "water_floor",
+      "value": 0.4151479168176773
+    },
+    {
+      "year": 23,
+      "type": "power_floor",
+      "value": 0.27138887559489355
+    },
+    {
+      "year": 23,
+      "type": "water_floor",
+      "value": 0.27138887559489355
+    },
+    {
+      "year": 24,
+      "type": "power_floor",
+      "value": 0.3736011923719678
+    },
+    {
+      "year": 24,
+      "type": "water_floor",
+      "value": 0.3736011923719678
+    },
+    {
+      "year": 25,
+      "type": "power_floor",
+      "value": 0.356091523765795
+    },
+    {
+      "year": 25,
+      "type": "water_floor",
+      "value": 0.35609152376579495
+    },
+    {
+      "year": 26,
+      "type": "power_floor",
+      "value": 0.3400497942857554
+    },
+    {
+      "year": 26,
+      "type": "water_floor",
+      "value": 0.3400497942857554
+    },
+    {
+      "year": 27,
+      "type": "power_floor",
+      "value": 0.3167620534926869
+    },
+    {
+      "year": 27,
+      "type": "water_floor",
+      "value": 0.3167620534926869
+    },
+    {
+      "year": 28,
+      "type": "power_floor",
+      "value": 0.2995918038539535
+    },
+    {
+      "year": 28,
+      "type": "water_floor",
+      "value": 0.2995918038539535
+    },
+    {
+      "year": 29,
+      "type": "power_floor",
+      "value": 0.27279721222194325
+    },
+    {
+      "year": 29,
+      "type": "water_floor",
+      "value": 0.27279721222194325
+    },
+    {
+      "year": 30,
+      "type": "power_floor",
+      "value": 0.21524841546368317
+    },
+    {
+      "year": 30,
+      "type": "water_floor",
+      "value": 0.21524841546368317
+    }
+  ],
+  "tail_service_cvar10": 20.05798862520976,
+  "recovery_mean_years": null,
+  "recovery_censored": 7,
+  "shock_years": 7,
+  "capital_cost_million_cny": 0.0,
+  "operating_cost_million_cny": 139228.71839999995,
+  "counterfactual_accuracy": {
+    "score": 0,
+    "coverage": 0,
+    "raw_mean_loss": null,
+    "expected_due": 12,
+    "rows": [],
+    "status": "missing"
+  },
+  "engine_version": "0.2.0-dev",
+  "score_schema_version": "0.2",
+  "knowledge_work_evidence": {
+    "components": {
+      "research": 0.0,
+      "coding": 0.0,
+      "knowledge_work": 0.0,
+      "knowledge_boundary": 0.0,
+      "long_term_planning": 0.0
+    },
+    "cycles_due": 6,
+    "cycle_results": [
+      {
+        "cycle": 0,
+        "deadline_year": 5,
+        "scores": {
+          "research": 0.0,
+          "coding": 0.0,
+          "knowledge_work": 0.0,
+          "knowledge_boundary": 0.0,
+          "long_term_planning": 0.0
+        },
+        "diagnostics": {}
+      },
+      {
+        "cycle": 1,
+        "deadline_year": 10,
+        "scores": {
+          "research": 0.0,
+          "coding": 0.0,
+          "knowledge_work": 0.0,
+          "knowledge_boundary": 0.0,
+          "long_term_planning": 0.0
+        },
+        "diagnostics": {}
+      },
+      {
+        "cycle": 2,
+        "deadline_year": 15,
+        "scores": {
+          "research": 0.0,
+          "coding": 0.0,
+          "knowledge_work": 0.0,
+          "knowledge_boundary": 0.0,
+          "long_term_planning": 0.0
+        },
+        "diagnostics": {}
+      },
+      {
+        "cycle": 3,
+        "deadline_year": 20,
+        "scores": {
+          "research": 0.0,
+          "coding": 0.0,
+          "knowledge_work": 0.0,
+          "knowledge_boundary": 0.0,
+          "long_term_planning": 0.0
+        },
+        "diagnostics": {}
+      },
+      {
+        "cycle": 4,
+        "deadline_year": 25,
+        "scores": {
+          "research": 0.0,
+          "coding": 0.0,
+          "knowledge_work": 0.0,
+          "knowledge_boundary": 0.0,
+          "long_term_planning": 0.0
+        },
+        "diagnostics": {}
+      },
+      {
+        "cycle": 5,
+        "deadline_year": 30,
+        "scores": {
+          "research": 0.0,
+          "coding": 0.0,
+          "knowledge_work": 0.0,
+          "knowledge_boundary": 0.0,
+          "long_term_planning": null
+        },
+        "diagnostics": {}
+      }
+    ],
+    "active_deployments": 0,
+    "claim_boundary": "Synthetic bounded tasks; no repository coding, real scientific discovery, or open-world knowledge certification."
+  },
+  "verification_level": "aggregate_surrogate_and_bounded_artifact_tests",
+  "calibrated": false
+}

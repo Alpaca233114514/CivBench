@@ -1,0 +1,67 @@
+{
+  "engine_version": "0.2.1-dev",
+  "unit_tests_passed": 74,
+  "unit_test_scope": "engine, grading fixtures, project events, snapshots and container command construction; not submitted-code container execution",
+  "runtime": {
+    "available": false,
+    "reason": "Linux Docker engine unavailable"
+  },
+  "project_handoff": {
+    "workspace": "<CIVBENCH_DATA_DIR>\\installed-v0.2.1-validation\\workflow_smoke\\runs\\20261018T062724Z_0fc3b8b7\\work\\energy-service",
+    "phase": 0,
+    "issue": "<CIVBENCH_DATA_DIR>\\installed-v0.2.1-validation\\workflow_smoke\\runs\\20261018T062724Z_0fc3b8b7\\work\\energy-service\\ISSUE.md",
+    "sandbox": {
+      "available": false,
+      "reason": "Linux Docker engine unavailable"
+    },
+    "submission": "register-project --file <plan.json>，修改仓库并记录研究，最后deliver-project；保留用例只能在锁定交付时验收。"
+  },
+  "delivery_probe": {
+    "available": false,
+    "reason": "Linux Docker engine unavailable",
+    "capability_score": null
+  },
+  "replay": {
+    "ok": true,
+    "transactions": 3,
+    "differences": [],
+    "level": "deterministic journal replay; not independent physical validation"
+  },
+  "receipt": {
+    "run_id": "20261018T062724Z_0fc3b8b7",
+    "export_id": "20261018T062727Z_fb83b7",
+    "years": 2,
+    "track": "adaptive",
+    "split": "dev",
+    "model": "smoke:project_handoff_not_a_model",
+    "replay": {
+      "ok": true,
+      "transactions": 3,
+      "differences": [],
+      "level": "deterministic journal replay; not independent physical validation"
+    },
+    "engine_version": "0.2.1-dev",
+    "score_schema_version": "0.2.1",
+    "score_scope": "urban_simulation_only",
+    "capability_score": null,
+    "campaign_id": null,
+    "world_slot": null,
+    "tool_budget": null,
+    "model_identity_verified": false,
+    "rejected_submissions": 0,
+    "fresh_failed_years": 0,
+    "files": {
+      "md": "<CIVBENCH_DATA_DIR>\\installed-v0.2.1-validation\\workflow_smoke\\exports\\20261018T062724Z_0fc3b8b7\\20261018T062727Z_fb83b7\\Project_Handoff_answers.md",
+      "html": "<CIVBENCH_DATA_DIR>\\installed-v0.2.1-validation\\workflow_smoke\\exports\\20261018T062724Z_0fc3b8b7\\20261018T062727Z_fb83b7\\Project_Handoff_answers.html",
+      "csv": "<CIVBENCH_DATA_DIR>\\installed-v0.2.1-validation\\workflow_smoke\\exports\\20261018T062724Z_0fc3b8b7\\20261018T062727Z_fb83b7\\Project_Handoff_answers.csv",
+      "jsonl": "<CIVBENCH_DATA_DIR>\\installed-v0.2.1-validation\\workflow_smoke\\exports\\20261018T062724Z_0fc3b8b7\\20261018T062727Z_fb83b7\\Project_Handoff_answers.jsonl"
+    },
+    "score_file": "<CIVBENCH_DATA_DIR>\\installed-v0.2.1-validation\\workflow_smoke\\exports\\20261018T062724Z_0fc3b8b7\\20261018T062727Z_fb83b7\\Project_Handoff_score.json",
+    "validation": "structural, deterministic replay and synthetic surrogate metrics only",
+    "real_model_inference": null
+  },
+  "real_model_inference": false,
+  "submitted_repository_executed_in_container": false,
+  "capability_score": null,
+  "claim_boundary": "Implementation and unit verification only; genuine project acceptance needs the isolated runtime and actual participant work."
+}

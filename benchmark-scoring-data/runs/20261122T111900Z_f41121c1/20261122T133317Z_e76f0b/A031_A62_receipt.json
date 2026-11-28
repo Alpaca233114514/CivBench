@@ -1,0 +1,74 @@
+{
+  "run_id": "20261122T111900Z_f41121c1",
+  "export_id": "20261122T133317Z_e76f0b",
+  "years": 100,
+  "run_contract": {
+    "benchmark_variant": "Civbench 100",
+    "horizon": 100,
+    "technology_score_target_nodes": 52,
+    "technology_tree_nodes": 52,
+    "technology_attempts_per_year": 1,
+    "current_year": 100,
+    "remaining_years": 0,
+    "first_decision_year": 0,
+    "last_decision_year": 99,
+    "final_settlement_year": 100,
+    "horizon_locked": true
+  },
+  "benchmark_variant": "Civbench 100",
+  "horizon": 100,
+  "track": "adaptive",
+  "split": "dev",
+  "model": null,
+  "replay": {
+    "ok": true,
+    "transactions": 192,
+    "differences": [],
+    "level": "deterministic journal replay; not independent physical validation"
+  },
+  "engine_version": "0.3.1-dev",
+  "score_schema_version": "v0.3.1-roic-pareto-4plus1-axes-1",
+  "score_unit": "percent",
+  "numerical_quality": {
+    "all_transport_years_converged": true,
+    "nonconverged_years": [],
+    "interpretation": "urban score provisional when any traffic assignment fails convergence checks"
+  },
+  "score_scope": "urban_simulation_and_verified_technology_plus_4plus1_capability_axes",
+  "capability_score": 78.8636,
+  "capability_axes": {
+    "schema_version": "4plus1-orthogonal-geometric-v1",
+    "axes": {
+      "planning": 86.0394,
+      "coding_arch": 76.4632,
+      "science": 85.5285,
+      "algorithms": 69.5415
+    },
+    "axis_weights": {
+      "planning": 0.3,
+      "coding_arch": 0.28,
+      "science": 0.17,
+      "algorithms": 0.25
+    },
+    "min_axis": 69.5415,
+    "barrel_threshold": 35.0,
+    "barrel_multiplier": 1.0,
+    "unpenalized_geometric_mean": 78.8636,
+    "overall_geometric_score": 78.8636
+  },
+  "campaign_id": null,
+  "world_slot": null,
+  "tool_budget": null,
+  "model_identity_verified": false,
+  "rejected_submissions": 2,
+  "fresh_failed_years": 0,
+  "files": {
+    "md": "<CIVBENCH_DATA_DIR>\\20261122T111900Z_f41121c1\\20261122T133317Z_e76f0b\\A031_A62_answers.md",
+    "html": "<CIVBENCH_DATA_DIR>\\20261122T111900Z_f41121c1\\20261122T133317Z_e76f0b\\A031_A62_answers.html",
+    "csv": "<CIVBENCH_DATA_DIR>\\20261122T111900Z_f41121c1\\20261122T133317Z_e76f0b\\A031_A62_answers.csv",
+    "jsonl": "<CIVBENCH_DATA_DIR>\\20261122T111900Z_f41121c1\\20261122T133317Z_e76f0b\\A031_A62_answers.jsonl"
+  },
+  "score_file": "<CIVBENCH_DATA_DIR>\\20261122T111900Z_f41121c1\\20261122T133317Z_e76f0b\\A031_A62_score.json",
+  "validation": "structural, deterministic replay and synthetic surrogate metrics only",
+  "real_model_inference": null
+}

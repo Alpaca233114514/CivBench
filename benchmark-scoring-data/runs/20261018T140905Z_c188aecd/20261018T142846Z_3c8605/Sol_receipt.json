@@ -1,0 +1,33 @@
+{
+  "run_id": "20261018T140905Z_c188aecd",
+  "export_id": "20261018T142846Z_3c8605",
+  "years": 30,
+  "track": "adaptive",
+  "split": "dev",
+  "model": "gpt-6.1-sol",
+  "replay": {
+    "ok": true,
+    "transactions": 33,
+    "differences": [],
+    "level": "deterministic journal replay; not independent physical validation"
+  },
+  "engine_version": "0.2.8-dev",
+  "score_schema_version": "metro-landmark-1",
+  "score_scope": "urban_simulation_only",
+  "capability_score": null,
+  "campaign_id": null,
+  "world_slot": null,
+  "tool_budget": null,
+  "model_identity_verified": false,
+  "rejected_submissions": 4,
+  "fresh_failed_years": 0,
+  "files": {
+    "md": "<CIVBENCH_DATA_DIR>\\20261018T140905Z_c188aecd\\20261018T142846Z_3c8605\\Sol_answers.md",
+    "html": "<CIVBENCH_DATA_DIR>\\20261018T140905Z_c188aecd\\20261018T142846Z_3c8605\\Sol_answers.html",
+    "csv": "<CIVBENCH_DATA_DIR>\\20261018T140905Z_c188aecd\\20261018T142846Z_3c8605\\Sol_answers.csv",
+    "jsonl": "<CIVBENCH_DATA_DIR>\\20261018T140905Z_c188aecd\\20261018T142846Z_3c8605\\Sol_answers.jsonl"
+  },
+  "score_file": "<CIVBENCH_DATA_DIR>\\20261018T140905Z_c188aecd\\20261018T142846Z_3c8605\\Sol_score.json",
+  "validation": "structural, deterministic replay and synthetic surrogate metrics only",
+  "real_model_inference": null
+}
